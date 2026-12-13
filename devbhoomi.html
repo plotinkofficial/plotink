@@ -1035,6 +1035,34 @@ fbq('track', 'ViewContent');
 @media(max-width:575px){.devbhoomi-logo{font-size:21px}.devbhoomi-logo b{font-size:11px}.devbhoomi-action-icon{height:82px;font-size:38px}.devbhoomi-explore-grid .suman-option{min-height:158px}.devbhoomi-review-card{padding:24px 14px}.devbhoomi-review-card img{width:170px;height:170px}}
 </style>
 
+
+<style id="devbhoomi-floating-contact-buttons">
+/* Fixed side contact buttons stay visible while the visitor scrolls. */
+.float-call, .float-whatsapp{
+  position:fixed!important; right:18px!important; z-index:9999!important;
+  width:54px!important; height:54px!important; border-radius:50%!important;
+  display:flex!important; align-items:center!important; justify-content:center!important;
+  color:#fff!important; text-decoration:none!important; font-size:24px!important;
+  box-shadow:0 5px 18px rgba(0,0,0,.24)!important;
+  border:2px solid #fff!important;
+}
+.float-call{bottom:92px!important;background:#1476f3!important}
+.float-whatsapp{bottom:25px!important;background:#25d366!important}
+.float-call:hover,.float-whatsapp:hover{transform:translateY(-2px);filter:brightness(.96)}
+@media(max-width:575px){
+  .float-call,.float-whatsapp{right:12px!important;width:49px!important;height:49px!important;font-size:22px!important}
+  .float-call{bottom:82px!important}.float-whatsapp{bottom:20px!important}
+}
+</style>
+
+
+<style id="devbhoomi-pmay-card-css">
+.devbhoomi-pmay-card{display:flex;align-items:center;gap:22px;margin-top:22px;padding:23px 25px;border:1px solid #d8e8fb;border-radius:20px;background:linear-gradient(120deg,#f0f7ff 0%,#fff 58%,#f4fbff 100%);box-shadow:0 10px 26px rgba(25,78,130,.09)}
+.devbhoomi-pmay-icon{flex:0 0 68px;width:68px;height:68px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#174f86,#287fc0);color:#fff;font-size:34px;box-shadow:0 8px 18px rgba(23,79,134,.2)}
+.devbhoomi-pmay-content{flex:1;min-width:0}.devbhoomi-pmay-label{display:inline-block;margin-bottom:5px;color:#28669c;font-size:10px;font-weight:900;letter-spacing:.8px}.devbhoomi-pmay-content h3{margin:0 0 8px;color:#173e66;font-size:21px;font-weight:900}.devbhoomi-pmay-content h3 small{font-size:14px;font-weight:800}.devbhoomi-pmay-content p{margin:0 0 8px;color:#46576a;font-size:14px;line-height:1.55}.devbhoomi-pmay-content .devbhoomi-pmay-note{font-size:11px;color:#6b7280}.devbhoomi-pmay-button{display:inline-flex;align-items:center;gap:8px;margin-top:5px;padding:10px 16px;border-radius:10px;background:#16834a;color:#fff;text-decoration:none;font-size:13px;font-weight:800;box-shadow:0 6px 14px rgba(22,131,74,.2)}.devbhoomi-pmay-button:hover{background:#116b3c;color:#fff;transform:translateY(-1px)}
+@media(max-width:575px){.devbhoomi-pmay-card{align-items:flex-start;gap:12px;padding:16px;margin-top:16px;border-radius:16px}.devbhoomi-pmay-icon{flex-basis:46px;width:46px;height:46px;border-radius:13px;font-size:24px}.devbhoomi-pmay-content h3{font-size:16px;line-height:1.35}.devbhoomi-pmay-content h3 small{font-size:12px}.devbhoomi-pmay-content p{font-size:12px}.devbhoomi-pmay-content .devbhoomi-pmay-note{font-size:10px}.devbhoomi-pmay-button{font-size:11px;padding:9px 11px}}
+</style>
+
 </head>
 
 
@@ -1194,9 +1222,19 @@ fbq('track', 'ViewContent');
       <p class="suman-section-sub">Loan/EMI options depend on buyer eligibility, property documents, valuation and lender terms.<span class="suman-hi">योग्यता और दस्तावेजों के अनुसार Loan / EMI की जानकारी प्राप्त करें।</span></p>
       <div class="suman-finance-grid">
         <div class="suman-finance-item"><i class="bi bi-bank"></i><strong>Home / Property Loan Assistance</strong><span class="suman-hi">होम / प्रॉपर्टी Loan सहायता</span><span>Guidance for eligible buyers</span></div>
-        <div class="suman-finance-item"><i class="bi bi-currency-rupee"></i><strong>Easy EMI / Instalment Options</strong><span class="suman-hi">आसान EMI / किस्त विकल्प</span><span>Subject to applicable terms</span></div>
-        <div class="suman-finance-item"><i class="bi bi-calendar-check"></i><strong>Flexible Repayment</strong><span class="suman-hi">लचीला भुगतान</span><span>As per lender/seller arrangement</span></div>
         <div class="suman-finance-item"><i class="bi bi-file-earmark-text"></i><strong>Documentation Support</strong><span class="suman-hi">दस्तावेज़ सहायता</span><span>Property document guidance</span></div>
+      </div>
+
+      <!-- PMAY-U 2.0 information card -->
+      <div class="devbhoomi-pmay-card">
+        <div class="devbhoomi-pmay-icon"><i class="bi bi-house-heart-fill"></i></div>
+        <div class="devbhoomi-pmay-content">
+          <span class="devbhoomi-pmay-label">GOVERNMENT HOUSING SCHEME INFORMATION</span>
+          <h3>प्रधानमंत्री आवास योजना – शहरी 2.0 <small>(PMAY-U 2.0)</small></h3>
+          <p>पात्र शहरी परिवारों के लिए आवास योजना एवं होम लोन ब्याज सब्सिडी से जुड़ी जानकारी प्राप्त करें।</p>
+          <p class="devbhoomi-pmay-note">लाभ केवल योजना के वर्तमान सरकारी दिशा-निर्देशों, पात्रता, आय/मकान संबंधी शर्तों, बैंक/वित्तीय संस्था की स्वीकृति तथा सक्षम प्राधिकारी के अनुमोदन के अधीन हैं। योजना का लाभ सुनिश्चित नहीं है।</p>
+          <a class="devbhoomi-pmay-button" href="https://wa.me/918586854328?text=Namaste%20Devbhoomi%20Plotink%2C%20mujhe%20PMAY-U%202.0%20aur%20home%20loan%20subsidy%20ki%20jaankari%20chahiye." target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp"></i> जानकारी प्राप्त करें / WhatsApp</a>
+        </div>
       </div>
     </div>
   </div>
@@ -1240,18 +1278,6 @@ fbq('track', 'ViewContent');
           <div class="suman-lead-note">No long form. Size, budget and other details can be shared later on WhatsApp.</div>
         </form>
       </div>
-    </div>
-  </div>
-</section>
-
-<section id="sumanEnquiry" class="suman-cta">
-  <div class="container">
-    <div class="suman-cta-card">
-      <h2>NEED PROPERTY IN<br><span style="color:#ffe21f">UTTARAKHAND</span><span class="suman-hi-light">उत्तराखंड में Property चाहिए?</span></h2>
-      <p>Plot • House • Rent • Property <span class="suman-hi-light">प्लॉट • मकान • किराया • प्रॉपर्टी</span></p>
-      <a class="suman-phone" href="https://wa.me/918586854328?text=Namaste%20Devbhoomi%20Plotink%2C%20mujhe%20Uttarakhand%20mein%20property%20ki%20jaankari%20chahiye.%20Please%20share%20available%20Plot%20%2F%20House%20%2F%20Rent%20options." target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp"></i> WhatsApp Enquiry <span class="suman-hi">अभी पूछें</span></a>
-      <a class="suman-phone" href="tel:+918586854328"><i class="bi bi-telephone-fill"></i> +91 8586854328</a>
-      <div class="suman-cta-small">Property availability, rates, documents and payment terms should be confirmed before booking.</div>
     </div>
   </div>
 </section>
@@ -1395,7 +1421,7 @@ fbq('track', 'ViewContent');
 </section>
 
 <section class="devbhoomi-reviews" id="reviews"><div class="container"><div class="devbhoomi-review-card"><div class="suman-section-title">GOOGLE REVIEWS <span class="suman-hi">आपकी राय हमारे लिए महत्वपूर्ण है</span></div><p>Devbhoomi Plotink के साथ अपना अनुभव साझा करें।</p><a href="https://booster.grexa.ai/google-review-qr/696775" target="_blank" rel="noopener"><img src="images/devbhoomi-google-review-qr.webp" alt="Scan to share a Google review for Devbhoomi Plotink" loading="lazy"></a><strong>Scan QR Code to Share Your Feedback</strong><p class="review-disclaimer">हम यहाँ कोई अपुष्ट rating या review count प्रदर्शित नहीं करते।</p><a class="suman-btn suman-btn-wa" href="https://booster.grexa.ai/google-review-qr/696775" target="_blank" rel="noopener">Share Your Review</a></div></div></section>
-<footer class="footer"><div class="container"><div class="row"><div class="col-lg-4 mb-4"><div class="devbhoomi-footer-brand">Devbhoomi <b>Plotink</b></div><p class="mt-3">Your Uttarakhand Property Partner<br>उत्तराखंड में आपकी Property का साथी</p></div><div class="col-lg-4 mb-4"><h5>Contact</h5><p><i class="bi bi-telephone-fill"></i> <a href="tel:+918586854328">+91 8586854328</a></p><p><i class="bi bi-envelope-fill"></i> <a href="mailto:plotinkofficial@gmail.com">plotinkofficial@gmail.com</a></p><p><i class="bi bi-geo-alt-fill"></i> Uttarakhand, India</p><p><a href="privacy-policy.html">Privacy Policy</a> · <a href="impressum.html">Impressum</a></p></div><div class="col-lg-4 mb-4"><h5>Follow Us</h5><p><a href="https://www.instagram.com/devbhoomiplotink/" target="_blank" rel="noopener"><i class="bi bi-instagram"></i> Instagram: @devbhoomiplotink</a></p><p><a href="https://www.facebook.com/DevbhoomiPlotink/" target="_blank" rel="noopener"><i class="bi bi-facebook"></i> Facebook: Devbhoomi Plotink</a></p><p><a href="https://wa.me/918586854328" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp: +91 8586854328</a></p></div></div><div class="text-center mb-2"><a href="?plotink-admin=1#plotinkAdminPanel" class="plotink-admin-link">Admin</a></div><hr><p class="text-center mb-0">© 2026 Devbhoomi Plotink. All Rights Reserved.</p></div></footer>
+<footer class="footer"><div class="container"><div class="row"><div class="col-lg-4 mb-4"><div class="devbhoomi-footer-brand">Devbhoomi <b>Plotink</b></div><p class="mt-3">Your Uttarakhand Property Partner<br>उत्तराखंड में आपकी Property का साथी</p></div><div class="col-lg-4 mb-4"><h5>Contact</h5><p><i class="bi bi-telephone-fill"></i> <a href="tel:+918586854328">+91 8586854328</a></p><p><i class="bi bi-envelope-fill"></i> <a href="mailto:plotinkofficial@gmail.com">plotinkofficial@gmail.com</a></p><p><i class="bi bi-geo-alt-fill"></i> Uttarakhand, India</p><p><a href="https://plotink.online/privacy-policy.html">Privacy Policy</a> · <a href="https://plotink.online/impressum.html">Impressum</a> · <a href="https://plotink.online/#">Channel Partners Career</a></p></div><div class="col-lg-4 mb-4"><h5>Follow Us</h5><p><a href="https://www.instagram.com/devbhoomiplotink/" target="_blank" rel="noopener"><i class="bi bi-instagram"></i> Instagram: @devbhoomiplotink</a></p><p><a href="https://www.facebook.com/DevbhoomiPlotink/" target="_blank" rel="noopener"><i class="bi bi-facebook"></i> Facebook: Devbhoomi Plotink</a></p><p><a href="https://wa.me/918586854328" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp: +91 8586854328</a></p></div></div><div class="text-center mb-2"><a href="?plotink-admin=1#plotinkAdminPanel" class="plotink-admin-link">Admin</a></div><hr><p class="text-center mb-0">© 2026 Devbhoomi Plotink. All Rights Reserved.</p></div></footer>
 
 <!-- =========================================================
      FOOTER END
@@ -1409,7 +1435,7 @@ fbq('track', 'ViewContent');
 <!-- Call -->
 <a href="tel:+918586854328"
     class="float-call"
-    title="Call Devbhoomi Plotink">
+    title="Call Devbhoomi Plotink" aria-label="Call Devbhoomi Plotink">
 
     <i class="bi bi-telephone-fill"></i>
 
@@ -1421,7 +1447,7 @@ fbq('track', 'ViewContent');
     target="_blank"
     rel="noopener noreferrer"
     class="float-whatsapp"
-    title="WhatsApp Devbhoomi Plotink">
+    title="WhatsApp Devbhoomi Plotink" aria-label="WhatsApp Devbhoomi Plotink">
 
     <i class="bi bi-whatsapp"></i>
 
@@ -2389,7 +2415,7 @@ fbq('track', 'ViewContent');
             }
             if (typeof fbq === "function") fbq("track", "Lead", { content_name: "Uttarakhand Quick Enquiry", content_category: requirement });
             const waText = [
-                "Hello Plotink, I need property in Uttarakhand, Uttarakhand.",
+                "Namaste Devbhoomi Plotink, I would like to enquire about property options in Uttarakhand.",
                 "", "Name: " + name, "Mobile/WhatsApp: " + phone,
                 "Requirement: " + requirement,
                 "Please share available property options."

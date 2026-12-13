@@ -2467,44 +2467,76 @@ fbq('track', 'ViewContent');
 
     document.getElementById("plotinkAdminLogout")?.addEventListener("click", () => signOut(auth));
 
-    document.getElementById("plotinkAdUploadBtn")?.addEventListener("click", async () => {
-        const user = auth.currentUser;
-        const file = document.getElementById("plotinkAdImage")?.files?.[0];
-        if (!user) return setAdminStatus("Please login first.");
-        if (!file) return setAdminStatus("Please choose an advertisement image.");
-        if (!file.type.startsWith("image/")) return setAdminStatus("Please upload an image file.");
-        if (file.size > 5 * 1024 * 1024) return setAdminStatus("Image should be 5 MB or smaller.");
-        const btn = document.getElementById("plotinkAdUploadBtn");
-        btn.disabled = true;
-        setAdminStatus("Uploading image…", true);
-        try {
-            const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
-            const path = `advertisements/${user.uid}/${Date.now()}.${ext}`;
-            const sref = storageRef(storage, path);
-            await uploadBytes(sref, file, { contentType: file.type });
-            const imageUrl = await getDownloadURL(sref);
-            const data = {
-                imageUrl,
-                storagePath: path,
-                category: document.getElementById("plotinkAdCategory").value,
-                action: document.getElementById("plotinkAdAction").value,
-                whatsapp: normalisePhone(document.getElementById("plotinkAdWhatsApp").value),
-                phone: document.getElementById("plotinkAdPhone").value.trim(),
-                url: document.getElementById("plotinkAdUrl").value.trim(),
-                order: Number(document.getElementById("plotinkAdOrder").value || 1),
-                active: document.getElementById("plotinkAdActive").checked,
-                createdAt: new Date().toISOString(),
-                createdBy: user.uid
-            };
-            await addDoc(collection(db, "advertisements"), data);
-            document.getElementById("plotinkAdImage").value = "";
-            await loadPublicAds();
-            renderAdminAds();
-            setAdminStatus("Advertisement uploaded and published.", true);
-        } catch (error) {
-            setAdminStatus("Upload failed: " + error.message);
-        } finally { btn.disabled = false; }
-    });
+    
+document.getElementById("plotinkAdUploadBtn")?.addEventListener("click", async () => {
+    const user = auth.currentUser;
+    const file = document.getElementById("plotinkAdImage")?.files?.[0];
+
+    if (!user) return setAdminStatus("Please login first.");
+    if (!file) return setAdminStatus("Please choose an advertisement image.");
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+        return setAdminStatus("Please upload JPG, PNG or WEBP image.");
+    }
+    if (file.size > 5 * 1024 * 1024) {
+        return setAdminStatus("Image should be 5 MB or smaller.");
+    }
+
+    const btn = document.getElementById("plotinkAdUploadBtn");
+    btn.disabled = true;
+    setAdminStatus("Uploading image to Cloudinary…", true);
+
+    try {
+        const idToken = await user.getIdToken();
+
+        const formData = new FormData();
+        formData.append("file", file);
+
+        const response = await fetch(
+            "https://devbhoomi.plotinkofficial.workers.dev/",
+            {
+                method: "POST",
+                headers: {
+                    "Authorization": `Bearer ${idToken}`
+                },
+                body: formData
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success || !result.imageUrl) {
+            throw new Error(result.error || "Cloudinary upload failed.");
+        }
+
+        const data = {
+            imageUrl: result.imageUrl,
+            cloudinaryPublicId: result.publicId || "",
+            category: document.getElementById("plotinkAdCategory").value,
+            action: document.getElementById("plotinkAdAction").value,
+            whatsapp: normalisePhone(document.getElementById("plotinkAdWhatsApp").value),
+            phone: document.getElementById("plotinkAdPhone").value.trim(),
+            url: document.getElementById("plotinkAdUrl").value.trim(),
+            order: Number(document.getElementById("plotinkAdOrder").value || 1),
+            active: document.getElementById("plotinkAdActive").checked,
+            createdAt: new Date().toISOString(),
+            createdBy: user.uid
+        };
+
+        await addDoc(collection(db, "advertisements"), data);
+
+        document.getElementById("plotinkAdImage").value = "";
+        await loadPublicAds();
+        renderAdminAds();
+
+        setAdminStatus("Advertisement uploaded and published.", true);
+
+    } catch (error) {
+        console.error("Advertisement upload error:", error);
+        setAdminStatus("Upload failed: " + error.message);
+    } finally {
+        btn.disabled = false;
+    }
+});
 
     onAuthStateChanged(auth, user => {
         if (!adminMode) return;

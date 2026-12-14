@@ -26,7 +26,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0
 .empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed #cbd5e1;border-radius:12px;grid-column:1/-1}.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.user-email{font-size:12px;opacity:.75}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}.tab-btn{border:1px solid #d1d5db;background:#fff;color:#111827;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer}.tab-btn.active{background:#111827;color:#fff;border-color:#111827}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}.stat{background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:14px}.stat strong{display:block;font-size:24px}.stat span{font-size:12px;color:var(--muted);font-weight:700}
-.panel{display:none}.panel.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.small-note{font-size:12px;color:var(--muted);line-height:1.5}
+.panel{display:none}.panel.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.small-note{font-size:12px;color:var(--muted);line-height:1.5}.ad-active-state{font-size:12px;font-weight:800;margin-top:8px}.ad-active-state.on{color:#166534}.ad-active-state.off{color:#92400e}
 @media(max-width:900px){.property-list,.ad-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.container{width:min(100% - 18px,1180px);margin-top:15px}.card{padding:17px}.grid{grid-template-columns:1fr}.full{grid-column:auto}.property-list,.ad-list{grid-template-columns:1fr 1fr;gap:10px}.item-card img{height:145px}.item-content{padding:11px}.item-content h3{font-size:15px}.btn{padding:9px 11px;font-size:13px}.topbar{padding:14px}.topbar-inner{align-items:flex-start}.brand{font-size:19px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:430px){.property-list,.ad-list{grid-template-columns:1fr}.item-card img{height:190px}}
@@ -95,7 +95,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0
         <div class="field"><label for="adPhone">Call Phone Number</label><input id="adPhone" inputmode="tel" placeholder="8586854328"></div>
         <div class="field full"><label for="adUrl">Website / Destination URL</label><input id="adUrl" type="url" placeholder="https://example.com"></div>
         <div class="field"><label for="adOrder">Display Order</label><input id="adOrder" type="number" min="0" step="1" value="0"></div>
-        <div class="field"><label for="adActive">Active (Admin Control)</label><select id="adActive"><option value="true">Yes</option><option value="false">No</option></select></div>
+        <div class="field"><label>Active (Admin Control)</label><div class="notice" style="margin:0">Advertisement Approve होने के बाद Advertisement List से Active ON/OFF करें।</div></div>
         <div class="field full"><label for="adImage">Advertisement Image *</label><div class="upload-box">
           <input id="adImage" class="file-input" type="file" accept="image/jpeg,image/png,image/webp">
           <div id="adPreviewWrap" class="preview-wrap"><img id="adImagePreview" class="preview" alt="Advertisement preview"><div id="adCurrentImage" class="small-note"></div></div>
@@ -113,7 +113,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0
   <section id="approvalsPanel" class="panel">
     <section class="card">
       <h2>Advertisement Approval Dashboard</h2>
-      <div class="notice">यहाँ से advertisement को Approve या Reject करें। Approve करने पर advertisement Active होगी; Reject या Pending रहने पर वह नए dashboard workflow में inactive रहेगी। पुराने active advertisement records को बिना बदले legacy-approved माना जाएगा।</div>
+      <div class="notice">Advertisement पहले Approve करें। Approved होने के बाद सूची में Turn ON या Turn OFF बटन से Active स्थिति नियंत्रित करें। Pending और Rejected ads हमेशा inactive रहेंगे।</div>
       <div class="stats">
         <div class="stat"><strong id="pendingCount">0</strong><span>Pending</span></div>
         <div class="stat"><strong id="approvedCount">0</strong><span>Approved</span></div>
@@ -339,13 +339,16 @@ function approvalState(ad){
 }
 function adCardHtml(ad,showApproval=true){
  const state=approvalState(ad),img=ad.imageUrl||ad.image||"https://via.placeholder.com/700x450?text=ADVERTISEMENT";
- return `<article class="item-card"><img src="${escapeHtml(img)}" alt="Advertisement" loading="lazy" onerror="this.src='https://via.placeholder.com/700x450?text=ADVERTISEMENT'"><div class="item-content"><h3>${escapeHtml(ad.category||"Advertisement")}</h3><div class="meta">Action: ${escapeHtml(ad.action||"none")}</div><div class="meta">Order: ${escapeHtml(ad.order??0)} · Active: ${ad.active===true?"Yes":"No"}</div><span class="badge ${state}">${state.toUpperCase()}${!ad.approvalStatus?" · LEGACY":""}</span><div class="actions"><button class="btn btn-secondary edit-ad" data-id="${escapeHtml(ad.id)}" type="button">Edit</button>${state!=="approved"?`<button class="btn btn-success approve-ad" data-id="${escapeHtml(ad.id)}" type="button">Approve</button>`:""}${state!=="rejected"?`<button class="btn btn-danger reject-ad" data-id="${escapeHtml(ad.id)}" type="button">Reject</button>`:""}<button class="btn btn-danger delete-ad" data-id="${escapeHtml(ad.id)}" type="button">Delete</button></div></div></article>`;
+ const isActive=ad.active===true;
+ const activeText=state==="approved"?(isActive?"ACTIVE · ON":"INACTIVE · OFF"):"INACTIVE · Approval required";
+ return `<article class="item-card"><img src="${escapeHtml(img)}" alt="Advertisement" loading="lazy" onerror="this.src='https://via.placeholder.com/700x450?text=ADVERTISEMENT'"><div class="item-content"><h3>${escapeHtml(ad.category||"Advertisement")}</h3><div class="meta">Action: ${escapeHtml(ad.action||"none")}</div><div class="meta">Display Order: ${escapeHtml(ad.order??0)}</div><span class="badge ${state}">${state.toUpperCase()}${!ad.approvalStatus?" · LEGACY":""}</span><div class="ad-active-state ${isActive&&state==="approved"?"on":"off"}">${activeText}</div><div class="actions"><button class="btn btn-secondary edit-ad" data-id="${escapeHtml(ad.id)}" type="button">Edit</button>${state!=="approved"?`<button class="btn btn-success approve-ad" data-id="${escapeHtml(ad.id)}" type="button">Approve</button>`:`<button class="btn ${isActive?"btn-secondary":"btn-success"} toggle-ad" data-id="${escapeHtml(ad.id)}" data-active="${isActive?"true":"false"}" type="button">${isActive?"Turn OFF":"Turn ON"}</button>`}${state!=="rejected"?`<button class="btn btn-danger reject-ad" data-id="${escapeHtml(ad.id)}" type="button">Reject</button>`:""}<button class="btn btn-danger delete-ad" data-id="${escapeHtml(ad.id)}" type="button">Delete</button></div></div></article>`;
 }
 function attachAdActions(root){
  root.querySelectorAll(".edit-ad").forEach(b=>b.addEventListener("click",()=>editAd(b.dataset.id)));
  root.querySelectorAll(".approve-ad").forEach(b=>b.addEventListener("click",()=>setAdApproval(b.dataset.id,"approved")));
  root.querySelectorAll(".reject-ad").forEach(b=>b.addEventListener("click",()=>setAdApproval(b.dataset.id,"rejected")));
  root.querySelectorAll(".delete-ad").forEach(b=>b.addEventListener("click",()=>deleteAd(b.dataset.id)));
+ root.querySelectorAll(".toggle-ad").forEach(b=>b.addEventListener("click",()=>setAdActive(b.dataset.id,b.dataset.active!=="true")));
 }
 function renderAds(){
  if(!cachedAds.length){adList.innerHTML='<div class="empty">No advertisements found.</div>'}
@@ -372,10 +375,27 @@ async function setAdApproval(id,state){
   await loadAds();
  }catch(err){console.error(err);showStatus(globalStatus,`Could not update approval: ${friendlyError(err)}`,"error")}
 }
+async function setAdActive(id,active){
+ const ad=cachedAds.find(x=>x.id===id);
+ if(!ad)return;
+ if(approvalState(ad)!=="approved"){
+  showStatus(globalStatus,"पहले Advertisement को Approve करना जरूरी है।","warning");
+  return;
+ }
+ try{
+  await updateDoc(doc(db,"advertisements",id),{active:!!active,updatedAt:serverTimestamp()});
+  showStatus(globalStatus,active?"Advertisement Active कर दिया गया है। Public Website पर दिखने योग्य है।":"Advertisement Deactivate कर दिया गया है। Public Website से छिप जाएगा।","success");
+  await loadAds();
+ }catch(err){
+  console.error("Advertisement active status error:",err);
+  showStatus(globalStatus,`Active status update failed: ${friendlyError(err)}`,"error");
+ }
+}
+
 async function editAd(id){
  const ad=cachedAds.find(a=>a.id===id);if(!ad)return;
  editingAdId=id;editingAdImageUrl=ad.imageUrl||ad.image||"";selectedAdFile=null;adImageInput.value="";
- setValue("adCategory",ad.category||"");setValue("adAction",ad.action||"whatsapp");setValue("adWhatsApp",ad.whatsapp||"");setValue("adPhone",ad.phone||"");setValue("adUrl",ad.url||"");setValue("adOrder",ad.order??0);setValue("adActive",ad.active===true?"true":"false");
+ setValue("adCategory",ad.category||"");setValue("adAction",ad.action||"whatsapp");setValue("adWhatsApp",ad.whatsapp||"");setValue("adPhone",ad.phone||"");setValue("adUrl",ad.url||"");setValue("adOrder",ad.order??0);
  if(editingAdImageUrl){adImagePreview.src=editingAdImageUrl;adPreviewWrap.classList.add("show");adCurrentImage.textContent="Current advertisement image. Choose another only to replace it."}else{adPreviewWrap.classList.remove("show");adCurrentImage.textContent=""}
  $("adFormTitle").textContent="Edit Advertisement";$("saveAdBtn").textContent="Update Advertisement";$("cancelAdEditBtn").classList.remove("hidden");switchTab("adsPanel");window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -385,13 +405,13 @@ async function deleteAd(id){
  catch(err){console.error(err);showStatus(globalStatus,`Advertisement delete failed: ${friendlyError(err)}`,"error")}
 }
 function resetAdForm(){
- editingAdId=null;editingAdImageUrl="";selectedAdFile=null;adForm.reset();setValue("adAction","whatsapp");setValue("adOrder","0");setValue("adActive","false");adImageInput.value="";adImagePreview.removeAttribute("src");adCurrentImage.textContent="";adPreviewWrap.classList.remove("show");adProgressWrap.classList.remove("show");adProgressBar.style.width="0%";adProgressText.textContent="Uploading 0%";$("adFormTitle").textContent="Add Advertisement";$("saveAdBtn").textContent="Save Advertisement";$("cancelAdEditBtn").classList.add("hidden");
+ editingAdId=null;editingAdImageUrl="";selectedAdFile=null;adForm.reset();setValue("adAction","whatsapp");setValue("adOrder","0");adImageInput.value="";adImagePreview.removeAttribute("src");adCurrentImage.textContent="";adPreviewWrap.classList.remove("show");adProgressWrap.classList.remove("show");adProgressBar.style.width="0%";adProgressText.textContent="Uploading 0%";$("adFormTitle").textContent="Add Advertisement";$("saveAdBtn").textContent="Save Advertisement";$("cancelAdEditBtn").classList.add("hidden");
 }
 $("cancelAdEditBtn").addEventListener("click",()=>{resetAdForm();hideStatus(globalStatus)});
 $("refreshAdsBtn").addEventListener("click",loadAds);
 
 /* Default form values */
-setValue("status","Available");setValue("featured","true");setValue("adAction","whatsapp");setValue("adOrder","0");setValue("adActive","false");
+setValue("status","Available");setValue("featured","true");setValue("adAction","whatsapp");setValue("adOrder","0");
 </script>
 </body>
 </html>

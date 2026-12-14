@@ -1097,7 +1097,7 @@ fbq('track', 'ViewContent');
 .suman-facility-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .suman-facility{background:#fff;border:1px solid #e2ebf1;border-radius:18px;padding:18px;min-height:138px;box-shadow:0 8px 24px rgba(20,50,70,.08);transition:.2s}.suman-facility:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(20,50,70,.12)}
 .suman-facility i{font-size:30px;color:var(--suman-navy)}.suman-facility h3{font-size:16px;font-weight:1000;margin:8px 0 4px;color:#172b43}.suman-facility p{font-size:12px;margin:0;color:#667085;font-weight:650}
-.suman-options{padding:44px 0}.suman-option-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.suman-option{border-radius:20px;overflow:hidden;background:#fff;border:1px solid #e1e9ef;box-shadow:0 10px 28px rgba(20,40,60,.09)}.suman-option img{width:100%;height:150px;object-fit:cover}.suman-option-body{padding:14px}.suman-option h3{font-size:17px;font-weight:1000;color:var(--suman-navy);margin:0 0 4px}.suman-option p{font-size:12px;color:#667085;margin:0}
+.suman-options{padding:44px 0}.suman-option-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.suman-option{border-radius:20px;overflow:hidden;background:#fff;border:1px solid #e1e9ef;box-shadow:0 10px 28px rgba(20,40,60,.09)}.suman-option img{width:100%;height:150px;object-fit:cover}.suman-option-body{padding:14px}.suman-option h3{font-size:17px;font-weight:1000;color:var(--suman-navy);margin:0 0 4px}.suman-option p{font-size:12px;color:#667085;margin:0}.suman-option-types{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}.suman-option-types span{display:inline-block;background:#eef5fb;color:#244b70;border:1px solid #dce8f2;border-radius:999px;padding:5px 8px;font-size:11px;font-weight:750;line-height:1.25}.suman-option-note{display:block!important;font-size:10px!important;color:#778596!important;margin-top:7px!important;line-height:1.4}
 .suman-finance{padding:40px 0;background:linear-gradient(135deg,#f1ecff,#f7f4ff)}
 .suman-finance-card{background:#fff;border-radius:24px;padding:26px;box-shadow:0 14px 35px rgba(60,30,100,.1);border:1px solid #e5dcff}.suman-finance-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.suman-finance-item{padding:17px;border-radius:16px;background:#faf8ff;text-align:center}.suman-finance-item i{font-size:28px;color:#6842b8}.suman-finance-item strong{display:block;margin-top:7px;color:#30214d}.suman-finance-item span{font-size:12px;color:#6f6582}
 .suman-cta{padding:46px 0}.suman-cta-card{background:linear-gradient(135deg,#0b7d4c,#16b95e);border-radius:28px;color:#fff;padding:30px;box-shadow:0 18px 45px rgba(11,125,76,.22);text-align:center;overflow:hidden;position:relative}.suman-cta-card:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.08);right:-80px;top:-100px}.suman-cta-card h2{font-weight:1000;font-size:clamp(28px,4vw,48px);position:relative}.suman-cta-card p{font-weight:750;font-size:18px;position:relative}.suman-phone{display:inline-flex;align-items:center;gap:9px;background:#fff;color:#0a7d4b;border-radius:999px;padding:13px 20px;font-weight:1000;font-size:20px;text-decoration:none;position:relative;margin:8px}.suman-cta-small{font-size:11px;opacity:.9;position:relative}
@@ -1115,6 +1115,10 @@ fbq('track', 'ViewContent');
 
 @media(max-width:991px){.suman-rate-grid{grid-template-columns:1fr}.suman-facility-grid{grid-template-columns:repeat(2,1fr)}.suman-option-grid{grid-template-columns:repeat(2,1fr)}.suman-finance-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:575px){.suman-hero{padding:32px 0}.suman-hero h1{font-size:43px}.suman-hero-poster{margin-top:22px;border-radius:18px}.suman-facility-grid,.suman-option-grid,.suman-finance-grid{grid-template-columns:1fr 1fr;gap:10px}.suman-facility{min-height:126px;padding:14px}.suman-facility i{font-size:25px}.suman-facility h3{font-size:14px}.suman-facility p{font-size:11px}.suman-option img{height:115px}.suman-option-body{padding:10px}.suman-option h3{font-size:14px}.suman-search-wrap{margin-top:-15px}.suman-rate-main,.suman-example,.suman-finance-card{padding:20px}.suman-phone{font-size:17px}.suman-topbar{font-size:11px}}
+
+.suman-option-enquiry{display:block;color:inherit;text-decoration:none;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+.suman-option-enquiry:hover{color:inherit;text-decoration:none;transform:translateY(-4px);box-shadow:0 14px 32px rgba(20,40,60,.14)}
+.suman-option-enquiry:focus-visible{outline:3px solid #f97316;outline-offset:3px}
 </style>
 
 <style id="devbhoomi-readability-and-image-fixes">
@@ -1316,7 +1320,7 @@ fbq('track', 'ViewContent');
   </div>
 </div>
 
-<section class="suman-options devbhoomi-explore" id="exploreProperties"><div class="container"><div class="suman-section-title">EXPLORE PROPERTIES <span class="suman-hi">अपनी जरूरत चुनें</span></div><p class="suman-section-sub">Property services across Uttarakhand <span class="suman-hi">उत्तराखंड में Property के विकल्प</span></p><div class="suman-option-grid devbhoomi-explore-grid"><a class="suman-option" href="#sumanProperties"><div class="devbhoomi-action-icon"><i class="bi bi-house-check-fill"></i></div><div class="suman-option-body"><h3>BUY</h3><span class="suman-hi">प्रॉपर्टी खरीदें</span><p>Find property options</p></div></a><a class="suman-option" href="#sumanQuickEnquiry"><div class="devbhoomi-action-icon"><i class="bi bi-handshake-fill"></i></div><div class="suman-option-body"><h3>SELL</h3><span class="suman-hi">प्रॉपर्टी बेचें</span><p>List your property</p></div></a><a class="suman-option" href="#sumanProperties"><div class="devbhoomi-action-icon"><i class="bi bi-key-fill"></i></div><div class="suman-option-body"><h3>RENT</h3><span class="suman-hi">किराये पर लें</span><p>Explore rental options</p></div></a><a class="suman-option" href="#sumanProperties"><div class="devbhoomi-action-icon"><i class="bi bi-building-check"></i></div><div class="suman-option-body"><h3>STAY</h3><span class="suman-hi">रहने के लिए जगह</span><p>Find a place to stay</p></div></a></div></div></section>
+<section class="suman-options devbhoomi-explore" id="exploreProperties"><div class="container"><div class="suman-section-title">EXPLORE PROPERTIES <span class="suman-hi">अपनी जरूरत चुनें</span></div><p class="suman-section-sub">Property services across Uttarakhand <span class="suman-hi">उत्तराखंड में Property के विकल्प</span></p><div class="suman-option-grid devbhoomi-explore-grid"><a class="suman-option" href="#sumanProperties"><div class="devbhoomi-action-icon"><i class="bi bi-house-check-fill"></i></div><div class="suman-option-body"><h3>BUY</h3><span class="suman-hi">प्रॉपर्टी खरीदें</span><p>Find property options</p></div></a><a class="suman-option" href="#sumanQuickEnquiry"><div class="devbhoomi-action-icon"><i class="bi bi-tag-fill" aria-hidden="true"></i></div><div class="suman-option-body"><h3>SELL</h3><span class="suman-hi">प्रॉपर्टी बेचें</span><p>List your property</p></div></a><a class="suman-option" href="#sumanProperties"><div class="devbhoomi-action-icon"><i class="bi bi-key-fill"></i></div><div class="suman-option-body"><h3>RENT</h3><span class="suman-hi">किराये पर लें</span><p>Explore rental options</p></div></a><a class="suman-option" href="#sumanProperties"><div class="devbhoomi-action-icon"><i class="bi bi-building-check"></i></div><div class="suman-option-body"><h3>STAY</h3><span class="suman-hi">रहने के लिए जगह</span><p>Find a place to stay</p></div></a></div></div></section>
 <section id="sumanFacilities" class="suman-facilities">
   <div class="container">
     <div class="suman-section-title">📍 DEVBHOOMI UTTARAKHAND <span class="suman-hi">देवभूमि उत्तराखंड • Facilities & Location Advantage</span></div>
@@ -1342,10 +1346,22 @@ fbq('track', 'ViewContent');
     <div class="suman-section-title">🏠 PROPERTY OPTIONS <span class="suman-hi">Property के विकल्प</span></div>
     <p class="suman-section-sub">Choose the property type you are looking for across Uttarakhand <span class="suman-hi">Plot • House • Commercial • Land में अपनी जरूरत चुनें</span></p>
     <div class="suman-option-grid">
-      <div class="suman-option"><img src="images/property1.jpg" alt="Residential plots"><div class="suman-option-body"><h3>Residential Plots</h3><span class="suman-hi">आवासीय प्लॉट</span><p>Residential plot options • Enquire</p></div></div>
-      <div class="suman-option"><img src="images/property2.jpg" alt="Houses"><div class="suman-option-body"><h3>Houses</h3><span class="suman-hi">मकान</span><p>Residential homes • Enquire</p></div></div>
-      <div class="suman-option"><img src="images/property3.jpg" alt="Commercial property"><div class="suman-option-body"><h3>Commercial Property</h3><span class="suman-hi">कमर्शियल प्रॉपर्टी</span><p>Ask for current availability</p></div></div>
-      <div class="suman-option"><img src="images/property4.jpg" alt="Land and farm property"><div class="suman-option-body"><h3>Land / Farm</h3><span class="suman-hi">भूमि / फार्म</span><p>Property options on request</p></div></div>
+      <a class="suman-option suman-option-enquiry" href="https://wa.me/918586854328?text=Namaste%20Devbhoomi%20Plotink%2C%20mujhe%20Uttarakhand%20mein%20Residential%20Plot%20ki%20jaankari%20chahiye." target="_blank" rel="noopener noreferrer" aria-label="Residential Plots ke liye WhatsApp enquiry">
+        <img src="images/property1.jpg" alt="Residential plots">
+        <div class="suman-option-body"><h3>Residential Plots</h3><span class="suman-hi">आवासीय प्लॉट</span><div class="suman-option-types"><span>Residential Plot</span><span>Corner Plot</span><span>Road-Facing Plot</span><span>Small / Large Plot</span></div><p>Residential plot options • Enquire</p><span class="suman-option-note">उपलब्धता स्थान और वर्तमान Listings पर निर्भर है।</span></div>
+      </a>
+      <a class="suman-option suman-option-enquiry" href="https://wa.me/918586854328?text=Namaste%20Devbhoomi%20Plotink%2C%20mujhe%20Uttarakhand%20mein%20House%20ya%20Home%20ki%20jaankari%20chahiye." target="_blank" rel="noopener noreferrer" aria-label="Houses ke liye WhatsApp enquiry">
+        <img src="images/property2.jpg" alt="Houses">
+        <div class="suman-option-body"><h3>Houses</h3><span class="suman-hi">मकान</span><div class="suman-option-types"><span>1 BHK</span><span>2 BHK</span><span>3 BHK</span><span>Independent House</span><span>Villa</span></div><p>Residential homes • Enquire</p><span class="suman-option-note">उपलब्धता स्थान और वर्तमान Listings पर निर्भर है।</span></div>
+      </a>
+      <a class="suman-option suman-option-enquiry" href="https://wa.me/918586854328?text=Namaste%20Devbhoomi%20Plotink%2C%20mujhe%20Commercial%20Property%20ki%20jaankari%20chahiye." target="_blank" rel="noopener noreferrer" aria-label="Commercial Property ke liye WhatsApp enquiry">
+        <img src="images/property3.jpg" alt="Commercial property" onerror="this.onerror=null;this.src='images/property1.jpg';">
+        <div class="suman-option-body"><h3>Commercial Property</h3><span class="suman-hi">कमर्शियल प्रॉपर्टी</span><div class="suman-option-types"><span>Shop</span><span>Office</span><span>Showroom</span><span>Warehouse</span></div><p>Ask for current availability</p><span class="suman-option-note">उपलब्धता स्थान और वर्तमान Listings पर निर्भर है।</span></div>
+      </a>
+      <a class="suman-option suman-option-enquiry" href="https://wa.me/918586854328?text=Namaste%20Devbhoomi%20Plotink%2C%20mujhe%20Land%20ya%20Farm%20Property%20ki%20jaankari%20chahiye." target="_blank" rel="noopener noreferrer" aria-label="Land ya Farm ke liye WhatsApp enquiry">
+        <img src="images/property4.jpg" alt="Land and farm property">
+        <div class="suman-option-body"><h3>Land / Farm</h3><span class="suman-hi">भूमि / फार्म</span><div class="suman-option-types"><span>Agricultural Land</span><span>Farmhouse</span><span>Orchard / बाग</span><span>Large Land Parcel</span></div><p>Property options on request</p><span class="suman-option-note">उपलब्धता स्थान और वर्तमान Listings पर निर्भर है।</span></div>
+      </a>
     </div>
   </div>
 </section>
@@ -2466,6 +2482,40 @@ import {
  .suman-page footer.footer{padding:34px 0 20px!important}
  .suman-page footer.footer .devbhoomi-footer-brand{font-size:25px!important}
  .suman-page footer.footer p{font-size:13px!important}
+}
+</style>
+
+
+<style id="devbhoomi-mobile-readable-text">
+/* Mobile readability: comfortable type sizes, spacing and contrast for all age groups. */
+@media (max-width: 767.98px) {
+  .suman-page { font-size: 16px !important; }
+  .suman-page p, .suman-page li, .suman-page label,
+  .suman-page input, .suman-page select, .suman-page textarea,
+  .suman-page button, .suman-page .btn, .suman-page a {
+    line-height: 1.65 !important;
+  }
+  .suman-page p, .suman-page li { font-size: 16px !important; }
+  .suman-page h1 { font-size: clamp(27px, 7vw, 36px) !important; line-height: 1.25 !important; }
+  .suman-page h2, .suman-page .suman-section-title { font-size: clamp(22px, 5.8vw, 29px) !important; line-height: 1.3 !important; }
+  .suman-page h3, .suman-page .suman-facility h3, .suman-page .suman-option h3 { font-size: 19px !important; line-height: 1.4 !important; }
+  .suman-page .suman-section-sub, .suman-page .suman-hi { font-size: 16px !important; line-height: 1.7 !important; }
+  .suman-page .suman-option-body, .suman-page .suman-facility,
+  .suman-page .suman-finance-item, .suman-page .suman-review-card { font-size: 16px !important; }
+  .suman-page .suman-option-types { display: flex !important; flex-wrap: wrap !important; gap: 8px !important; }
+  .suman-page .suman-option-types span { font-size: 14px !important; line-height: 1.5 !important; padding: 6px 9px !important; }
+  .suman-page .suman-option-note, .suman-page .suman-pmay-note,
+  .suman-page small, .suman-page .text-muted { font-size: 14px !important; line-height: 1.6 !important; }
+  .suman-page .suman-option-body p { font-size: 15px !important; line-height: 1.65 !important; }
+  .suman-page .suman-facility p, .suman-page .suman-finance-item span { font-size: 15px !important; line-height: 1.65 !important; }
+  .suman-page .suman-option-body, .suman-page .suman-facility,
+  .suman-page .suman-finance-item { padding: 15px !important; }
+  .suman-page a, .suman-page button, .suman-page .btn { font-weight: 700 !important; }
+  .suman-page input, .suman-page select, .suman-page textarea { min-height: 46px !important; font-size: 16px !important; }
+}
+@media (max-width: 380px) {
+  .suman-page p, .suman-page li, .suman-page .suman-section-sub, .suman-page .suman-hi { font-size: 15px !important; }
+  .suman-page .suman-option-types span { font-size: 13px !important; }
 }
 </style>
 

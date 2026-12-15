@@ -2653,8 +2653,7 @@ document.querySelectorAll(".devbhoomi-service-details").forEach(function(item){i
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, collection, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
+import { getFirestore, collection, query, where, onSnapshot, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const rsFirebaseConfig = {
  apiKey:"AIzaSyDEXN8qvN0rEOnwO__X3uk5krNnDltGQ6g",
@@ -2666,8 +2665,6 @@ const rsFirebaseConfig = {
 };
 const rsApp=initializeApp(rsFirebaseConfig,"devbhoomiRentStayPublic");
 const rsDb=getFirestore(rsApp);
-const rsFunctions=getFunctions(rsApp,"asia-south1");
-const createRentStayListing=httpsCallable(rsFunctions,"createRentStayListing");
 const rsEsc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rsDigits=v=>String(v||"").replace(/\D/g,"");
 const rsOptionsModal=document.getElementById("rentStayOptionsModal");
@@ -2737,9 +2734,15 @@ document.getElementById("rentStayPublicForm")?.addEventListener("submit",async e
  if(!["rent","stay"].includes(payload.category)||!payload.title||!payload.location||!payload.price||!payload.contactName||payload.phone.length<10||payload.phone.length>15){msg.className="text-danger mt-3";msg.textContent="कृपया सभी जरूरी जानकारी सही भरें।";return;}
  btn.disabled=true;btn.textContent="Submitting...";
  try{
-  const result=await createRentStayListing(payload);
+  await addDoc(collection(rsDb,"rentStayListings"),{
+   ...payload,
+   approvalStatus:"pending",
+   active:false,
+   createdAt:serverTimestamp(),
+   updatedAt:serverTimestamp()
+  });
   msg.className="alert alert-success mt-3";
-  msg.textContent=`Submit successful! आपकी Listing ID ${result.data.listingId} है। Admin Approval के बाद Listing Website पर दिखाई देगी।`;
+  msg.textContent="Submit successful! आपकी Listing Admin Approval के लिए भेज दी गई है। Approval के बाद Listing ID अपने-आप बनेगी और Listing Website पर दिखाई देगी।";
   form.reset();
  }catch(err){
   console.error("Rent/Stay submission:",err);

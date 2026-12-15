@@ -458,7 +458,9 @@ function renderRentStayListings(){
  if(!rows.length){root.innerHTML='<div class="empty">No listings in this filter.</div>';return;}
  root.innerHTML=rows.map(x=>{
   const state=x.approvalStatus||"pending";
+  const safeImageUrl=typeof x.imageUrl==="string"&&x.imageUrl.startsWith("https://res.cloudinary.com/")?x.imageUrl:"";
   return `<article class="item-card"><div class="item-content">
+   ${safeImageUrl?`<img src="${escapeHtml(safeImageUrl)}" alt="Rent / Stay listing photo" loading="lazy" style="display:block;width:100%;max-width:340px;height:190px;object-fit:contain;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;margin:0 0 12px">`:"<div class=\"meta\">Photo not available</div>"}
    <span class="badge ${escapeHtml(state)}">${escapeHtml(state.toUpperCase())}</span>
    <h3>${escapeHtml(x.listingId||"ID missing")} · ${escapeHtml(x.title||"Untitled")}</h3>
    <div class="meta">${x.category==="rent"?"RENT":"STAY"} · 📍 ${escapeHtml(x.location||"")}</div>

@@ -1283,6 +1283,7 @@ fbq('track', 'ViewContent');
 @media(prefers-reduced-motion:reduce){.devbhoomi-bhulekh-glow{animation:none}}
 </style>
 
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body class="suman-page">
 
@@ -1398,9 +1399,11 @@ fbq('track', 'ViewContent');
      <div class="col-md-6"><label for="rsPrice">Rent / Price *</label><input class="form-control" id="rsPrice" maxlength="60" required placeholder="₹8,000 per month"></div>
      <div class="col-md-6"><label for="rsContactName">Contact Person *</label><input class="form-control" id="rsContactName" maxlength="80" required placeholder="Your name"></div>
      <div class="col-md-6"><label for="rsPhone">WhatsApp Number *</label><input class="form-control" id="rsPhone" type="tel" inputmode="numeric" maxlength="15" required placeholder="10-digit mobile number"></div>
+     <div class="col-12"><label for="rsImage">Property / Room Photo *</label><input class="form-control" id="rsImage" type="file" accept="image/jpeg,image/png,image/webp" required><small class="text-muted">JPG, PNG या WEBP · अधिकतम 10 MB · Gallery या Camera से चुनें</small><div id="rsImagePreviewWrap" class="mt-2" hidden><img id="rsImagePreview" alt="Selected listing photo preview" class="rs-image-preview"></div></div>
      <div class="col-12"><label for="rsDetails">Details</label><textarea class="form-control" id="rsDetails" rows="3" maxlength="1200" placeholder="Rooms, facilities, availability, rules..."></textarea></div>
+     <div class="col-12"><div class="cf-turnstile" data-sitekey="0x4AAAAAAGxLQssf722ZnPX5" data-theme="light"></div></div>
     </div>
-    <div class="alert alert-info mt-3 mb-3 small">Submit करने के बाद Listing ID अपने-आप बनेगी। Admin के Approve करने के बाद ही यह Website पर दिखाई देगी।</div>
+    <div class="alert alert-info mt-3 mb-3 small">Photo और Security Verification जरूरी हैं। Submit करने के बाद Listing Admin Approval के लिए जाएगी। Approval के बाद ही Website पर दिखाई देगी।</div>
     <button class="btn btn-success w-100" id="rsSubmitBtn" type="submit">Submit Listing</button>
     <div id="rsSubmitMessage" class="mt-3" role="status" aria-live="polite"></div>
    </form>
@@ -2659,6 +2662,9 @@ import {
 .devbhoomi-service-action{font-size:13px;color:#2563eb;font-weight:700;white-space:nowrap}.devbhoomi-service-chevron{color:#64748b;transition:transform .2s}.devbhoomi-service-details[open] .devbhoomi-service-chevron{transform:rotate(180deg)}
 .devbhoomi-service-panel{padding:0 18px 17px 74px}.devbhoomi-service-panel p{font-size:14px;color:#64748b;margin:0 0 10px}.devbhoomi-service-chips{display:flex;flex-wrap:wrap;gap:8px}.devbhoomi-service-chips a{display:inline-flex;align-items:center;padding:8px 12px;border:1px solid #dbe4ee;border-radius:9px;background:#f8fafc;color:#23415e;text-decoration:none;font-size:14px;font-weight:650}.devbhoomi-service-chips a:hover{background:#eef5fc;border-color:#b8cde2}
 @media(max-width:575px){.devbhoomi-more-services{padding:34px 0}.devbhoomi-service-row,.devbhoomi-service-details summary{padding:13px 12px;gap:10px;min-height:70px}.devbhoomi-service-panel{padding:0 12px 15px}.devbhoomi-service-copy strong{font-size:15px}.devbhoomi-service-copy small{font-size:13px}.devbhoomi-service-action{font-size:12px}.devbhoomi-service-chips a{font-size:13px;padding:8px 10px}}
+.rs-image-preview{display:block;width:100%;max-width:360px;max-height:220px;object-fit:contain;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px}
+.rs-listing-image{display:block;width:100%;height:150px;object-fit:contain;background:#f8fafc;border-radius:10px;margin:0 0 10px}
+@media(max-width:767.98px){.rs-listing-image{height:92px;border-radius:7px;margin-bottom:6px}}
 </style>
 
 <script id="devbhoomi-more-services-accordion">
@@ -2717,6 +2723,7 @@ function rsRenderListings(rows){
   const phone=rsDigits(x.phone);
   const wa=phone.length===10?"91"+phone:phone;
   return `<article class="rs-listing-card">
+   ${x.imageUrl && String(x.imageUrl).startsWith("https://res.cloudinary.com/")?`<img class="rs-listing-image" src="${rsEsc(x.imageUrl)}" alt="${rsEsc(x.title)}" loading="lazy">`:""}
    <span class="rs-listing-id">${rsEsc(x.listingId)}</span>
    <h3>${rsEsc(x.title)}</h3><p>📍 ${rsEsc(x.location)}</p>
    <p class="rs-price">${rsEsc(x.price)}</p>
@@ -2734,9 +2741,38 @@ if(rsList){
 rsList?.addEventListener("click",e=>{if(e.target.closest("a"))return;});
 const rsFilterObserver=new MutationObserver(()=>rsRenderListings(rsRows));
 if(rsList)rsFilterObserver.observe(rsList,{attributes:true,attributeFilter:["data-filter"]});
+const rsImageInput=document.getElementById("rsImage");
+const rsImagePreviewWrap=document.getElementById("rsImagePreviewWrap");
+const rsImagePreview=document.getElementById("rsImagePreview");
+rsImageInput?.addEventListener("change",()=>{
+ const file=rsImageInput.files?.[0];
+ if(!file){rsImagePreviewWrap.hidden=true;rsImagePreview.removeAttribute("src");return;}
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>10*1024*1024){
+  rsImageInput.value="";
+  rsImagePreviewWrap.hidden=true;
+  rsImagePreview.removeAttribute("src");
+  const msg=document.getElementById("rsSubmitMessage");
+  msg.className="alert alert-danger mt-3";
+  msg.textContent="कृपया JPG, PNG या WEBP फोटो चुनें। अधिकतम साइज 10 MB है।";
+  return;
+ }
+ rsImagePreview.src=URL.createObjectURL(file);
+ rsImagePreviewWrap.hidden=false;
+});
+async function rsUploadListingImage(file,turnstileToken){
+ const data=new FormData();
+ data.append("file",file);
+ data.append("turnstileToken",turnstileToken);
+ const response=await fetch("https://devbhoomi.plotinkofficial.workers.dev/rent-stay-upload",{method:"POST",body:data});
+ const result=await response.json().catch(()=>({}));
+ if(!response.ok||result.success!==true||!result.imageUrl)throw new Error(result.error||"Photo upload failed. Please try again.");
+ return result.imageUrl;
+}
 document.getElementById("rentStayPublicForm")?.addEventListener("submit",async e=>{
  e.preventDefault();
  const form=e.currentTarget,btn=document.getElementById("rsSubmitBtn"),msg=document.getElementById("rsSubmitMessage");
+ const imageFile=rsImageInput?.files?.[0];
+ const turnstileToken=form.querySelector('[name="cf-turnstile-response"]')?.value||"";
  const payload={
   category:document.getElementById("rsListingCategory").value,
   title:document.getElementById("rsTitle").value.trim(),
@@ -2747,22 +2783,32 @@ document.getElementById("rentStayPublicForm")?.addEventListener("submit",async e
   details:document.getElementById("rsDetails").value.trim()
  };
  if(!["rent","stay"].includes(payload.category)||!payload.title||!payload.location||!payload.price||!payload.contactName||payload.phone.length<10||payload.phone.length>15){msg.className="text-danger mt-3";msg.textContent="कृपया सभी जरूरी जानकारी सही भरें।";return;}
- btn.disabled=true;btn.textContent="Submitting...";
+ if(!imageFile){msg.className="alert alert-danger mt-3";msg.textContent="कृपया Property / Room की फोटो चुनें।";rsImageInput?.focus();return;}
+ if(!["image/jpeg","image/png","image/webp"].includes(imageFile.type)||imageFile.size<=0||imageFile.size>10*1024*1024){msg.className="alert alert-danger mt-3";msg.textContent="कृपया JPG, PNG या WEBP फोटो चुनें। अधिकतम साइज 10 MB है।";return;}
+ if(!turnstileToken){msg.className="alert alert-danger mt-3";msg.textContent="कृपया Security Verification पूरा करें।";return;}
+ btn.disabled=true;btn.textContent="Uploading Photo...";
  try{
+  const imageUrl=await rsUploadListingImage(imageFile,turnstileToken);
+  btn.textContent="Submitting Listing...";
   await addDoc(collection(rsDb,"rentStayListings"),{
    ...payload,
+   imageUrl,
    approvalStatus:"pending",
    active:false,
    createdAt:serverTimestamp(),
    updatedAt:serverTimestamp()
   });
   msg.className="alert alert-success mt-3";
-  msg.textContent="Submit successful! आपकी Listing Admin Approval के लिए भेज दी गई है। Approval के बाद Listing ID अपने-आप बनेगी और Listing Website पर दिखाई देगी।";
+  msg.textContent="Submit successful! आपकी फोटो और Listing Admin Approval के लिए भेज दी गई है। Approval के बाद Listing Website पर दिखाई देगी।";
   form.reset();
+  rsImagePreviewWrap.hidden=true;
+  rsImagePreview.removeAttribute("src");
+  if(window.turnstile)window.turnstile.reset();
  }catch(err){
   console.error("Rent/Stay submission:",err);
   msg.className="alert alert-danger mt-3";
   msg.textContent=err?.message||"Submission नहीं हो सका। कृपया दोबारा कोशिश करें।";
+  if(window.turnstile)window.turnstile.reset();
  }finally{btn.disabled=false;btn.textContent="Submit Listing";}
 });
 </script>

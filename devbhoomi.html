@@ -1331,9 +1331,7 @@ fbq('track', 'ViewContent');
           <button class="plotink-search-tab active" type="button" data-category="__all__"><i class="bi bi-grid-fill" aria-hidden="true"></i> All</button>
           <button class="plotink-search-tab" type="button" data-category="Buy"><i class="bi bi-house-check-fill" aria-hidden="true"></i> Buy</button>
           <button class="plotink-search-tab" type="button" data-category="Sell"><i class="bi bi-tag-fill" aria-hidden="true"></i> Sell</button>
-          <button class="plotink-search-tab" type="button" data-category="Rent"><i class="bi bi-key-fill" aria-hidden="true"></i> Rent</button>
-          <button class="plotink-search-tab" type="button" data-category="Lease"><i class="bi bi-file-earmark-text-fill" aria-hidden="true"></i> Lease</button>
-          <button class="plotink-search-tab" type="button" data-category="Stay"><i class="bi bi-building-check" aria-hidden="true"></i> Stay</button>
+          <button class="plotink-search-tab" type="button" data-category="rent-stay"><i class="bi bi-house-heart-fill" aria-hidden="true"></i> Rent | Stay</button>
         </div>
       </div>
     </div>
@@ -1826,12 +1824,14 @@ import {
 
         const wanted = plotinkSearchCategory.toLowerCase();
 
-        if (wanted === "rent") {
-            return values.some(v => v.includes("rent"));
+        if (wanted === "rent-stay") {
+            return values.some(v =>
+                v.includes("rent") ||
+                v.includes("lease") ||
+                v.includes("stay")
+            );
         }
-        if (wanted === "lease") {
-            return values.some(v => v.includes("lease"));
-        }
+
         return values.some(v => v.includes(wanted));
     }
 
@@ -2379,8 +2379,21 @@ import {
                 tab.classList.add("active");
                 plotinkSearchCategory = tab.dataset.category || "__all__";
                 plotinkPageIndex = 0;
+
+                // Keep the legacy Property collection and the new Rent/Stay
+                // collection separate, but show both when the combined tab is selected.
+                const rentStayList = document.getElementById("rentStayPublicList");
+                if (rentStayList && plotinkSearchCategory === "rent-stay") {
+                    rentStayList.dataset.filter = "all";
+                }
+
                 renderPropertyPage();
-                document.getElementById("publicProperties")?.scrollIntoView({
+
+                const target = plotinkSearchCategory === "rent-stay"
+                    ? document.getElementById("publicProperties")
+                    : document.getElementById("publicProperties");
+
+                target?.scrollIntoView({
                     behavior: "smooth",
                     block: "start"
                 });
@@ -2560,8 +2573,6 @@ import {
 .plotink-search-tab:nth-child(2) i{color:#16a34a}
 .plotink-search-tab:nth-child(3) i{color:#ea580c}
 .plotink-search-tab:nth-child(4) i{color:#2563eb}
-.plotink-search-tab:nth-child(5) i{color:#7c3aed}
-.plotink-search-tab:nth-child(6) i{color:#0891b2}
 .suman-finance-item>i{color:#1769aa!important;font-size:26px!important}
 .suman-finance-item:nth-child(2)>i{color:#e66b19!important}
 .devbhoomi-pmay-icon{color:#16834a!important}

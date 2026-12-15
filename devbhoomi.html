@@ -136,14 +136,18 @@
 
     .plotink-featured-section{padding-top:24px!important;padding-bottom:24px!important}
     .plotink-featured-heading h2{font-size:25px}
-    .plotink-property-col{width:50%;flex:0 0 50%;max-width:50%}
-    .plotink-property-image{height:112px}
-    .plotink-property-body{padding:7px 8px 8px}
-    .plotink-property-title{font-size:13px}
-    .plotink-property-meta{font-size:10px}
-    .plotink-property-price{font-size:10px}
-    .plotink-property-card .badge{font-size:8px;padding:3px 4px}
-    .plotink-tap-hint{font-size:8px}
+    /* Latest Properties: 3 equal square cards per row on mobile */
+    .plotink-property-col{width:33.333333%;flex:0 0 33.333333%;max-width:33.333333%;padding-left:3px;padding-right:3px;margin-bottom:6px}
+    .plotink-property-card{position:relative;aspect-ratio:1/1;height:auto;min-height:0;overflow:hidden;border-radius:10px}
+    .plotink-property-image{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:1/1;object-fit:cover}
+    .plotink-property-body{position:absolute;left:0;right:0;bottom:0;padding:18px 5px 5px;background:linear-gradient(transparent,rgba(7,22,39,.94));color:#fff;min-height:0}
+    .plotink-property-body .d-flex{flex-wrap:nowrap!important;gap:3px!important;overflow:hidden}
+    .plotink-property-card .badge{font-size:6px;line-height:1.1;padding:3px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:48%}
+    .plotink-property-card .badge:last-child{display:none}
+    .plotink-property-title{font-size:10px;line-height:1.15;margin:4px 0 2px;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .plotink-property-meta{font-size:8px;line-height:1.15;margin:2px 0;color:rgba(255,255,255,.88);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .plotink-property-price{font-size:9px;line-height:1.15;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .plotink-tap-hint{display:none}
     #plotinkPropertyModal .detail-image{height:220px}
     #plotinkPropertyModal .modal-body{padding:12px}
 }

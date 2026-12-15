@@ -54,6 +54,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0
     <button class="tab-btn active" data-tab="propertiesPanel" type="button">Property Management</button>
     <button class="tab-btn" data-tab="adsPanel" type="button">Advertisement Management</button>
     <button class="tab-btn" data-tab="approvalsPanel" type="button">Approval Dashboard</button>
+    <button class="tab-btn" data-tab="rentStayPanel" type="button">Rent | Stay Management</button>
   </nav>
 
   <section id="propertiesPanel" class="panel active">
@@ -129,12 +130,32 @@ input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0
       <div id="approvalList" class="ad-list"><div class="empty">Loading approvals...</div></div>
     </section>
   </section>
+
+  <section id="rentStayPanel" class="panel">
+    <section class="card">
+      <div class="section-head"><h2>Rent | Stay Listing Management</h2><button id="refreshRentStayBtn" class="btn btn-dark" type="button">Refresh</button></div>
+      <div class="notice">Public submissions पहले Pending रहेंगी। Approve करने के बाद Active ON/OFF करें। Listing ID edit नहीं होगी और delete करने पर भी दोबारा जारी नहीं होगी।</div>
+      <div class="stats">
+        <div class="stat"><strong id="rsPendingCount">0</strong><span>Pending</span></div>
+        <div class="stat"><strong id="rsApprovedCount">0</strong><span>Approved</span></div>
+        <div class="stat"><strong id="rsRejectedCount">0</strong><span>Rejected</span></div>
+        <div class="stat"><strong id="rsTotalCount">0</strong><span>Total Listings</span></div>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active rs-filter" data-rs-filter="all" type="button">All</button>
+        <button class="tab-btn rs-filter" data-rs-filter="pending" type="button">Pending</button>
+        <button class="tab-btn rs-filter" data-rs-filter="approved" type="button">Approved</button>
+        <button class="tab-btn rs-filter" data-rs-filter="rejected" type="button">Rejected</button>
+      </div>
+      <div id="rentStayAdminList" class="property-list"><div class="empty">Login to load Rent | Stay listings.</div></div>
+    </section>
+  </section>
 </main>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, addDoc, getDocs, getDoc, doc, updateDoc, deleteDoc, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, addDoc, getDocs, getDoc, doc, updateDoc, deleteDoc, serverTimestamp, query, orderBy, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* Firebase project configuration */
 const firebaseConfig = {
@@ -167,6 +188,7 @@ const adProgressWrap=$("adProgressWrap"), adProgressBar=$("adProgressBar"), adPr
 let editingId=null, editingImageUrl="", selectedFile=null;
 let editingAdId=null, editingAdImageUrl="", selectedAdFile=null;
 let cachedAds=[], approvalFilter="all";
+let cachedRentStay=[], rentStayFilter="all";
 
 function showStatus(el,msg,type="info"){el.textContent=msg;el.className=`status ${type}`;el.classList.remove("hidden")}
 function hideStatus(el){el.classList.add("hidden")}
@@ -197,7 +219,7 @@ onAuthStateChanged(auth,async user=>{
  if(user){
   if(user.uid!==ADMIN_UID){await signOut(auth);showStatus(loginStatus,"This account is not authorized as the Plotink administrator.","error");return}
   loginScreen.classList.add("hidden");adminScreen.classList.remove("hidden");headerActions.classList.remove("hidden");userEmail.textContent=user.email||"";
-  await Promise.all([loadProperties(),loadAds()]);
+  await Promise.all([loadProperties(),loadAds(),loadRentStayListings()]);
  }else{loginScreen.classList.remove("hidden");adminScreen.classList.add("hidden");headerActions.classList.add("hidden");userEmail.textContent=""}
 });
 
@@ -410,6 +432,126 @@ function resetAdForm(){
 $("cancelAdEditBtn").addEventListener("click",()=>{resetAdForm();hideStatus(globalStatus)});
 $("refreshAdsBtn").addEventListener("click",loadAds);
 
+
+/* RENT | STAY LISTING MANAGEMENT */
+async function loadRentStayListings(){
+ const root=$("rentStayAdminList");
+ root.innerHTML='<div class="empty">Loading Rent | Stay listings...</div>';
+ try{
+  let snap;
+  try{snap=await getDocs(query(collection(db,"rentStayListings"),orderBy("createdAt","desc")))}
+  catch(qe){snap=await getDocs(collection(db,"rentStayListings"))}
+  cachedRentStay=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  renderRentStayListings();
+ }catch(err){
+  console.error("Rent/Stay admin load:",err);
+  root.innerHTML=`<div class="empty">Could not load listings.<br>${escapeHtml(friendlyError(err))}</div>`;
+ }
+}
+function renderRentStayListings(){
+ const rows=cachedRentStay.filter(x=>rentStayFilter==="all"||(x.approvalStatus||"pending")===rentStayFilter);
+ $("rsPendingCount").textContent=cachedRentStay.filter(x=>(x.approvalStatus||"pending")==="pending").length;
+ $("rsApprovedCount").textContent=cachedRentStay.filter(x=>x.approvalStatus==="approved").length;
+ $("rsRejectedCount").textContent=cachedRentStay.filter(x=>x.approvalStatus==="rejected").length;
+ $("rsTotalCount").textContent=cachedRentStay.length;
+ const root=$("rentStayAdminList");
+ if(!rows.length){root.innerHTML='<div class="empty">No listings in this filter.</div>';return;}
+ root.innerHTML=rows.map(x=>{
+  const state=x.approvalStatus||"pending";
+  return `<article class="item-card"><div class="item-content">
+   <span class="badge ${escapeHtml(state)}">${escapeHtml(state.toUpperCase())}</span>
+   <h3>${escapeHtml(x.listingId||"ID missing")} · ${escapeHtml(x.title||"Untitled")}</h3>
+   <div class="meta">${x.category==="rent"?"RENT":"STAY"} · 📍 ${escapeHtml(x.location||"")}</div>
+   <div class="meta">💰 ${escapeHtml(x.price||"")}</div>
+   <div class="meta">Contact: ${escapeHtml(x.contactName||"")} · ${escapeHtml(x.phone||"")}</div>
+   <div class="meta">${escapeHtml(x.details||"")}</div>
+   <div class="meta">Active: ${x.active===true?"ON":"OFF"}</div>
+   <div class="actions">
+    ${state!=="approved"?`<button class="btn btn-success rs-approve" data-id="${escapeHtml(x.id)}" type="button">Approve</button>`:""}
+    ${state!=="rejected"?`<button class="btn btn-danger rs-reject" data-id="${escapeHtml(x.id)}" type="button">Reject</button>`:""}
+    ${state==="approved"?`<button class="btn btn-secondary rs-toggle" data-id="${escapeHtml(x.id)}" data-active="${x.active===true}" type="button">${x.active===true?"Turn OFF":"Turn ON"}</button>`:""}
+    <button class="btn btn-dark rs-edit" data-id="${escapeHtml(x.id)}" type="button">Edit Details</button>
+    <button class="btn btn-danger rs-delete" data-id="${escapeHtml(x.id)}" type="button">Delete</button>
+   </div></div></article>`;
+ }).join("");
+ root.querySelectorAll(".rs-approve").forEach(b=>b.addEventListener("click",()=>updateRentStayState(b.dataset.id,"approved")));
+ root.querySelectorAll(".rs-reject").forEach(b=>b.addEventListener("click",()=>updateRentStayState(b.dataset.id,"rejected")));
+ root.querySelectorAll(".rs-toggle").forEach(b=>b.addEventListener("click",()=>toggleRentStayActive(b.dataset.id,b.dataset.active!=="true")));
+ root.querySelectorAll(".rs-edit").forEach(b=>b.addEventListener("click",()=>editRentStayDetails(b.dataset.id)));
+ root.querySelectorAll(".rs-delete").forEach(b=>b.addEventListener("click",()=>deleteRentStayListing(b.dataset.id)));
+}
+document.querySelectorAll(".rs-filter").forEach(b=>b.addEventListener("click",()=>{
+ rentStayFilter=b.dataset.rsFilter;
+ document.querySelectorAll(".rs-filter").forEach(x=>x.classList.toggle("active",x===b));
+ renderRentStayListings();
+}));
+$("refreshRentStayBtn").addEventListener("click",loadRentStayListings);
+async function updateRentStayState(id,state){
+ if(!confirm(state==="approved"?"Approve this Rent | Stay listing? Listing ID will be generated automatically if it does not already exist.":"Reject this Rent | Stay listing?"))return;
+ try{
+  if(state==="approved"){
+   await runTransaction(db,async transaction=>{
+    const listingRef=doc(db,"rentStayListings",id);
+    const listingSnap=await transaction.get(listingRef);
+    if(!listingSnap.exists())throw new Error("Listing not found.");
+    const item=listingSnap.data();
+    let listingId=item.listingId||"";
+    if(!listingId){
+     const category=item.category==="rent"?"rent":item.category==="stay"?"stay":"";
+     if(!category)throw new Error("Invalid listing category.");
+     const counterRef=doc(db,"rentStayCounters",category);
+     const counterSnap=await transaction.get(counterRef);
+     const firstNumber=category==="rent"?18:0;
+     const previousNumber=counterSnap.exists()?Number(counterSnap.data().lastNumber):firstNumber;
+     const nextNumber=(Number.isFinite(previousNumber)?previousNumber:firstNumber)+1;
+     const prefix=category==="rent"?"RNT":"STY";
+     listingId=`${prefix}-${String(nextNumber).padStart(4,"0")}`;
+     transaction.set(counterRef,{lastNumber:nextNumber,updatedAt:serverTimestamp()},{merge:true});
+    }
+    transaction.update(listingRef,{listingId,approvalStatus:"approved",active:true,updatedAt:serverTimestamp(),reviewedAt:serverTimestamp(),reviewedBy:auth.currentUser.uid});
+   });
+  }else{
+   await updateDoc(doc(db,"rentStayListings",id),{approvalStatus:"rejected",active:false,updatedAt:serverTimestamp(),reviewedAt:serverTimestamp(),reviewedBy:auth.currentUser.uid});
+  }
+  showStatus(globalStatus,state==="approved"?"Rent | Stay listing approved and Listing ID assigned.":"Rent | Stay listing rejected.","success");
+  await loadRentStayListings();
+ }catch(err){showStatus(globalStatus,`Could not update listing: ${friendlyError(err)}`,"error")}
+}
+async function toggleRentStayActive(id,active){
+ try{
+  await updateDoc(doc(db,"rentStayListings",id),{active:!!active,updatedAt:serverTimestamp()});
+  showStatus(globalStatus,active?"Listing Active कर दी गई।":"Listing Deactivate कर दी गई।","success");
+  await loadRentStayListings();
+ }catch(err){showStatus(globalStatus,`Could not change Active status: ${friendlyError(err)}`,"error")}
+}
+async function editRentStayDetails(id){
+ const item=cachedRentStay.find(x=>x.id===id);if(!item)return;
+ const title=prompt("Listing Title:",item.title||"");if(title===null)return;
+ const location=prompt("Location:",item.location||"");if(location===null)return;
+ const price=prompt("Rent / Price:",item.price||"");if(price===null)return;
+ const contactName=prompt("Contact Person:",item.contactName||"");if(contactName===null)return;
+ const phone=prompt("WhatsApp Number:",item.phone||"");if(phone===null)return;
+ const details=prompt("Details:",item.details||"");if(details===null)return;
+ const digits=String(phone).replace(/\D/g,"");
+ if(!title.trim()||!location.trim()||!price.trim()||!contactName.trim()||digits.length<10||digits.length>15){
+  showStatus(globalStatus,"Please enter valid details and a valid phone number.","warning");return;
+ }
+ try{
+  // listingId is deliberately not changed during edits.
+  await updateDoc(doc(db,"rentStayListings",id),{title:title.trim(),location:location.trim(),price:price.trim(),contactName:contactName.trim(),phone:digits,details:details.trim(),updatedAt:serverTimestamp()});
+  showStatus(globalStatus,`Listing ${item.listingId} updated. Listing ID unchanged.`,"success");
+  await loadRentStayListings();
+ }catch(err){showStatus(globalStatus,`Could not edit listing: ${friendlyError(err)}`,"error")}
+}
+async function deleteRentStayListing(id){
+ const item=cachedRentStay.find(x=>x.id===id);
+ if(!confirm(`Delete ${item?.listingId||"this listing"}? Its Listing ID will never be reused.`))return;
+ try{
+  await deleteDoc(doc(db,"rentStayListings",id));
+  showStatus(globalStatus,"Listing deleted. Its ID counter will not be rolled back or reused.","success");
+  await loadRentStayListings();
+ }catch(err){showStatus(globalStatus,`Delete failed: ${friendlyError(err)}`,"error")}
+}
 /* Default form values */
 setValue("status","Available");setValue("featured","true");setValue("adAction","whatsapp");setValue("adOrder","0");
 </script>

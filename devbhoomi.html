@@ -1340,7 +1340,71 @@ fbq('track', 'ViewContent');
   </div>
 </div>
 
-<section class="suman-options devbhoomi-explore" id="exploreProperties"><div class="container"><div class="suman-section-title">EXPLORE PROPERTIES <span class="suman-hi">अपनी जरूरत चुनें</span></div><p class="suman-section-sub">Property services across Uttarakhand <span class="suman-hi">उत्तराखंड में Property के विकल्प</span></p><div class="suman-option-grid devbhoomi-explore-grid"><a class="suman-option" href="#sumanProperties"><div class="devbhoomi-action-icon"><i class="bi bi-house-check-fill"></i></div><div class="suman-option-body"><h3>BUY</h3><span class="suman-hi">प्रॉपर्टी खरीदें</span><p>Find property options</p></div></a><a class="suman-option" href="#sumanQuickEnquiry"><div class="devbhoomi-action-icon"><i class="bi bi-tag-fill" aria-hidden="true"></i></div><div class="suman-option-body"><h3>SELL</h3><span class="suman-hi">प्रॉपर्टी बेचें</span><p>List your property</p></div></a><a class="suman-option" href="#sumanProperties"><div class="devbhoomi-action-icon"><i class="bi bi-key-fill"></i></div><div class="suman-option-body"><h3>RENT</h3><span class="suman-hi">किराये पर लें</span><p>Explore rental options</p></div></a><a class="suman-option" href="#sumanProperties"><div class="devbhoomi-action-icon"><i class="bi bi-building-check"></i></div><div class="suman-option-body"><h3>STAY</h3><span class="suman-hi">रहने के लिए जगह</span><p>Find a place to stay</p></div></a></div></div></section>
+<section class="suman-options devbhoomi-explore" id="exploreProperties"><div class="container"><div class="suman-section-title">EXPLORE PROPERTIES <span class="suman-hi">अपनी जरूरत चुनें</span></div><p class="suman-section-sub">Property services across Uttarakhand <span class="suman-hi">उत्तराखंड में Property के विकल्प</span></p><div class="suman-option-grid devbhoomi-explore-grid"><a class="suman-option" href="#sumanProperties"><div class="devbhoomi-action-icon"><i class="bi bi-house-check-fill"></i></div><div class="suman-option-body"><h3>BUY</h3><span class="suman-hi">प्रॉपर्टी खरीदें</span><p>Find property options</p></div></a><a class="suman-option" href="#sumanQuickEnquiry"><div class="devbhoomi-action-icon"><i class="bi bi-tag-fill" aria-hidden="true"></i></div><div class="suman-option-body"><h3>SELL</h3><span class="suman-hi">प्रॉपर्टी बेचें</span><p>List your property</p></div></a><button class="suman-option rent-stay-option" type="button" id="openRentStayOptions"><div class="devbhoomi-action-icon"><i class="bi bi-house-heart-fill"></i></div><div class="suman-option-body"><h3>RENT | STAY</h3><span class="suman-hi">किराया • ठहरने की जगह</span><p>Rent या Stay के विकल्प देखें</p></div></button></div></div></section>
+
+
+<style id="devbhoomi-rent-stay-css">
+.rent-stay-option{font:inherit;text-align:left;width:100%;border:0;cursor:pointer}
+#rentStayOptionsModal .modal-content,#rentStayFormModal .modal-content{border:0;border-radius:18px;overflow:hidden}
+.rs-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rs-choice{border:1px solid #dce4ec;background:#f8fafc;border-radius:13px;padding:16px 12px;text-align:left;color:#123c69;font-weight:800;min-height:82px}
+.rs-choice:hover{background:#eaf3ff;border-color:#8bb8e6}
+.rs-choice small{display:block;color:#667085;font-weight:600;margin-top:4px}
+.rs-form label{font-weight:750;margin-bottom:6px}
+.rs-form .form-control,.rs-form .form-select{min-height:46px}
+.rs-listing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rs-listing-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px;box-shadow:0 5px 18px rgba(20,40,60,.07)}
+.rs-listing-id{display:inline-block;background:#eaf3ff;color:#123c69;border-radius:20px;padding:4px 9px;font-size:12px;font-weight:900}
+.rs-listing-card h3{font-size:18px;margin:10px 0 6px;color:#123c69}
+.rs-listing-card p{margin:5px 0;color:#475467;font-size:14px;overflow-wrap:anywhere}
+.rs-listing-card .rs-price{font-size:17px;font-weight:900;color:#198754}
+.rs-listing-card .btn{width:100%;margin-top:10px}
+@media(max-width:767.98px){.rs-choice-grid{grid-template-columns:1fr 1fr}.rs-listing-grid{grid-template-columns:1fr}.rs-choice{font-size:14px;padding:13px 10px}.rs-listing-card{padding:14px}}
+</style>
+
+<section id="rentStayListingsSection" class="py-4" style="background:#f7f9fc">
+  <div class="container">
+    <div class="suman-section-title">RENT | STAY LISTINGS <span class="suman-hi">किराये और ठहरने की उपलब्ध जगहें</span></div>
+    <p class="suman-section-sub">Approved listings only • सीधे Provider से WhatsApp पर संपर्क करें</p>
+    <div id="rentStayPublicList" class="rs-listing-grid">
+      <div class="text-muted">Loading Rent | Stay listings...</div>
+    </div>
+  </div>
+</section>
+
+<div class="modal fade" id="rentStayOptionsModal" tabindex="-1" aria-hidden="true">
+ <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+  <div class="modal-header"><div><h5 class="modal-title fw-bold">Rent | Stay</h5><small class="text-muted">अपनी जरूरत का विकल्प चुनें</small></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+  <div class="modal-body"><div class="rs-choice-grid">
+   <button class="rs-choice" type="button" data-rs-action="rent-need">Rent पर लेना है<small>किराये की जगह खोजें</small></button>
+   <button class="rs-choice" type="button" data-rs-action="rent-offer">Rent पर देना है<small>अपनी Property की Listing दें</small></button>
+   <button class="rs-choice" type="button" data-rs-action="stay-offer">Stay देना है<small>Guest / Stay की जगह उपलब्ध कराएँ</small></button>
+   <button class="rs-choice" type="button" data-rs-action="stay-need">Stay लेना है<small>ठहरने की जगह खोजें</small></button>
+  </div></div>
+ </div></div>
+</div>
+
+<div class="modal fade" id="rentStayFormModal" tabindex="-1" aria-hidden="true">
+ <div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content">
+  <div class="modal-header"><div><h5 class="modal-title fw-bold" id="rentStayFormTitle">Submit Listing</h5><small class="text-muted">आपकी Listing पहले Admin Approval में जाएगी।</small></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+  <div class="modal-body">
+   <form id="rentStayPublicForm" class="rs-form">
+    <input type="hidden" id="rsListingCategory">
+    <div class="row g-3">
+     <div class="col-md-6"><label for="rsTitle">Listing Title *</label><input class="form-control" id="rsTitle" maxlength="100" required placeholder="1 BHK Room / Homestay"></div>
+     <div class="col-md-6"><label for="rsLocation">Location *</label><input class="form-control" id="rsLocation" maxlength="120" required placeholder="Haridwar, Uttarakhand"></div>
+     <div class="col-md-6"><label for="rsPrice">Rent / Price *</label><input class="form-control" id="rsPrice" maxlength="60" required placeholder="₹8,000 per month"></div>
+     <div class="col-md-6"><label for="rsContactName">Contact Person *</label><input class="form-control" id="rsContactName" maxlength="80" required placeholder="Your name"></div>
+     <div class="col-md-6"><label for="rsPhone">WhatsApp Number *</label><input class="form-control" id="rsPhone" type="tel" inputmode="numeric" maxlength="15" required placeholder="10-digit mobile number"></div>
+     <div class="col-12"><label for="rsDetails">Details</label><textarea class="form-control" id="rsDetails" rows="3" maxlength="1200" placeholder="Rooms, facilities, availability, rules..."></textarea></div>
+    </div>
+    <div class="alert alert-info mt-3 mb-3 small">Submit करने के बाद Listing ID अपने-आप बनेगी। Admin के Approve करने के बाद ही यह Website पर दिखाई देगी।</div>
+    <button class="btn btn-success w-100" id="rsSubmitBtn" type="submit">Submit Listing</button>
+    <div id="rsSubmitMessage" class="mt-3" role="status" aria-live="polite"></div>
+   </form>
+  </div>
+ </div></div>
+</div>
 
 <section class="devbhoomi-more-services" id="moreServices" aria-labelledby="moreServicesTitle">
   <div class="container">
@@ -2586,5 +2650,104 @@ import {
 // Keep the simple service list tidy: only one category panel opens at a time.
 document.querySelectorAll(".devbhoomi-service-details").forEach(function(item){item.addEventListener("toggle",function(){if(item.open){document.querySelectorAll(".devbhoomi-service-details").forEach(function(other){if(other!==item)other.open=false;});}});});
 </script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
+
+const rsFirebaseConfig = {
+ apiKey:"AIzaSyDEXN8qvN0rEOnwO__X3uk5krNnDltGQ6g",
+ authDomain:"plotink-d7fcb.firebaseapp.com",
+ projectId:"plotink-d7fcb",
+ storageBucket:"plotink-d7fcb.firebasestorage.app",
+ messagingSenderId:"383004515902",
+ appId:"1:383004515902:web:9a2723761b0a48530bfb6f"
+};
+const rsApp=initializeApp(rsFirebaseConfig,"devbhoomiRentStayPublic");
+const rsDb=getFirestore(rsApp);
+const rsFunctions=getFunctions(rsApp,"asia-south1");
+const createRentStayListing=httpsCallable(rsFunctions,"createRentStayListing");
+const rsEsc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rsDigits=v=>String(v||"").replace(/\D/g,"");
+const rsOptionsModal=document.getElementById("rentStayOptionsModal");
+const rsFormModal=document.getElementById("rentStayFormModal");
+const rsOptions=rsOptionsModal?bootstrap.Modal.getOrCreateInstance(rsOptionsModal):null;
+const rsForm=rsFormModal?bootstrap.Modal.getOrCreateInstance(rsFormModal):null;
+document.getElementById("openRentStayOptions")?.addEventListener("click",()=>rsOptions?.show());
+
+document.querySelectorAll("[data-rs-action]").forEach(btn=>btn.addEventListener("click",()=>{
+ const action=btn.dataset.rsAction;
+ rsOptions?.hide();
+ if(action==="rent-need"||action==="stay-need"){
+   const cat=action==="rent-need"?"rent":"stay";
+   document.getElementById("rentStayListingsSection")?.scrollIntoView({behavior:"smooth"});
+   window.setTimeout(()=>{document.getElementById("rentStayPublicList")?.setAttribute("data-filter",cat);},250);
+   return;
+ }
+ const cat=action==="rent-offer"?"rent":"stay";
+ document.getElementById("rsListingCategory").value=cat;
+ document.getElementById("rentStayFormTitle").textContent=cat==="rent"?"Rent पर दें — Listing Form":"Stay उपलब्ध कराएँ — Listing Form";
+ document.getElementById("rsSubmitMessage").textContent="";
+ document.getElementById("rentStayPublicForm").reset();
+ document.getElementById("rsListingCategory").value=cat;
+ rsForm?.show();
+}));
+
+const rsList=document.getElementById("rentStayPublicList");
+function rsRenderListings(rows){
+ if(!rsList)return;
+ const filter=rsList.dataset.filter||"all";
+ const filtered=rows.filter(x=>filter==="all"||x.category===filter);
+ if(!filtered.length){rsList.innerHTML='<div class="text-muted">अभी इस category में कोई Approved Listing उपलब्ध नहीं है।</div>';return;}
+ rsList.innerHTML=filtered.map(x=>{
+  const msg=encodeURIComponent(`Namaste, mujhe Listing ${x.listingId} (${x.title}) ke baare mein details chahiye.`);
+  const phone=rsDigits(x.phone);
+  const wa=phone.length===10?"91"+phone:phone;
+  return `<article class="rs-listing-card">
+   <span class="rs-listing-id">${rsEsc(x.listingId)}</span>
+   <h3>${rsEsc(x.title)}</h3><p>📍 ${rsEsc(x.location)}</p>
+   <p class="rs-price">${rsEsc(x.price)}</p>
+   ${x.details?`<p>${rsEsc(x.details)}</p>`:""}
+   <p><strong>Category:</strong> ${x.category==="rent"?"Rent":"Stay"}</p>
+   <a class="btn btn-success" href="https://wa.me/${rsEsc(wa)}?text=${msg}" target="_blank" rel="noopener noreferrer">WhatsApp Provider</a>
+  </article>`;
+ }).join("");
+}
+let rsRows=[];
+if(rsList){
+ const q=query(collection(rsDb,"rentStayListings"),where("approvalStatus","==","approved"),where("active","==",true));
+ onSnapshot(q,snap=>{rsRows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));rsRenderListings(rsRows);},err=>{console.error(err);rsList.textContent="Listings अभी उपलब्ध नहीं हैं।"});
+}
+rsList?.addEventListener("click",e=>{if(e.target.closest("a"))return;});
+const rsFilterObserver=new MutationObserver(()=>rsRenderListings(rsRows));
+if(rsList)rsFilterObserver.observe(rsList,{attributes:true,attributeFilter:["data-filter"]});
+document.getElementById("rentStayPublicForm")?.addEventListener("submit",async e=>{
+ e.preventDefault();
+ const form=e.currentTarget,btn=document.getElementById("rsSubmitBtn"),msg=document.getElementById("rsSubmitMessage");
+ const payload={
+  category:document.getElementById("rsListingCategory").value,
+  title:document.getElementById("rsTitle").value.trim(),
+  location:document.getElementById("rsLocation").value.trim(),
+  price:document.getElementById("rsPrice").value.trim(),
+  contactName:document.getElementById("rsContactName").value.trim(),
+  phone:rsDigits(document.getElementById("rsPhone").value),
+  details:document.getElementById("rsDetails").value.trim()
+ };
+ if(!["rent","stay"].includes(payload.category)||!payload.title||!payload.location||!payload.price||!payload.contactName||payload.phone.length<10||payload.phone.length>15){msg.className="text-danger mt-3";msg.textContent="कृपया सभी जरूरी जानकारी सही भरें।";return;}
+ btn.disabled=true;btn.textContent="Submitting...";
+ try{
+  const result=await createRentStayListing(payload);
+  msg.className="alert alert-success mt-3";
+  msg.textContent=`Submit successful! आपकी Listing ID ${result.data.listingId} है। Admin Approval के बाद Listing Website पर दिखाई देगी।`;
+  form.reset();
+ }catch(err){
+  console.error("Rent/Stay submission:",err);
+  msg.className="alert alert-danger mt-3";
+  msg.textContent=err?.message||"Submission नहीं हो सका। कृपया दोबारा कोशिश करें।";
+ }finally{btn.disabled=false;btn.textContent="Submit Listing";}
+});
+</script>
+
 </body>
 </html>

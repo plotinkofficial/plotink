@@ -155,7 +155,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, addDoc, getDocs, getDoc, doc, updateDoc, deleteDoc, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, addDoc, getDocs, getDoc, doc, updateDoc, deleteDoc, serverTimestamp, query, orderBy, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* Firebase project configuration */
 const firebaseConfig = {
@@ -487,10 +487,33 @@ document.querySelectorAll(".rs-filter").forEach(b=>b.addEventListener("click",()
 }));
 $("refreshRentStayBtn").addEventListener("click",loadRentStayListings);
 async function updateRentStayState(id,state){
- if(!confirm(state==="approved"?"Approve this Rent | Stay listing?":"Reject this Rent | Stay listing?"))return;
+ if(!confirm(state==="approved"?"Approve this Rent | Stay listing? Listing ID will be generated automatically if it does not already exist.":"Reject this Rent | Stay listing?"))return;
  try{
-  await updateDoc(doc(db,"rentStayListings",id),{approvalStatus:state,active:state==="approved",updatedAt:serverTimestamp(),reviewedAt:serverTimestamp(),reviewedBy:auth.currentUser.uid});
-  showStatus(globalStatus,state==="approved"?"Rent | Stay listing approved.":"Rent | Stay listing rejected.","success");
+  if(state==="approved"){
+   await runTransaction(db,async transaction=>{
+    const listingRef=doc(db,"rentStayListings",id);
+    const listingSnap=await transaction.get(listingRef);
+    if(!listingSnap.exists())throw new Error("Listing not found.");
+    const item=listingSnap.data();
+    let listingId=item.listingId||"";
+    if(!listingId){
+     const category=item.category==="rent"?"rent":item.category==="stay"?"stay":"";
+     if(!category)throw new Error("Invalid listing category.");
+     const counterRef=doc(db,"rentStayCounters",category);
+     const counterSnap=await transaction.get(counterRef);
+     const firstNumber=category==="rent"?18:0;
+     const previousNumber=counterSnap.exists()?Number(counterSnap.data().lastNumber):firstNumber;
+     const nextNumber=(Number.isFinite(previousNumber)?previousNumber:firstNumber)+1;
+     const prefix=category==="rent"?"RNT":"STY";
+     listingId=`${prefix}-${String(nextNumber).padStart(4,"0")}`;
+     transaction.set(counterRef,{lastNumber:nextNumber,updatedAt:serverTimestamp()},{merge:true});
+    }
+    transaction.update(listingRef,{listingId,approvalStatus:"approved",active:true,updatedAt:serverTimestamp(),reviewedAt:serverTimestamp(),reviewedBy:auth.currentUser.uid});
+   });
+  }else{
+   await updateDoc(doc(db,"rentStayListings",id),{approvalStatus:"rejected",active:false,updatedAt:serverTimestamp(),reviewedAt:serverTimestamp(),reviewedBy:auth.currentUser.uid});
+  }
+  showStatus(globalStatus,state==="approved"?"Rent | Stay listing approved and Listing ID assigned.":"Rent | Stay listing rejected.","success");
   await loadRentStayListings();
  }catch(err){showStatus(globalStatus,`Could not update listing: ${friendlyError(err)}`,"error")}
 }

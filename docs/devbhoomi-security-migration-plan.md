@@ -1,6 +1,6 @@
 # Devbhoomi security correction — isolated branch plan
 
-Date: 2026-12-16 
+Date: 2026-12-16
 Last branch review: Rent/Stay privacy separation prepared; runtime and Rules tests still NOT RUN.
 Target branch: `security-correction-devbhoomi-2026-12-16`
 Production status: NOT deployed. No Firebase Rules or live documents changed.
@@ -51,11 +51,6 @@ Existing counter documents are `rent` and `stay`; current values are rent=20 and
 11. Validate public forms and Worker endpoints against size, content type, image signature, Turnstile, rate and origin checks. Do not put Cloudinary secrets in browser code.
 12. Only after the migrated data and all client queries are ready, review and test Firestore Rules in a Firebase Emulator or isolated test project.
 13. Deploy Rules and website only after a separate, explicit production approval and a verified rollback backup.
-8. Wire Quick Enquiry / property enquiry actions to a validated `customer_leads` create flow. Record click events as `whatsapp_clicked` / `call_clicked`, not message received / call connected.
-9. Validate public forms and Worker endpoints against size, content type, image signature, Turnstile, rate and origin checks. Do not put Cloudinary secrets in browser code.
-10. Only after the migrated data and all client queries are ready, review and test Firestore Rules in a Firebase Emulator or isolated test project.
-11. Deploy Rules and website only after a separate, explicit production approval and a verified rollback backup.
-
 ## Proposed normalized document shape
 Property public document:
 - `title`, `type`, `location`, `price`

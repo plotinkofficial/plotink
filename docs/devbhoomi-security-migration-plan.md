@@ -50,8 +50,10 @@ Existing counter documents are `rent` and `stay`; current values are rent=20 and
 10. The public submission currently creates only Pending + Inactive Rent/Stay documents; the contact fields remain on that inaccessible pending document until Admin approval/migration. The draft Rules validate these fields on create and allow only Admin to read pending documents. Public reads are limited to Approved + Active. Do not enable these Rules until Emulator tests confirm this behavior and every currently Approved + Active legacy listing has been migrated.
 11. Wire Quick Enquiry / property enquiry actions to a validated `customer_leads` create flow. Record click events as `whatsapp_clicked` / `call_clicked`, not message received / call connected.
 12. Validate public forms and Worker endpoints against size, content type, image signature, Turnstile, rate and origin checks. Do not put Cloudinary secrets in browser code.
-13. Only after the migrated data and all client queries are ready, review and test Firestore Rules in a Firebase Emulator or isolated test project.
-14. Deploy Rules and website only after a separate, explicit production approval and a verified rollback backup.
+13. DONE ON THIS BRANCH: Added a local-only Firestore Emulator test harness (`firebase.emulator.json`, `tests/firestore.rules.test.mjs`, `package.json`) and a run guide. It uses project ID `demo-devbhoomi-security` and does not point at the live Firebase project. The suite is prepared but has NOT been executed; do not treat it as a test pass.
+14. Run the emulator suite, fix compiler/runtime failures, then separately test the Admin UI migration transactions with sanitized fixtures and reconcile listing IDs/counts.
+15. Only after the migrated data and all client queries are ready, review and test Firestore Rules in a Firebase Emulator or isolated test project.
+16. Deploy Rules and website only after a separate, explicit production approval and a verified rollback backup.
 ## Proposed normalized document shape
 Property public document:
 - `title`, `type`, `location`, `price`

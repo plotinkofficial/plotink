@@ -555,10 +555,14 @@ async function updateRentStayState(id,state){
     }
     const contactName=String(item.contactName||"").trim();
     const phone=String(item.phone||"").replace(/\D/g,"");
+    const privateData={listingId,updatedAt:serverTimestamp()};
     if(!privateSnap.exists()){
      if(!contactName||phone.length<10||phone.length>15)throw new Error("Private contact details are missing. Please move or add the owner contact before approval.");
-     transaction.set(privateRef,{contactName,phone,createdAt:item.createdAt||serverTimestamp(),updatedAt:serverTimestamp()});
+     privateData.contactName=contactName;
+     privateData.phone=phone;
+     privateData.createdAt=item.createdAt||serverTimestamp();
     }
+    transaction.set(privateRef,privateData,{merge:true});
     transaction.update(listingRef,{listingId,contactName:deleteField(),phone:deleteField(),approvalStatus:"approved",active:true,updatedAt:serverTimestamp(),reviewedAt:serverTimestamp(),reviewedBy:auth.currentUser.uid});
    });
   }else{
@@ -579,7 +583,7 @@ async function toggleRentStayActive(id,active){
     const contactName=String(item.contactName||"").trim();
     const phone=String(item.phone||"").replace(/\D/g,"");
     if(!contactName||phone.length<10||phone.length>15)throw new Error("Private contact details are missing. Move or add the owner contact before activating this listing.");
-    transaction.set(privateRef,{contactName,phone,createdAt:item.createdAt||serverTimestamp(),updatedAt:serverTimestamp()});
+    transaction.set(privateRef,{listingId:item.listingId||"",contactName,phone,createdAt:item.createdAt||serverTimestamp(),updatedAt:serverTimestamp()});
    }
    transaction.update(listingRef,{...(active?{contactName:deleteField(),phone:deleteField()}:{}),active:!!active,updatedAt:serverTimestamp()});
   });
@@ -605,7 +609,7 @@ async function editRentStayDetails(id){
    const listingRef=doc(db,"rentStayListings",id),privateRef=doc(db,"rentStayPrivate",id);
    const listingSnap=await transaction.get(listingRef);
    if(!listingSnap.exists())throw new Error("Listing not found.");
-   transaction.set(privateRef,{contactName:contactName.trim(),phone:digits,updatedAt:serverTimestamp()},{merge:true});
+   transaction.set(privateRef,{listingId:item.listingId||"",contactName:contactName.trim(),phone:digits,updatedAt:serverTimestamp()},{merge:true});
    transaction.update(listingRef,{title:title.trim(),location:location.trim(),price:price.trim(),contactName:deleteField(),phone:deleteField(),details:details.trim(),updatedAt:serverTimestamp()});
   });
   showStatus(globalStatus,`Listing ${item.listingId} updated. Listing ID unchanged.`,"success");
@@ -630,7 +634,7 @@ async function migrateRentStayPrivateContacts(){
      const contactName=String(data.contactName||"").trim();
      const phone=String(data.phone||"").replace(/\D/g,"");
      if(!contactName||phone.length<10||phone.length>15)return "skipped";
-     transaction.set(privateRef,{contactName,phone,createdAt:data.createdAt||serverTimestamp(),updatedAt:serverTimestamp()});
+     transaction.set(privateRef,{listingId:data.listingId||"",contactName,phone,createdAt:data.createdAt||serverTimestamp(),updatedAt:serverTimestamp()});
     }
     if(hasPublicContact)transaction.update(listingRef,{contactName:deleteField(),phone:deleteField(),updatedAt:serverTimestamp()});
     return hasPublicContact?"moved":"already";

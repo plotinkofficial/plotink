@@ -2732,8 +2732,8 @@ function rsRenderListings(rows){
  if(!filtered.length){rsList.innerHTML='<div class="text-muted">अभी इस category में कोई Approved Listing उपलब्ध नहीं है।</div>';return;}
  rsList.innerHTML=filtered.map(x=>{
   const msg=encodeURIComponent(`Namaste, mujhe Listing ${x.listingId} (${x.title}) ke baare mein details chahiye.`);
-  const phone=rsDigits(x.phone);
-  const wa=phone.length===10?"91"+phone:phone;
+  // Provider contact details are private. Public enquiries go to Devbhoomi only.
+  const wa="918586854328";
   return `<article class="rs-listing-card">
    ${x.imageUrl && String(x.imageUrl).startsWith("https://res.cloudinary.com/")?`<img class="rs-listing-image" src="${rsEsc(x.imageUrl)}" alt="${rsEsc(x.title)}" loading="lazy">`:""}
    <span class="rs-listing-id">${rsEsc(x.listingId)}</span>
@@ -2741,7 +2741,7 @@ function rsRenderListings(rows){
    <p class="rs-price">${rsEsc(x.price)}</p>
    ${x.details?`<p>${rsEsc(x.details)}</p>`:""}
    <p><strong>Category:</strong> ${x.category==="rent"?"Rent":"Stay"}</p>
-   <a class="btn btn-success" href="https://wa.me/${rsEsc(wa)}?text=${msg}" target="_blank" rel="noopener noreferrer">WhatsApp Provider</a>
+   <a class="btn btn-success" href="https://wa.me/${rsEsc(wa)}?text=${msg}" target="_blank" rel="noopener noreferrer">WhatsApp Enquiry</a>
   </article>`;
  }).join("");
 }

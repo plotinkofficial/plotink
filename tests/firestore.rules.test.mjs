@@ -192,9 +192,12 @@ test("Pending property submissions validate required fields and phone format", a
 
 test("Admin Rent/Stay contact migration preserves private data, removes public contacts, skips invalid data, and keeps counters unchanged", async () => {
   const adminDb = testEnv.authenticatedContext(ADMIN_UID).firestore();
+  const alreadyPrivateListing = rentStay({ listingId: "STY-0003", category: "stay" });
+  delete alreadyPrivateListing.contactName;
+  delete alreadyPrivateListing.phone;
   const fixtures = [
     ["legacy-public", rentStay({ listingId: "RNT-0021", category: "rent" })],
-    ["already-private", rentStay({ listingId: "STY-0003", category: "stay", contactName: undefined, phone: undefined })],
+    ["already-private", alreadyPrivateListing],
     ["invalid-public", rentStay({ listingId: "RNT-0022", category: "rent", phone: "123" })],
     ["private-wins", rentStay({ listingId: "STY-0004", category: "stay", contactName: "Legacy Public Name", phone: "9999999999" })]
   ];

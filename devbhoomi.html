@@ -2171,8 +2171,8 @@ import {
         const description =
             property.description ||
             "Contact Plotink for property details.";
-        const image = property.image || "images/property1.jpg";
-        const status = property.status || "Available";
+        const image = property.image || property.imageUrl || "images/property1.jpg";
+        const status = property.availability || property.status || "Available";
         const link =
             property.link ||
             property.propertyLink ||

@@ -44,7 +44,10 @@ Status legend: NOT RUN = no execution evidence yet; PASS = executed and passed; 
 | C-03 | Admin blocks Active=ON unless Approved + Available | PASS |
 | C-04 | Admin writes normalized fields and retains legacy status compatibility | PASS |
 | C-05 | Property card and detail image resolve image or imageUrl | PASS |
-| C-06 | Firestore where/query imports are present | PASS |\n| C-07 | Public Rent/Stay enquiry link uses agency number and does not read listing phone | PASS (source inspection) |\n| C-08 | Admin Rent/Stay migration writes same-ID private docs and deletes public contact fields | PASS (source inspection) |\n| C-09 | Admin approval/activation paths enforce private contact before public visibility | PASS (source inspection; runtime NOT RUN) |
+| C-06 | Firestore where/query imports are present | PASS |
+| C-07 | Public Rent/Stay enquiry link uses agency number and does not read listing phone | PASS (source inspection) |
+| C-08 | Admin Rent/Stay migration writes same-ID private docs and deletes public contact fields | PASS (source inspection) |
+| C-09 | Admin approval/activation paths enforce private contact before public visibility | PASS (source inspection; runtime NOT RUN) |
 
 These are source-text checks only. They do not prove JavaScript runtime behavior, Firestore transaction execution, Rules correctness, migration completeness, or preservation of live data. The new Rent/Stay migration and Admin actions still require Emulator testing.
 

@@ -570,8 +570,20 @@ async function updateRentStayState(id,state){
 }
 async function toggleRentStayActive(id,active){
  try{
-  await updateDoc(doc(db,"rentStayListings",id),{active:!!active,updatedAt:serverTimestamp()});
-  showStatus(globalStatus,active?"Listing Active कर दी गई।":"Listing Deactivate कर दी गई।","success");
+  await runTransaction(db,async transaction=>{
+   const listingRef=doc(db,"rentStayListings",id),privateRef=doc(db,"rentStayPrivate",id);
+   const listingSnap=await transaction.get(listingRef),privateSnap=await transaction.get(privateRef);
+   if(!listingSnap.exists())throw new Error("Listing not found.");
+   const item=listingSnap.data();
+   if(active&&!privateSnap.exists()){
+    const contactName=String(item.contactName||"").trim();
+    const phone=String(item.phone||"").replace(/\D/g,"");
+    if(!contactName||phone.length<10||phone.length>15)throw new Error("Private contact details are missing. Move or add the owner contact before activating this listing.");
+    transaction.set(privateRef,{contactName,phone,createdAt:item.createdAt||serverTimestamp(),updatedAt:serverTimestamp()});
+   }
+   transaction.update(listingRef,{...(active?{contactName:deleteField(),phone:deleteField()}:{}),active:!!active,updatedAt:serverTimestamp()});
+  });
+  showStatus(globalStatus,active?"Listing Active कर दी गई। Private contact सुरक्षित है।":"Listing Deactivate कर दी गई।","success");
   await loadRentStayListings();
  }catch(err){showStatus(globalStatus,`Could not change Active status: ${friendlyError(err)}`,"error")}
 }
@@ -637,8 +649,13 @@ async function deleteRentStayListing(id){
  const item=cachedRentStay.find(x=>x.id===id);
  if(!confirm(`Delete ${item?.listingId||"this listing"}? Its Listing ID will never be reused.`))return;
  try{
-  await deleteDoc(doc(db,"rentStayListings",id));
-  showStatus(globalStatus,"Listing deleted. Its ID counter will not be rolled back or reused.","success");
+  await runTransaction(db,async transaction=>{
+   const listingRef=doc(db,"rentStayListings",id),privateRef=doc(db,"rentStayPrivate",id);
+   const listingSnap=await transaction.get(listingRef),privateSnap=await transaction.get(privateRef);
+   if(listingSnap.exists())transaction.delete(listingRef);
+   if(privateSnap.exists())transaction.delete(privateRef);
+  });
+  showStatus(globalStatus,"Listing and its private contact deleted. Its ID counter will not be rolled back or reused.","success");
   await loadRentStayListings();
  }catch(err){showStatus(globalStatus,`Delete failed: ${friendlyError(err)}`,"error")}
 }

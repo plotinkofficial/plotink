@@ -582,6 +582,8 @@ async function toggleRentStayActive(id,active){
    const listingSnap=await transaction.get(listingRef),privateSnap=await transaction.get(privateRef);
    if(!listingSnap.exists())throw new Error("Listing not found.");
    const item=listingSnap.data();
+   // Enforce the approval prerequisite inside the transaction, not only in the UI.
+   if(item.approvalStatus!=="approved")throw new Error("Only an Approved listing can be activated or deactivated.");
    if(active){
     const existingPrivate=privateSnap.exists()?privateSnap.data():{};
     const existingName=String(existingPrivate.contactName||"").trim();

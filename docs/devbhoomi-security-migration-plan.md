@@ -1,6 +1,7 @@
 # Devbhoomi security correction — isolated branch plan
 
-Date: 2026-12-16\nLast branch review: Rent/Stay privacy separation prepared; runtime and Rules tests still NOT RUN.
+Date: 2026-12-16 
+Last branch review: Rent/Stay privacy separation prepared; runtime and Rules tests still NOT RUN.
 Target branch: `security-correction-devbhoomi-2026-12-16`
 Production status: NOT deployed. No Firebase Rules or live documents changed.
 

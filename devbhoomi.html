@@ -1863,27 +1863,11 @@ import {
     }
 
     function propertyIsPubliclyEligible(property) {
-        // Transition bridge: normalized records must pass all three gates.
-        // Legacy records remain visible only until the separately approved data
-        // migration is complete. Firestore Rules, not this UI filter, are the
-        // actual security boundary.
-        const hasNormalizedState =
-            Object.prototype.hasOwnProperty.call(property, "approvalStatus") ||
-            Object.prototype.hasOwnProperty.call(property, "active") ||
-            Object.prototype.hasOwnProperty.call(property, "availability");
-
-        if (hasNormalizedState) {
-            return property.approvalStatus === "approved" &&
-                property.active === true &&
-                property.availability === "available";
-        }
-
-        // Do not auto-publish the old STAY Requirement test/request record.
-        if (String(property.title || "").trim().toLowerCase() === "stay requirement") {
-            return false;
-        }
-
-        return String(property.status || "").trim().toLowerCase() === "available";
+        // Defence in depth: Firestore Rules and the query enforce the same gates.
+        // Legacy records without normalized fields stay hidden until migrated.
+        return property.approvalStatus === "approved" &&
+            property.active === true &&
+            property.availability === "available";
     }
 
 
@@ -2011,8 +1995,8 @@ import {
             const location = property.location || "Location available";
             const price = property.price || "Price on request";
             const area = property.area || "";
-            const image = property.image || "images/property1.jpg";
-            const status = property.status || "Available";
+            const image = property.image || property.imageUrl || "images/property1.jpg";
+            const status = property.availability || property.status || "Available";
 
             const statusClass =
                 String(status).toLowerCase() === "sold"
@@ -2331,15 +2315,16 @@ import {
 
         try {
 
-            const propertiesRef =
-                collection(db, "properties");
+            // Match the Firestore Rules exactly. Rules are not filters:
+            // every public query must include all approved/active/available constraints.
+            // This intentionally excludes legacy records until they are migrated.
+            const propertiesRef = query(
+                collection(db, "properties"),
+                where("approvalStatus", "==", "approved"),
+                where("active", "==", true),
+                where("availability", "==", "available")
+            );
 
-            /*
-             * Accept all versions:
-             * featured = "yes"
-             * featured = "Yes"
-             * featured = true
-             */
             onSnapshot(propertiesRef, (snapshot) => {
 
                 plotinkAllFeatured = [];

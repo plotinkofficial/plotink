@@ -1,7 +1,7 @@
 # Devbhoomi security correction — isolated branch plan
 
 Date: 2026-12-16
-Last branch review: Rent/Stay privacy separation prepared; runtime and Rules tests still NOT RUN.
+Last branch review: Firestore Emulator Rules suite executed locally by the owner on 2026-12-16; 11 passed, 0 failed.
 Target branch: `security-correction-devbhoomi-2026-12-16`
 Production status: NOT deployed. No Firebase Rules or live documents changed.
 
@@ -50,8 +50,8 @@ Existing counter documents are `rent` and `stay`; current values are rent=20 and
 10. The public submission currently creates only Pending + Inactive Rent/Stay documents; the contact fields remain on that inaccessible pending document until Admin approval/migration. The draft Rules validate these fields on create and allow only Admin to read pending documents. Public reads are limited to Approved + Active. Do not enable these Rules until Emulator tests confirm this behavior and every currently Approved + Active legacy listing has been migrated.
 11. Wire Quick Enquiry / property enquiry actions to a validated `customer_leads` create flow. Record click events as `whatsapp_clicked` / `call_clicked`, not message received / call connected.
 12. Validate public forms and Worker endpoints against size, content type, image signature, Turnstile, rate and origin checks. Do not put Cloudinary secrets in browser code.
-13. DONE ON THIS BRANCH: Added a local-only Firestore Emulator test harness (`firebase.emulator.json`, `tests/firestore.rules.test.mjs`, `package.json`) and a run guide. It uses project ID `demo-devbhoomi-security` and does not point at the live Firebase project. The suite is prepared but has NOT been executed; do not treat it as a test pass.
-14. Run the emulator suite, fix compiler/runtime failures, then separately test the Admin UI migration transactions with sanitized fixtures and reconcile listing IDs/counts.
+13. DONE ON THIS BRANCH: Added a local-only Firestore Emulator test harness (`firebase.emulator.json`, `tests/firestore.rules.test.mjs`, `package.json`) and a run guide. The owner ran it locally on 2026-12-16 using project ID `demo-devbhoomi-security`: 11 tests passed, 0 failed. This is Emulator evidence only, not a live Rules or data-migration result.
+14. DONE: Owner ran the Emulator suite successfully (11 passed, 0 failed). NEXT: separately test the actual Admin UI migration transactions with sanitized fixtures and reconcile listing IDs/counts; the synthetic migration test is not an end-to-end UI test.
 15. Only after the migrated data and all client queries are ready, review and test Firestore Rules in a Firebase Emulator or isolated test project.
 16. Deploy Rules and website only after a separate, explicit production approval and a verified rollback backup.
 ## Proposed normalized document shape
@@ -89,4 +89,4 @@ Customer lead:
 - No production change is made as part of branch preparation.
 
 ## Test status
-This file is a migration and acceptance plan, not evidence that the live database has been migrated or that Firebase Emulator tests have passed. Those tests require an isolated Firebase Emulator/test project and a full repository test harness. Any test not actually executed must remain marked NOT RUN.
+The owner executed `npm run test:rules` locally on 2026-12-16 against the Firestore Emulator project `demo-devbhoomi-security`: 11 passed, 0 failed, 0 skipped; command exited with code 0. The suite tests the draft Rules and sanitized fixtures only. It does NOT prove that live Firebase Rules are deployed, live records are migrated, or the browser Admin UI has been exercised. Admin UI migration, full inventory reconciliation, Worker security, public forms, and mobile browser checks remain NOT RUN.

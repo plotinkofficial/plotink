@@ -7,7 +7,7 @@ Production status: NOT deployed. No Firebase Rules or live documents changed.
 
 ## Non-negotiable safety conditions
 - Keep `main` and the live site unchanged until the owner separately approves a reviewed release.
-- Do not apply Firestore Rules before the data and frontend migration are complete.
+- Do not apply the full target Rules draft before data migration is complete. The Admin migration tool first needs a narrowly scoped, separately reviewed Rules change granting Admin-only access to `rentStayPrivate`; that staged change must preserve the current `rentStayListings` public-read behavior and pending/inactive submission path. Never deploy the full draft as a shortcut.
 - Preserve every existing Firestore document ID, Rent/Stay counter ID and counter value.
 - Preserve the current Advertisement approval workflow: Pending / Approved / Rejected, Active on/off, display order.
 - Keep the current single-admin login working during this phase.
@@ -43,14 +43,15 @@ Existing counter documents are `rent` and `stay`; current values are rent=20 and
    - retain title/type/location/price/area/description/imageUrl/featured/createdAt/updatedAt
 4. DONE ON THIS BRANCH: public property query now requests only approved + active + available records; UI eligibility repeats the same checks. The public query is aligned with the target Rules. Do not rely on browser-side filtering as a security boundary.
 5. DONE ON THIS BRANCH: Admin Property Add/Edit writes normalized approval/active/availability fields, retains legacy `status` for compatibility, and blocks Active=ON unless Approved + Available. Legacy records default to Pending and Inactive when opened for editing; the admin must review and deliberately change their state.
-6. DONE ON THIS BRANCH: Admin loads `rentStayPrivate` separately and merges it only in the authenticated Admin view. The “Move Old Contacts to Private” action copies each legacy contact into a private document keyed by the SAME listing document ID, then removes the public `contactName` and `phone` fields in a per-document transaction. It preserves listing IDs and counters and reports moved/already-private/skipped counts.
-7. DONE ON THIS BRANCH: Admin approval writes the private contact first and removes the public contact fields in the same transaction before setting the listing approved/active. Turning Active ON also requires a private contact record and removes any legacy public contact fields. Admin edits update the private document; deleting a listing also deletes its private contact document.
-8. DONE ON THIS BRANCH: Public Rent/Stay WhatsApp enquiry links route to agency number 8586854328 and do not read `x.phone` from listing data.
-9. The public submission currently creates only Pending + Inactive Rent/Stay documents; the contact fields remain on that inaccessible pending document until Admin approval/migration. The draft Rules validate these fields on create and allow only Admin to read pending documents. Public reads are limited to Approved + Active. Do not enable these Rules until Emulator tests confirm this behavior and every currently Approved + Active legacy listing has been migrated.
-10. Wire Quick Enquiry / property enquiry actions to a validated `customer_leads` create flow. Record click events as `whatsapp_clicked` / `call_clicked`, not message received / call connected.
-11. Validate public forms and Worker endpoints against size, content type, image signature, Turnstile, rate and origin checks. Do not put Cloudinary secrets in browser code.
-12. Only after the migrated data and all client queries are ready, review and test Firestore Rules in a Firebase Emulator or isolated test project.
-13. Deploy Rules and website only after a separate, explicit production approval and a verified rollback backup.
+6. Before running the Admin migration in production, separately review and approve a minimal staged Rules change that allows only Admin read/write access to `rentStayPrivate`. Keep the existing Rent/Stay public read behavior unchanged during this stage; do not deploy the complete `firestore.rules.draft` yet. The Admin migration cannot run until this collection permission exists.
+7. DONE ON THIS BRANCH: Admin loads `rentStayPrivate` separately and merges it only in the authenticated Admin view. The “Move Old Contacts to Private” action copies each legacy contact into a private document keyed by the SAME listing document ID, then removes the public `contactName` and `phone` fields in a per-document transaction. It preserves listing IDs and counters and reports moved/already-private/skipped counts.
+8. DONE ON THIS BRANCH: Admin approval writes the private contact first and removes the public contact fields in the same transaction before setting the listing approved/active. Turning Active ON also requires a private contact record and removes any legacy public contact fields. Admin edits update the private document; deleting a listing also deletes its private contact document.
+9. DONE ON THIS BRANCH: Public Rent/Stay WhatsApp enquiry links route to agency number 8586854328 and do not read `x.phone` from listing data.
+10. The public submission currently creates only Pending + Inactive Rent/Stay documents; the contact fields remain on that inaccessible pending document until Admin approval/migration. The draft Rules validate these fields on create and allow only Admin to read pending documents. Public reads are limited to Approved + Active. Do not enable these Rules until Emulator tests confirm this behavior and every currently Approved + Active legacy listing has been migrated.
+11. Wire Quick Enquiry / property enquiry actions to a validated `customer_leads` create flow. Record click events as `whatsapp_clicked` / `call_clicked`, not message received / call connected.
+12. Validate public forms and Worker endpoints against size, content type, image signature, Turnstile, rate and origin checks. Do not put Cloudinary secrets in browser code.
+13. Only after the migrated data and all client queries are ready, review and test Firestore Rules in a Firebase Emulator or isolated test project.
+14. Deploy Rules and website only after a separate, explicit production approval and a verified rollback backup.
 ## Proposed normalized document shape
 Property public document:
 - `title`, `type`, `location`, `price`

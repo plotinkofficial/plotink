@@ -267,9 +267,9 @@ test("Admin Rent/Stay contact migration preserves private data, removes public c
   assert.equal(migratedPrivate.contactName, "Test Owner");
   assert.equal(migratedPrivate.phone, "9876543210");
 
-  const alreadyPrivateListing = (await getDoc(doc(adminDb, "rentStayListings", "already-private"))).data();
-  assert.equal(alreadyPrivateListing.contactName, undefined);
-  assert.equal(alreadyPrivateListing.phone, undefined);
+  const alreadyPrivateListingAfterMigration = (await getDoc(doc(adminDb, "rentStayListings", "already-private"))).data();
+  assert.equal(alreadyPrivateListingAfterMigration.contactName, undefined);
+  assert.equal(alreadyPrivateListingAfterMigration.phone, undefined);
 
   const skippedListing = (await getDoc(doc(adminDb, "rentStayListings", "invalid-public"))).data();
   assert.equal(skippedListing.contactName, "Test Owner");

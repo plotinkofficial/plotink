@@ -22,7 +22,7 @@ Status legend: NOT RUN = no execution evidence yet; PASS = executed and passed; 
 | R-04 | Privacy | Public reads rentStayPrivate | Permission denied | NOT RUN |
 | R-05 | Migration | Move owner contact to private doc | Same listing ID; values match before source removal | NOT RUN |
 | R-06 | Counters | Read existing rent/stay counter docs | Values remain rent=20 and stay=2 | NOT RUN |
-| R-07 | Admin | Approve/reject/activate/edit/delete | Admin workflow works | NOT RUN |
+| R-07 | Admin | Approve/reject/activate/edit/delete | Admin workflow works | NOT RUN |\n| R-08 | Privacy | Admin migration button | Copies contacts to same-ID private docs and deletes public fields; reports skipped records | NOT RUN |\n| R-09 | Privacy | Approve pending listing | Private write and public-field deletion occur before approved/active state in one transaction | NOT RUN |\n| R-10 | Privacy | Turn Active ON | Refuses activation without private contact; removes any legacy public contact fields | NOT RUN |\n| R-11 | Privacy | Admin edit/delete | Edit writes private contact only; delete removes private record too | NOT RUN |\n| R-12 | Public UI | Rent/Stay WhatsApp enquiry | Always routes to agency number 8586854328, never provider number | NOT RUN |
 | E-01 | Leads | Valid public lead | One record created with expected source/status | NOT RUN |
 | E-02 | Leads | Invalid/extra fields or malformed mobile | Rejected by Rules | NOT RUN |
 | E-03 | Leads | Anonymous read | Permission denied | NOT RUN |
@@ -44,9 +44,9 @@ Status legend: NOT RUN = no execution evidence yet; PASS = executed and passed; 
 | C-03 | Admin blocks Active=ON unless Approved + Available | PASS |
 | C-04 | Admin writes normalized fields and retains legacy status compatibility | PASS |
 | C-05 | Property card and detail image resolve image or imageUrl | PASS |
-| C-06 | Firestore where/query imports are present | PASS |
+| C-06 | Firestore where/query imports are present | PASS |\n| C-07 | Public Rent/Stay enquiry link uses agency number and does not read listing phone | PASS (source inspection) |\n| C-08 | Admin Rent/Stay migration writes same-ID private docs and deletes public contact fields | PASS (source inspection) |\n| C-09 | Admin approval/activation paths enforce private contact before public visibility | PASS (source inspection; runtime NOT RUN) |
 
-These are source-text checks only. They do not prove JavaScript runtime behavior, Firestore query execution, Rules correctness, or preservation of live data.
+These are source-text checks only. They do not prove JavaScript runtime behavior, Firestore transaction execution, Rules correctness, migration completeness, or preservation of live data. The new Rent/Stay migration and Admin actions still require Emulator testing.
 
 ## Required test setup
 - Firebase Emulator Suite or a separate disposable Firebase project.

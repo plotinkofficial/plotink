@@ -18,7 +18,7 @@ npm run test:rules
 
 The command starts only the Firestore Emulator using `firebase.emulator.json`, runs the test suite, and shuts the emulator down. It uses the non-production project ID `demo-devbhoomi-security`.
 
-**Execution status:** The test files and command are prepared on the security branch, but `npm install` and `npm run test:rules` have NOT been run in this session. Do not interpret test preparation or source inspection as a passing test result.
+**Execution status:** The user successfully ran the original 10 Rules tests locally on 2026-12-16 (`# pass 10`, `# fail 0`). A further migration-transaction test was then added on the security branch. That additional test has NOT yet been run; rerun the full suite after downloading the latest branch ZIP. Do not treat the earlier 10-test result as covering the new test.
 
 ## What is covered
 - Public Rent/Stay submissions are restricted to valid Pending + Inactive records.
@@ -28,6 +28,7 @@ The command starts only the Firestore Emulator using `firebase.emulator.json`, r
 - Public property visibility requires Approved + Active + Available.
 - Ads require Approved + Active for public reads.
 - Rent/Stay counters are Admin-only and seeded only inside the emulator.
+- A sanitized Admin-context transaction test covers migration of legacy public contacts to `rentStayPrivate`, already-private records, invalid records being skipped without deletion, private-record precedence when both copies exist, and unchanged counter values.
 - Validated lead creation and pending property submission rules.
 
 The Admin UID in the draft rules is the literal test placeholder `ADMIN_UID_PLACEHOLDER`. It is not a production UID and must never be deployed.
@@ -40,4 +41,4 @@ The Admin UID in the draft rules is the literal test placeholder `ADMIN_UID_PLAC
 - The tests use sanitized synthetic fixtures, not the user's real records.
 
 ## Known test scope limits
-These Rules tests do not execute browser JavaScript or the Admin migration button. They verify Firestore permissions and schema constraints only. Admin UI transaction tests, migration reconciliation, Worker security, and mobile browser checks remain separate release gates.
+The migration test exercises the equivalent Firestore transaction pattern with synthetic emulator fixtures; it does not click or execute the actual browser Admin migration button. Full Admin UI behavior, real-record reconciliation, Worker security, and mobile browser checks remain separate release gates.

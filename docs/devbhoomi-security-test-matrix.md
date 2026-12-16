@@ -36,6 +36,18 @@ Status legend: NOT RUN = no execution evidence yet; PASS = executed and passed; 
 | UX-02 | Forms | Successful submission | Shows “Submit successful! We will connect with you soon.” | NOT RUN |
 | UX-03 | Public UI | Mobile property and Rent/Stay cards | Readable, correct enquiry destination | NOT RUN |
 
+## Branch-level source checks (executed 2026-12-16)
+| ID | Check | Result |
+|---|---|---|
+| C-01 | Public property query contains approvalStatus=approved, active=true and availability=available | PASS |
+| C-02 | Public UI rejects records without all three normalized fields; no legacy public fallback | PASS |
+| C-03 | Admin blocks Active=ON unless Approved + Available | PASS |
+| C-04 | Admin writes normalized fields and retains legacy status compatibility | PASS |
+| C-05 | Property card and detail image resolve image or imageUrl | PASS |
+| C-06 | Firestore where/query imports are present | PASS |
+
+These are source-text checks only. They do not prove JavaScript runtime behavior, Firestore query execution, Rules correctness, or preservation of live data.
+
 ## Required test setup
 - Firebase Emulator Suite or a separate disposable Firebase project.
 - Sanitized fixtures representing all 8 property records, all Ads records, 4 Rent/Stay records and both counters.

@@ -555,12 +555,15 @@ async function updateRentStayState(id,state){
     }
     const contactName=String(item.contactName||"").trim();
     const phone=String(item.phone||"").replace(/\D/g,"");
+    const existingPrivate=privateSnap.exists()?privateSnap.data():{};
+    const existingPrivateName=String(existingPrivate.contactName||"").trim();
+    const existingPrivatePhone=String(existingPrivate.phone||"").replace(/\D/g,"");
     const privateData={listingId,updatedAt:serverTimestamp()};
-    if(!privateSnap.exists()){
+    if(!existingPrivateName||existingPrivatePhone.length<10||existingPrivatePhone.length>15){
      if(!contactName||phone.length<10||phone.length>15)throw new Error("Private contact details are missing. Please move or add the owner contact before approval.");
      privateData.contactName=contactName;
      privateData.phone=phone;
-     privateData.createdAt=item.createdAt||serverTimestamp();
+     privateData.createdAt=existingPrivate.createdAt||item.createdAt||serverTimestamp();
     }
     transaction.set(privateRef,privateData,{merge:true});
     transaction.update(listingRef,{listingId,contactName:deleteField(),phone:deleteField(),approvalStatus:"approved",active:true,updatedAt:serverTimestamp(),reviewedAt:serverTimestamp(),reviewedBy:auth.currentUser.uid});
@@ -579,11 +582,18 @@ async function toggleRentStayActive(id,active){
    const listingSnap=await transaction.get(listingRef),privateSnap=await transaction.get(privateRef);
    if(!listingSnap.exists())throw new Error("Listing not found.");
    const item=listingSnap.data();
-   if(active&&!privateSnap.exists()){
-    const contactName=String(item.contactName||"").trim();
-    const phone=String(item.phone||"").replace(/\D/g,"");
-    if(!contactName||phone.length<10||phone.length>15)throw new Error("Private contact details are missing. Move or add the owner contact before activating this listing.");
-    transaction.set(privateRef,{listingId:item.listingId||"",contactName,phone,createdAt:item.createdAt||serverTimestamp(),updatedAt:serverTimestamp()});
+   if(active){
+    const existingPrivate=privateSnap.exists()?privateSnap.data():{};
+    const existingName=String(existingPrivate.contactName||"").trim();
+    const existingPhone=String(existingPrivate.phone||"").replace(/\D/g,"");
+    if(!existingName||existingPhone.length<10||existingPhone.length>15){
+     const contactName=String(item.contactName||"").trim();
+     const phone=String(item.phone||"").replace(/\D/g,"");
+     if(!contactName||phone.length<10||phone.length>15)throw new Error("Private contact details are missing. Move or add the owner contact before activating this listing.");
+     transaction.set(privateRef,{listingId:item.listingId||"",contactName,phone,createdAt:existingPrivate.createdAt||item.createdAt||serverTimestamp(),updatedAt:serverTimestamp()},{merge:true});
+    }else{
+     transaction.set(privateRef,{listingId:item.listingId||"",updatedAt:serverTimestamp()},{merge:true});
+    }
    }
    transaction.update(listingRef,{...(active?{contactName:deleteField(),phone:deleteField()}:{}),active:!!active,updatedAt:serverTimestamp()});
   });
@@ -629,12 +639,18 @@ async function migrateRentStayPrivateContacts(){
     if(!listingSnap.exists())return "skipped";
     const data=listingSnap.data();
     const hasPublicContact=!!(data.contactName||data.phone);
-    if(!hasPublicContact&&privateSnap.exists())return "already";
-    if(!privateSnap.exists()){
+    const existingPrivate=privateSnap.exists()?privateSnap.data():{};
+    const existingName=String(existingPrivate.contactName||"").trim();
+    const existingPhone=String(existingPrivate.phone||"").replace(/\D/g,"");
+    const validPrivate=!!existingName&&existingPhone.length>=10&&existingPhone.length<=15;
+    if(!hasPublicContact&&validPrivate)return "already";
+    if(!validPrivate){
      const contactName=String(data.contactName||"").trim();
      const phone=String(data.phone||"").replace(/\D/g,"");
      if(!contactName||phone.length<10||phone.length>15)return "skipped";
-     transaction.set(privateRef,{listingId:data.listingId||"",contactName,phone,createdAt:data.createdAt||serverTimestamp(),updatedAt:serverTimestamp()});
+     transaction.set(privateRef,{listingId:data.listingId||"",contactName,phone,createdAt:existingPrivate.createdAt||data.createdAt||serverTimestamp(),updatedAt:serverTimestamp()},{merge:true});
+    }else if(hasPublicContact){
+     transaction.set(privateRef,{listingId:data.listingId||"",updatedAt:serverTimestamp()},{merge:true});
     }
     if(hasPublicContact)transaction.update(listingRef,{contactName:deleteField(),phone:deleteField(),updatedAt:serverTimestamp()});
     return hasPublicContact?"moved":"already";

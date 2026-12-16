@@ -40,8 +40,8 @@ Existing counter documents are `rent` and `stay`; current values are rent=20 and
    - `availability`: available | sold | rented | unavailable
    - `listingPurpose`: sale | rent | stay (where applicable)
    - retain title/type/location/price/area/description/imageUrl/featured/createdAt/updatedAt
-4. Update the public property query and render filters to show only approved + active + available records. Do not rely on browser-side filtering as a security boundary.
-5. Update Admin Property Add/Edit so new records always write normalized fields; retain legacy `status` only for compatibility during transition.
+4. DONE ON THIS BRANCH: public property query now requests only approved + active + available records; UI eligibility repeats the same checks. The public query is aligned with the target Rules. Do not rely on browser-side filtering as a security boundary.
+5. DONE ON THIS BRANCH: Admin Property Add/Edit writes normalized approval/active/availability fields, retains legacy `status` for compatibility, and blocks Active=ON unless Approved + Available. Legacy records default to Pending and Inactive when opened for editing; the admin must review and deliberately change their state.
 6. For Rent/Stay, copy `contactName` and `phone` into a private document keyed by the SAME listing document ID in `rentStayPrivate`. Verify each copy before removing those fields from public documents. Never change listing IDs or counter values.
 7. Change Rent/Stay public enquiry buttons to agency contact only. Do not render owner/dealer phone numbers.
 8. Wire Quick Enquiry / property enquiry actions to a validated `customer_leads` create flow. Record click events as `whatsapp_clicked` / `call_clicked`, not message received / call connected.

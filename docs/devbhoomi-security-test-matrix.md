@@ -53,6 +53,7 @@ Status legend: NOT RUN = no execution evidence yet; PASS = executed and passed; 
 | C-07 | Public Rent/Stay enquiry link uses agency number and does not read listing phone | PASS (source inspection) |
 | C-08 | Admin Rent/Stay migration writes same-ID private docs and deletes public contact fields | PASS (source inspection) |
 | C-09 | Admin approval/activation paths enforce private contact before public visibility | PASS (source inspection; runtime NOT RUN) |
+| C-10 | Rent/Stay Active toggle independently enforces Approved state inside the Firestore transaction | PASS (source inspection) |
 
 These are source-text checks only. They do not prove JavaScript runtime behavior, Firestore transaction execution, Rules correctness, migration completeness, or preservation of live data. The new Rent/Stay migration and Admin actions still require Emulator testing.
 
@@ -66,6 +67,7 @@ These are source-text checks only. They do not prove JavaScript runtime behavior
 | EM-08 | Emulator | Customer leads | Valid anonymous create allowed; invalid phone and public read denied | PASS |
 | EM-09 | Emulator | Pending property submission | Valid phone accepted; invalid phone rejected | PASS |
 | EM-10 | Emulator | Synthetic Admin contact migration transaction | Same-ID private contact migration, private-record precedence, invalid record skipped without deletion, counters unchanged | PASS |
+| EM-11 | Emulator | Admin activation transaction | Rejects non-approved activation, requires valid private contact, removes public contacts on activation, supports deactivation | NOT RUN |
 
 ## Required test setup
 - Local test harness added: `package.json`, `firebase.emulator.json`, `tests/firestore.rules.test.mjs`, and `docs/local-firestore-emulator-tests.md`.

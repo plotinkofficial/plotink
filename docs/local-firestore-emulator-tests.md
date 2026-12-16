@@ -18,6 +18,8 @@ npm run test:rules
 
 The command starts only the Firestore Emulator using `firebase.emulator.json`, runs the test suite, and shuts the emulator down. It uses the non-production project ID `demo-devbhoomi-security`.
 
+**Execution status:** The test files and command are prepared on the security branch, but `npm install` and `npm run test:rules` have NOT been run in this session. Do not interpret test preparation or source inspection as a passing test result.
+
 ## What is covered
 - Public Rent/Stay submissions are restricted to valid Pending + Inactive records.
 - Pending Rent/Stay documents are not publicly readable.

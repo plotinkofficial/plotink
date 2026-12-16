@@ -18,7 +18,7 @@ npm run test:rules
 
 The command starts only the Firestore Emulator using `firebase.emulator.json`, runs the test suite, and shuts the emulator down. It uses the non-production project ID `demo-devbhoomi-security`.
 
-**Execution status:** The user successfully ran the original 10 Rules tests locally on 2026-12-16 (`# pass 10`, `# fail 0`). A further migration-transaction test was then added on the security branch. That additional test has NOT yet been run; rerun the full suite after downloading the latest branch ZIP. Do not treat the earlier 10-test result as covering the new test.
+**Execution status:** The owner ran the latest branch suite locally on 2026-12-16. Result: `# tests 11`, `# pass 11`, `# fail 0`, `# skipped 0`; script exited successfully (code 0), in approximately 4.89 seconds. The run used the demo project ID `demo-devbhoomi-security`. This verifies the 11 automated Emulator tests only; it does not execute the browser Admin UI or touch live Firebase data.
 
 ## What is covered
 - Public Rent/Stay submissions are restricted to valid Pending + Inactive records.

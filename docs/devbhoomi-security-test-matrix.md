@@ -56,20 +56,21 @@ Status legend: NOT RUN = no execution evidence yet; PASS = executed and passed; 
 
 These are source-text checks only. They do not prove JavaScript runtime behavior, Firestore transaction execution, Rules correctness, migration completeness, or preservation of live data. The new Rent/Stay migration and Admin actions still require Emulator testing.
 
-| EM-01 | Emulator | Rent/Stay private contact access | Anonymous denied; Admin allowed | NOT RUN |
-| EM-02 | Emulator | Public Rent/Stay submission | Valid Pending + Inactive succeeds; Active/bad phone/extra field fails | NOT RUN |
-| EM-03 | Emulator | Rent/Stay visibility | Pending/rejected/inactive denied publicly; approved + active allowed | NOT RUN |
-| EM-04 | Emulator | Rent/Stay mutation | Public update denied; Admin update allowed | NOT RUN |
-| EM-05 | Emulator | Property visibility | Only approved + active + available readable publicly | NOT RUN |
-| EM-06 | Emulator | Advertisement visibility | Only approved + active readable publicly | NOT RUN |
-| EM-07 | Emulator | Counters | Public denied; Admin reads rent=20 and stay=2 in emulator fixtures | NOT RUN |
-| EM-08 | Emulator | Customer leads | Valid anonymous create allowed; invalid phone and public read denied | NOT RUN |
-| EM-09 | Emulator | Pending property submission | Valid phone accepted; invalid phone rejected | NOT RUN |
+| EM-01 | Emulator | Rent/Stay private contact access | Anonymous denied; Admin allowed | PASS |
+| EM-02 | Emulator | Public Rent/Stay submission | Valid Pending + Inactive succeeds; Active/bad phone/extra field fails | PASS |
+| EM-03 | Emulator | Rent/Stay visibility | Pending/rejected/inactive denied publicly; approved + active allowed | PASS |
+| EM-04 | Emulator | Rent/Stay mutation | Public update denied; Admin update allowed | PASS |
+| EM-05 | Emulator | Property visibility | Only approved + active + available readable publicly | PASS |
+| EM-06 | Emulator | Advertisement visibility | Only approved + active readable publicly | PASS |
+| EM-07 | Emulator | Counters | Public denied; Admin reads rent=20 and stay=2 in emulator fixtures | PASS |
+| EM-08 | Emulator | Customer leads | Valid anonymous create allowed; invalid phone and public read denied | PASS |
+| EM-09 | Emulator | Pending property submission | Valid phone accepted; invalid phone rejected | PASS |
+| EM-10 | Emulator | Synthetic Admin contact migration transaction | Same-ID private contact migration, private-record precedence, invalid record skipped without deletion, counters unchanged | PASS |
 
 ## Required test setup
 - Local test harness added: `package.json`, `firebase.emulator.json`, `tests/firestore.rules.test.mjs`, and `docs/local-firestore-emulator-tests.md`.
 - Run `npm install` then `npm run test:rules` from the repository root. The script starts only the local Firestore Emulator with project ID `demo-devbhoomi-security`.
-- The automated test suite has been prepared but NOT executed in this environment. Keep EM-01 to EM-09 as NOT RUN until command output is reviewed.
+- Owner executed `npm run test:rules` locally on 2026-12-16 against `demo-devbhoomi-security`: 11 passed, 0 failed, 0 skipped (4.89 seconds). EM-01 to EM-10 are PASS for the sanitized Emulator suite only. This does not mark Admin UI, live data, Worker, form, or mobile tests as passed.
 - Firebase Emulator Suite or a separate disposable Firebase project.
 - Sanitized fixtures representing all 8 property records, all Ads records, 4 Rent/Stay records and both counters.
 - No production credentials, live data writes or live Rules deployment.

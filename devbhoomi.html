@@ -1862,8 +1862,35 @@ import {
         return haystack.includes(plotinkSearchTerm);
     }
 
+    function propertyIsPubliclyEligible(property) {
+        // Transition bridge: normalized records must pass all three gates.
+        // Legacy records remain visible only until the separately approved data
+        // migration is complete. Firestore Rules, not this UI filter, are the
+        // actual security boundary.
+        const hasNormalizedState =
+            Object.prototype.hasOwnProperty.call(property, "approvalStatus") ||
+            Object.prototype.hasOwnProperty.call(property, "active") ||
+            Object.prototype.hasOwnProperty.call(property, "availability");
+
+        if (hasNormalizedState) {
+            return property.approvalStatus === "approved" &&
+                property.active === true &&
+                property.availability === "available";
+        }
+
+        // Do not auto-publish the old STAY Requirement test/request record.
+        if (String(property.title || "").trim().toLowerCase() === "stay requirement") {
+            return false;
+        }
+
+        return String(property.status || "").trim().toLowerCase() === "available";
+    }
+
+
     function getFilteredProperties() {
         return plotinkAllFeatured.filter(property => {
+
+            if (!propertyIsPubliclyEligible(property)) return false;
 
             const rawLocation = normaliseLocation(property.location);
             const sumanPageMatch = !PLOTINK_SUMAN_PAGE || rawLocation.toLowerCase().includes(PLOTINK_SUMAN_LOCATION.toLowerCase());

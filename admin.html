@@ -133,8 +133,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0
 
   <section id="rentStayPanel" class="panel">
     <section class="card">
-      <div class="section-head"><h2>Rent | Stay Listing Management</h2><button id="refreshRentStayBtn" class="btn btn-dark" type="button">Refresh</button></div>
-      <div class="notice">Public submissions पहले Pending रहेंगी। Approve करने के बाद Active ON/OFF करें। Listing ID edit नहीं होगी और delete करने पर भी दोबारा जारी नहीं होगी।</div>
+      <div class="section-head"><h2>Rent | Stay Listing Management</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="migrateRentStayPrivateBtn" class="btn btn-secondary" type="button">Move Old Contacts to Private</button><button id="refreshRentStayBtn" class="btn btn-dark" type="button">Refresh</button></div></div>
+      <div class="notice">Owner का नाम और मोबाइल केवल Admin के लिए rentStayPrivate में रहेगा। पुराने records के लिए “Move Old Contacts to Private” चलाएँ। Listing IDs और Counters नहीं बदलेंगे। Public submissions Pending रहेंगी।</div>
       <div class="stats">
         <div class="stat"><strong id="rsPendingCount">0</strong><span>Pending</span></div>
         <div class="stat"><strong id="rsApprovedCount">0</strong><span>Approved</span></div>
@@ -155,7 +155,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, addDoc, getDocs, getDoc, doc, updateDoc, deleteDoc, serverTimestamp, query, orderBy, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, addDoc, getDocs, getDoc, doc, updateDoc, deleteDoc, deleteField, serverTimestamp, query, orderBy, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* Firebase project configuration */
 const firebaseConfig = {
@@ -441,7 +441,12 @@ async function loadRentStayListings(){
   let snap;
   try{snap=await getDocs(query(collection(db,"rentStayListings"),orderBy("createdAt","desc")))}
   catch(qe){snap=await getDocs(collection(db,"rentStayListings"))}
-  cachedRentStay=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  const privateSnap=await getDocs(collection(db,"rentStayPrivate"));
+  const privateById=new Map(privateSnap.docs.map(d=>[d.id,d.data()]));
+  cachedRentStay=snap.docs.map(d=>{
+   const publicData=d.data(),privateData=privateById.get(d.id)||{};
+   return {id:d.id,...publicData,contactName:privateData.contactName||publicData.contactName||"",phone:privateData.phone||publicData.phone||"",privateContactExists:!!privateById.get(d.id)};
+  }).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
   renderRentStayListings();
  }catch(err){
   console.error("Rent/Stay admin load:",err);
@@ -497,6 +502,8 @@ async function updateRentStayState(id,state){
     const listingSnap=await transaction.get(listingRef);
     if(!listingSnap.exists())throw new Error("Listing not found.");
     const item=listingSnap.data();
+    const privateRef=doc(db,"rentStayPrivate",id);
+    const privateSnap=await transaction.get(privateRef);
     let listingId=item.listingId||"";
     if(!listingId){
      const category=item.category==="rent"?"rent":item.category==="stay"?"stay":"";
@@ -510,7 +517,20 @@ async function updateRentStayState(id,state){
      listingId=`${prefix}-${String(nextNumber).padStart(4,"0")}`;
      transaction.set(counterRef,{lastNumber:nextNumber,updatedAt:serverTimestamp()},{merge:true});
     }
-    transaction.update(listingRef,{listingId,approvalStatus:"approved",active:true,updatedAt:serverTimestamp(),reviewedAt:serverTimestamp(),reviewedBy:auth.currentUser.uid});
+    const contactName=String(item.contactName||"").trim();
+    const phone=String(item.phone||"").replace(/\D/g,"");
+    const existingPrivate=privateSnap.exists()?privateSnap.data():{};
+    const existingPrivateName=String(existingPrivate.contactName||"").trim();
+    const existingPrivatePhone=String(existingPrivate.phone||"").replace(/\D/g,"");
+    const privateData={listingId,updatedAt:serverTimestamp()};
+    if(!existingPrivateName||existingPrivatePhone.length<10||existingPrivatePhone.length>15){
+     if(!contactName||phone.length<10||phone.length>15)throw new Error("Private contact details are missing. Please move or add the owner contact before approval.");
+     privateData.contactName=contactName;
+     privateData.phone=phone;
+     privateData.createdAt=existingPrivate.createdAt||item.createdAt||serverTimestamp();
+    }
+    transaction.set(privateRef,privateData,{merge:true});
+    transaction.update(listingRef,{listingId,contactName:deleteField(),phone:deleteField(),approvalStatus:"approved",active:true,updatedAt:serverTimestamp(),reviewedAt:serverTimestamp(),reviewedBy:auth.currentUser.uid});
    });
   }else{
    await updateDoc(doc(db,"rentStayListings",id),{approvalStatus:"rejected",active:false,updatedAt:serverTimestamp(),reviewedAt:serverTimestamp(),reviewedBy:auth.currentUser.uid});
@@ -521,8 +541,29 @@ async function updateRentStayState(id,state){
 }
 async function toggleRentStayActive(id,active){
  try{
-  await updateDoc(doc(db,"rentStayListings",id),{active:!!active,updatedAt:serverTimestamp()});
-  showStatus(globalStatus,active?"Listing Active कर दी गई।":"Listing Deactivate कर दी गई।","success");
+  await runTransaction(db,async transaction=>{
+   const listingRef=doc(db,"rentStayListings",id),privateRef=doc(db,"rentStayPrivate",id);
+   const listingSnap=await transaction.get(listingRef),privateSnap=await transaction.get(privateRef);
+   if(!listingSnap.exists())throw new Error("Listing not found.");
+   const item=listingSnap.data();
+   // Enforce the approval prerequisite inside the transaction, not only in the UI.
+   if(item.approvalStatus!=="approved")throw new Error("Only an Approved listing can be activated or deactivated.");
+   if(active){
+    const existingPrivate=privateSnap.exists()?privateSnap.data():{};
+    const existingName=String(existingPrivate.contactName||"").trim();
+    const existingPhone=String(existingPrivate.phone||"").replace(/\D/g,"");
+    if(!existingName||existingPhone.length<10||existingPhone.length>15){
+     const contactName=String(item.contactName||"").trim();
+     const phone=String(item.phone||"").replace(/\D/g,"");
+     if(!contactName||phone.length<10||phone.length>15)throw new Error("Private contact details are missing. Move or add the owner contact before activating this listing.");
+     transaction.set(privateRef,{listingId:item.listingId||"",contactName,phone,createdAt:existingPrivate.createdAt||item.createdAt||serverTimestamp(),updatedAt:serverTimestamp()},{merge:true});
+    }else{
+     transaction.set(privateRef,{listingId:item.listingId||"",updatedAt:serverTimestamp()},{merge:true});
+    }
+   }
+   transaction.update(listingRef,{...(active?{contactName:deleteField(),phone:deleteField()}:{}),active:!!active,updatedAt:serverTimestamp()});
+  });
+  showStatus(globalStatus,active?"Listing Active कर दी गई। Private contact सुरक्षित है।":"Listing Deactivate कर दी गई।","success");
   await loadRentStayListings();
  }catch(err){showStatus(globalStatus,`Could not change Active status: ${friendlyError(err)}`,"error")}
 }
@@ -539,18 +580,68 @@ async function editRentStayDetails(id){
   showStatus(globalStatus,"Please enter valid details and a valid phone number.","warning");return;
  }
  try{
-  // listingId is deliberately not changed during edits.
-  await updateDoc(doc(db,"rentStayListings",id),{title:title.trim(),location:location.trim(),price:price.trim(),contactName:contactName.trim(),phone:digits,details:details.trim(),updatedAt:serverTimestamp()});
+  // Keep private contact data separate; listingId is deliberately unchanged.
+  await runTransaction(db,async transaction=>{
+   const listingRef=doc(db,"rentStayListings",id),privateRef=doc(db,"rentStayPrivate",id);
+   const listingSnap=await transaction.get(listingRef);
+   if(!listingSnap.exists())throw new Error("Listing not found.");
+   transaction.set(privateRef,{listingId:item.listingId||"",contactName:contactName.trim(),phone:digits,updatedAt:serverTimestamp()},{merge:true});
+   transaction.update(listingRef,{title:title.trim(),location:location.trim(),price:price.trim(),contactName:deleteField(),phone:deleteField(),details:details.trim(),updatedAt:serverTimestamp()});
+  });
   showStatus(globalStatus,`Listing ${item.listingId} updated. Listing ID unchanged.`,"success");
   await loadRentStayListings();
  }catch(err){showStatus(globalStatus,`Could not edit listing: ${friendlyError(err)}`,"error")}
 }
+async function migrateRentStayPrivateContacts(){
+ const button=$("migrateRentStayPrivateBtn");
+ if(!confirm("Move owner names and phone numbers from all Rent | Stay public listing documents into the admin-only rentStayPrivate collection? Listing IDs and counters will remain unchanged."))return;
+ button.disabled=true;
+ let moved=0,alreadyPrivate=0,skipped=0;
+ try{
+  for(const item of cachedRentStay){
+   const result=await runTransaction(db,async transaction=>{
+    const listingRef=doc(db,"rentStayListings",item.id),privateRef=doc(db,"rentStayPrivate",item.id);
+    const listingSnap=await transaction.get(listingRef),privateSnap=await transaction.get(privateRef);
+    if(!listingSnap.exists())return "skipped";
+    const data=listingSnap.data();
+    const hasPublicContact=!!(data.contactName||data.phone);
+    const existingPrivate=privateSnap.exists()?privateSnap.data():{};
+    const existingName=String(existingPrivate.contactName||"").trim();
+    const existingPhone=String(existingPrivate.phone||"").replace(/\D/g,"");
+    const validPrivate=!!existingName&&existingPhone.length>=10&&existingPhone.length<=15;
+    if(!hasPublicContact&&validPrivate)return "already";
+    if(!validPrivate){
+     const contactName=String(data.contactName||"").trim();
+     const phone=String(data.phone||"").replace(/\D/g,"");
+     if(!contactName||phone.length<10||phone.length>15)return "skipped";
+     transaction.set(privateRef,{listingId:data.listingId||"",contactName,phone,createdAt:existingPrivate.createdAt||data.createdAt||serverTimestamp(),updatedAt:serverTimestamp()},{merge:true});
+    }else if(hasPublicContact){
+     transaction.set(privateRef,{listingId:data.listingId||"",updatedAt:serverTimestamp()},{merge:true});
+    }
+    if(hasPublicContact)transaction.update(listingRef,{contactName:deleteField(),phone:deleteField(),updatedAt:serverTimestamp()});
+    return hasPublicContact?"moved":"already";
+   });
+   if(result==="moved")moved++;else if(result==="already")alreadyPrivate++;else skipped++;
+  }
+  showStatus(globalStatus,`Private contact migration complete. Moved: ${moved}, already private: ${alreadyPrivate}, skipped: ${skipped}. Listing IDs and counters unchanged.`,skipped?"warning":"success");
+  await loadRentStayListings();
+ }catch(err){
+  console.error("Rent/Stay private migration:",err);
+  showStatus(globalStatus,`Migration stopped safely. ${friendlyError(err)} Refresh the list and check which records were moved before retrying.`, "error");
+ }finally{button.disabled=false;}
+}
+$("migrateRentStayPrivateBtn").addEventListener("click",migrateRentStayPrivateContacts);
 async function deleteRentStayListing(id){
  const item=cachedRentStay.find(x=>x.id===id);
  if(!confirm(`Delete ${item?.listingId||"this listing"}? Its Listing ID will never be reused.`))return;
  try{
-  await deleteDoc(doc(db,"rentStayListings",id));
-  showStatus(globalStatus,"Listing deleted. Its ID counter will not be rolled back or reused.","success");
+  await runTransaction(db,async transaction=>{
+   const listingRef=doc(db,"rentStayListings",id),privateRef=doc(db,"rentStayPrivate",id);
+   const listingSnap=await transaction.get(listingRef),privateSnap=await transaction.get(privateRef);
+   if(listingSnap.exists())transaction.delete(listingRef);
+   if(privateSnap.exists())transaction.delete(privateRef);
+  });
+  showStatus(globalStatus,"Listing and its private contact deleted. Its ID counter will not be rolled back or reused.","success");
   await loadRentStayListings();
  }catch(err){showStatus(globalStatus,`Delete failed: ${friendlyError(err)}`,"error")}
 }

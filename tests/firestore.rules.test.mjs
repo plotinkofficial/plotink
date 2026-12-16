@@ -285,3 +285,67 @@ test("Admin Rent/Stay contact migration preserves private data, removes public c
   assert.equal((await getDoc(doc(adminDb, "rentStayCounters", "rent"))).data().lastNumber, 20);
   assert.equal((await getDoc(doc(adminDb, "rentStayCounters", "stay"))).data().lastNumber, 2);
 });
+
+
+test("Admin Rent/Stay activation transaction requires Approved state and a valid private contact", async () => {
+  const adminDb = testEnv.authenticatedContext(ADMIN_UID).firestore();
+  await seed("rentStayListings", "toggle-pending", rentStay({
+    listingId: "RNT-TEST-31", category: "rent", approvalStatus: "pending", active: false
+  }));
+  await seed("rentStayListings", "toggle-approved-no-contact", rentStay({
+    listingId: "STY-TEST-32", approvalStatus: "approved", active: false
+  }));
+  await seed("rentStayListings", "toggle-approved-private", rentStay({
+    listingId: "STY-TEST-33", approvalStatus: "approved", active: false
+  }));
+  await seed("rentStayPrivate", "toggle-approved-private", {
+    listingId: "STY-TEST-33", contactName: "Private Test Owner", phone: "9876543213"
+  });
+
+  async function setActive(id, active) {
+    return runTransaction(adminDb, async transaction => {
+      const listingRef = doc(adminDb, "rentStayListings", id);
+      const privateRef = doc(adminDb, "rentStayPrivate", id);
+      const listingSnap = await transaction.get(listingRef);
+      const privateSnap = await transaction.get(privateRef);
+      if (!listingSnap.exists()) throw new Error("Listing not found.");
+      const item = listingSnap.data();
+      if (item.approvalStatus !== "approved") {
+        throw new Error("Only an Approved listing can be activated or deactivated.");
+      }
+      if (active) {
+        const existingPrivate = privateSnap.exists() ? privateSnap.data() : {};
+        const existingName = String(existingPrivate.contactName || "").trim();
+        const existingPhone = String(existingPrivate.phone || "").replace(/\\D/g, "");
+        if (!existingName || existingPhone.length < 10 || existingPhone.length > 15) {
+          const contactName = String(item.contactName || "").trim();
+          const phone = String(item.phone || "").replace(/\\D/g, "");
+          if (!contactName || phone.length < 10 || phone.length > 15) {
+            throw new Error("Private contact details are missing.");
+          }
+          transaction.set(privateRef, {
+            listingId: item.listingId || "", contactName, phone,
+            createdAt: item.createdAt || serverTimestamp(), updatedAt: serverTimestamp()
+          }, { merge: true });
+        }
+      }
+      transaction.update(listingRef, {
+        ...(active ? { contactName: deleteField(), phone: deleteField() } : {}),
+        active: !!active, updatedAt: serverTimestamp()
+      });
+    });
+  }
+
+  await assert.rejects(setActive("toggle-pending", true), /Only an Approved listing/);
+  await assert.rejects(setActive("toggle-approved-no-contact", true), /Private contact details are missing/);
+  await assertSucceeds(setActive("toggle-approved-private", true));
+  const activeListing = (await getDoc(doc(adminDb, "rentStayListings", "toggle-approved-private"))).data();
+  assert.equal(activeListing.active, true);
+  assert.equal(activeListing.contactName, undefined);
+  assert.equal(activeListing.phone, undefined);
+  const privateContact = (await getDoc(doc(adminDb, "rentStayPrivate", "toggle-approved-private"))).data();
+  assert.equal(privateContact.contactName, "Private Test Owner");
+  assert.equal(privateContact.phone, "9876543213");
+  await assertSucceeds(setActive("toggle-approved-private", false));
+  assert.equal((await getDoc(doc(adminDb, "rentStayListings", "toggle-approved-private"))).data().active, false);
+});

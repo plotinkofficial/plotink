@@ -1,0 +1,142 @@
+// DRAFT ONLY — DO NOT PUBLISH TO FIREBASE
+// Branch: security-correction-devbhoomi-2026-12-16
+// Replace ADMIN_UID_PLACEHOLDER only in a controlled deployment process.
+// These rules are a target-state draft and are NOT safe to apply until data
+// migration + frontend query/schema changes are complete.
+//
+// IMPORTANT:
+// 1. Firestore rules cannot hide individual fields in a readable document.
+//    Rent/Stay contactName and phone must be moved to rentStayPrivate first.
+// 2. Existing properties use mixed legacy status values. Normalize every
+//    document before enabling approved/active/availability public reads.
+// 3. Test with Firebase Emulator / isolated project before any deployment.
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid == "ADMIN_UID_PLACEHOLDER";
+    }
+
+    function validPropertyCreate() {
+      return request.resource.data.keys().hasAll([
+        "title", "type", "location", "price", "approvalStatus",
+        "active", "availability", "createdAt", "updatedAt"
+      ])
+      && request.resource.data.title is string
+      && request.resource.data.title.size() > 0
+      && request.resource.data.title.size() <= 120
+      && request.resource.data.type is string
+      && request.resource.data.location is string
+      && request.resource.data.price is string
+      && request.resource.data.approvalStatus == "pending"
+      && request.resource.data.active == false
+      && request.resource.data.availability in [
+        "available", "sold", "rented", "unavailable"
+      ];
+    }
+
+    function publicPropertyVisible() {
+      return resource.data.approvalStatus == "approved"
+        && resource.data.active == true
+        && resource.data.availability == "available";
+    }
+
+    match /properties/{propertyId} {
+      allow read: if isAdmin() || publicPropertyVisible();
+      // Public submissions must go through the validated pending flow.
+      allow create: if isAdmin();
+      allow update, delete: if isAdmin();
+    }
+
+    match /pending_properties/{pendingId} {
+      allow create: if request.resource.data.keys().hasOnly([
+          "title", "type", "location", "price", "area", "description",
+          "imageUrl", "contactName", "phone", "createdAt"
+        ])
+        && request.resource.data.keys().hasAll([
+          "title", "type", "location", "price", "contactName", "phone",
+          "createdAt"
+        ])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.phone is string
+        && request.resource.data.phone.matches("^[0-9]{10,15}$")
+        && request.resource.data.createdAt is timestamp;
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /advertisements/{adId} {
+      allow read: if isAdmin()
+        || (resource.data.approvalStatus == "approved"
+          && resource.data.active == true);
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /rentStayListings/{listingId} {
+      allow read: if isAdmin()
+        || (resource.data.approvalStatus == "approved"
+          && resource.data.active == true);
+      // New public submissions must be pending and inactive.
+      allow create: if request.resource.data.keys().hasOnly([
+          "listingId", "category", "title", "location", "price", "details",
+          "imageUrl", "approvalStatus", "active", "createdAt", "updatedAt"
+        ])
+        && request.resource.data.keys().hasAll([
+          "category", "title", "location", "price", "details", "imageUrl",
+          "approvalStatus", "active", "createdAt", "updatedAt"
+        ])
+        && request.resource.data.category in ["rent", "stay"]
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 100
+        && request.resource.data.location is string
+        && request.resource.data.price is string
+        && request.resource.data.details is string
+        && request.resource.data.imageUrl is string
+        && request.resource.data.approvalStatus == "pending"
+        && request.resource.data.active == false
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt is timestamp;
+      allow update, delete: if isAdmin();
+    }
+
+    match /rentStayPrivate/{listingId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /customer_leads/{leadId} {
+      allow create: if request.resource.data.keys().hasOnly([
+          "enquiryId", "name", "mobile", "propertyId", "propertyTitle",
+          "source", "status", "remarks", "createdAt"
+        ])
+        && request.resource.data.keys().hasAll([
+          "enquiryId", "name", "mobile", "source", "status", "createdAt"
+        ])
+        && request.resource.data.enquiryId is string
+        && request.resource.data.enquiryId.size() <= 40
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.mobile is string
+        && request.resource.data.mobile.matches("^[0-9]{10,15}$")
+        && request.resource.data.source in [
+          "quick_enquiry", "whatsapp_clicked", "call_clicked", "property_enquiry"
+        ]
+        && request.resource.data.status in [
+          "new", "whatsapp_clicked", "call_clicked"
+        ]
+        && request.resource.data.createdAt is timestamp;
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /rentStayCounters/{counterId} {
+      allow read, write: if isAdmin();
+    }
+
+    // No public access is granted to unspecified collections by default.
+  }
+}

@@ -68,7 +68,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0
         <div class="field"><label for="price">Price *</label><input id="price" required placeholder="₹45 Lakh"></div>
         <div class="field"><label for="area">Area</label><input id="area" placeholder="1200 sq ft"></div>
         <div class="field"><label for="propertyLink">Property Link</label><input id="propertyLink" type="url" placeholder="https://..."></div>
-        <div class="field"><label for="status">Status</label><select id="status"><option value="Available">Available</option><option value="Sold">Sold</option><option value="Rented">Rented</option></select></div>
+        <div class="field"><label for="status">Legacy Status (compatibility)</label><select id="status"><option value="Available">Available</option><option value="Sold">Sold</option><option value="Rented">Rented</option></select></div>
+        <div class="field"><label for="approvalStatus">Admin Approval</label><select id="approvalStatus"><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select></div>
+        <div class="field"><label for="active">Public Listing</label><select id="active"><option value="false">Inactive · OFF</option><option value="true">Active · ON</option></select></div>
+        <div class="field"><label for="availability">Availability</label><select id="availability"><option value="available">Available</option><option value="sold">Sold</option><option value="rented">Rented</option><option value="unavailable">Unavailable</option></select></div>
+        <div class="field"><label for="listingPurpose">Listing Purpose</label><select id="listingPurpose"><option value="sale">Sale</option><option value="rent">Rent</option><option value="stay">Stay</option></select></div>
         <div class="field"><label for="featured">Featured</label><select id="featured"><option value="true">Yes</option><option value="false">No</option></select></div>
         <div class="field full"><label for="description">Description</label><textarea id="description" placeholder="Property details..."></textarea></div>
         <div class="field full"><label for="propertyImage">Property Image</label><div class="upload-box">
@@ -269,9 +273,21 @@ propertyForm.addEventListener("submit",async e=>{
  try{
   let imageUrl=editingImageUrl;
   if(selectedFile){showStatus(globalStatus,"Property image Cloudinary पर upload हो रही है...","info");const uploaded=await uploadToCloudinary(selectedFile,propertyUploadUI);imageUrl=uploaded.imageUrl}
-  const data={title,type,location,price,area:getValue("area"),propertyLink:getValue("propertyLink"),image:imageUrl||"",imageUrl:imageUrl||"",status:getValue("status")||"Available",featured:getValue("featured")==="true",description:getValue("description"),updatedAt:serverTimestamp()};
-  if(editingId){await updateDoc(doc(db,"properties",editingId),data);showStatus(globalStatus,"Property successfully updated.","success")}
-  else{data.createdAt=serverTimestamp();await addDoc(collection(db,"properties"),data);showStatus(globalStatus,"Property successfully added.","success")}
+  const legacyStatus=getValue("status")||"Available";
+  const data={
+   title,type,location,price,area:getValue("area"),
+   propertyLink:getValue("propertyLink"),image:imageUrl||"",imageUrl:imageUrl||"",
+   status:legacyStatus,
+   approvalStatus:getValue("approvalStatus")||"pending",
+   active:getValue("active")==="true",
+   availability:getValue("availability")||"available",
+   listingPurpose:getValue("listingPurpose")||"sale",
+   featured:getValue("featured")==="true",
+   description:getValue("description"),
+   updatedAt:serverTimestamp()
+  };
+  if(editingId){await updateDoc(doc(db,"properties",editingId),data);showStatus(globalStatus,"Property updated. Check Approval, Active and Availability before it appears publicly.","success")}
+  else{data.createdAt=serverTimestamp();await addDoc(collection(db,"properties"),data);showStatus(globalStatus,"Property saved. It will appear publicly only when Approved, Active and Available.","success")}
   resetPropertyForm();await loadProperties();
  }catch(err){console.error("Save property error:",err);showStatus(globalStatus,`Property save failed: ${friendlyError(err)}`,"error")}
  finally{saveBtn.disabled=false;cancelEditBtn.disabled=false}
@@ -297,7 +313,16 @@ async function editProperty(id){
   const snap=await getDoc(doc(db,"properties",id));if(!snap.exists()){showStatus(globalStatus,"Property no longer exists.","error");return}
   const p=snap.data();editingId=id;editingImageUrl=p.image||p.imageUrl||"";
   ["title","type","location","price","area","propertyLink","description"].forEach(k=>setValue(k,p[k]));
-  setValue("status",p.status||"Available");setValue("featured",p.featured?"true":"false");selectedFile=null;imageInput.value="";
+  setValue("status",p.status||"Available");
+  setValue("approvalStatus",p.approvalStatus||"pending");
+  setValue("active",p.active===true?"true":"false");
+  setValue("availability",p.availability||(
+    String(p.status||"").toLowerCase()==="sold"?"sold":
+    String(p.status||"").toLowerCase()==="rented"?"rented":
+    String(p.status||"").toLowerCase()==="available"?"available":"unavailable"
+  ));
+  setValue("listingPurpose",p.listingPurpose||"sale");
+  setValue("featured",p.featured?"true":"false");selectedFile=null;imageInput.value="";
   if(editingImageUrl){imagePreview.src=editingImageUrl;previewWrap.classList.add("show");currentImage.textContent="Current image. Select a new image only to replace it."}else{previewWrap.classList.remove("show");currentImage.textContent=""}
   formTitle.textContent="Edit Property";saveBtn.textContent="Update Property";cancelEditBtn.classList.remove("hidden");switchTab("propertiesPanel");window.scrollTo({top:0,behavior:"smooth"});
  }catch(err){console.error(err);showStatus(globalStatus,`Could not open property: ${friendlyError(err)}`,"error")}
@@ -308,7 +333,7 @@ async function deleteProperty(id){
  catch(err){console.error(err);showStatus(globalStatus,`Delete failed: ${friendlyError(err)}`,"error")}
 }
 function resetPropertyForm(){
- editingId=null;editingImageUrl="";selectedFile=null;propertyForm.reset();setValue("status","Available");setValue("featured","true");imageInput.value="";imagePreview.removeAttribute("src");currentImage.textContent="";previewWrap.classList.remove("show");progressWrap.classList.remove("show");progressBar.style.width="0%";progressText.textContent="Uploading 0%";formTitle.textContent="Add Property";saveBtn.textContent="Save Property";cancelEditBtn.classList.add("hidden");
+ editingId=null;editingImageUrl="";selectedFile=null;propertyForm.reset();setValue("status","Available");setValue("approvalStatus","pending");setValue("active","false");setValue("availability","available");setValue("listingPurpose","sale");setValue("featured","true");imageInput.value="";imagePreview.removeAttribute("src");currentImage.textContent="";previewWrap.classList.remove("show");progressWrap.classList.remove("show");progressBar.style.width="0%";progressText.textContent="Uploading 0%";formTitle.textContent="Add Property";saveBtn.textContent="Save Property";cancelEditBtn.classList.add("hidden");
 }
 cancelEditBtn.addEventListener("click",()=>{resetPropertyForm();hideStatus(globalStatus)});
 refreshBtn.addEventListener("click",loadProperties);

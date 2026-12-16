@@ -10,6 +10,9 @@ import {
   doc,
   getDoc,
   setDoc,
+  runTransaction,
+  deleteField,
+  serverTimestamp,
   Timestamp
 } from "firebase/firestore";
 
@@ -184,4 +187,98 @@ test("Pending property submissions validate required fields and phone format", a
     title: "Test Property", type: "House", location: "Haridwar",
     price: "1000000", contactName: "Test User", phone: "123", createdAt: NOW
   }));
+});
+
+
+test("Admin Rent/Stay contact migration preserves private data, removes public contacts, skips invalid data, and keeps counters unchanged", async () => {
+  const adminDb = testEnv.authenticatedContext(ADMIN_UID).firestore();
+  const fixtures = [
+    ["legacy-public", rentStay({ listingId: "RNT-0021", category: "rent" })],
+    ["already-private", rentStay({ listingId: "STY-0003", category: "stay", contactName: undefined, phone: undefined })],
+    ["invalid-public", rentStay({ listingId: "RNT-0022", category: "rent", phone: "123" })],
+    ["private-wins", rentStay({ listingId: "STY-0004", category: "stay", contactName: "Legacy Public Name", phone: "9999999999" })]
+  ];
+
+  for (const [id, data] of fixtures) await seed("rentStayListings", id, data);
+  await seed("rentStayPrivate", "already-private", {
+    listingId: "STY-0003", contactName: "Private Owner", phone: "9876543211"
+  });
+  await seed("rentStayPrivate", "private-wins", {
+    listingId: "STY-0004", contactName: "Existing Private Owner", phone: "9876543212"
+  });
+  await seed("rentStayCounters", "rent", { lastNumber: 20 });
+  await seed("rentStayCounters", "stay", { lastNumber: 2 });
+
+  async function migrateOne(id) {
+    return runTransaction(adminDb, async transaction => {
+      const listingRef = doc(adminDb, "rentStayListings", id);
+      const privateRef = doc(adminDb, "rentStayPrivate", id);
+      const listingSnap = await transaction.get(listingRef);
+      const privateSnap = await transaction.get(privateRef);
+      if (!listingSnap.exists()) return "skipped";
+
+      const data = listingSnap.data();
+      const hasPublicContact = !!(data.contactName || data.phone);
+      const existingPrivate = privateSnap.exists() ? privateSnap.data() : {};
+      const existingName = String(existingPrivate.contactName || "").trim();
+      const existingPhone = String(existingPrivate.phone || "").replace(/\\D/g, "");
+      const validPrivate = !!existingName && existingPhone.length >= 10 && existingPhone.length <= 15;
+
+      if (!hasPublicContact && validPrivate) return "already";
+
+      if (!validPrivate) {
+        const contactName = String(data.contactName || "").trim();
+        const phone = String(data.phone || "").replace(/\\D/g, "");
+        if (!contactName || phone.length < 10 || phone.length > 15) return "skipped";
+        transaction.set(privateRef, {
+          listingId: data.listingId || "",
+          contactName,
+          phone,
+          createdAt: existingPrivate.createdAt || data.createdAt || serverTimestamp(),
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+      } else if (hasPublicContact) {
+        transaction.set(privateRef, { listingId: data.listingId || "", updatedAt: serverTimestamp() }, { merge: true });
+      }
+
+      if (hasPublicContact) {
+        transaction.update(listingRef, {
+          contactName: deleteField(),
+          phone: deleteField(),
+          updatedAt: serverTimestamp()
+        });
+      }
+      return hasPublicContact ? "moved" : "already";
+    });
+  }
+
+  assert.equal(await migrateOne("legacy-public"), "moved");
+  assert.equal(await migrateOne("already-private"), "already");
+  assert.equal(await migrateOne("invalid-public"), "skipped");
+  assert.equal(await migrateOne("private-wins"), "moved");
+
+  const migratedListing = (await getDoc(doc(adminDb, "rentStayListings", "legacy-public"))).data();
+  const migratedPrivate = (await getDoc(doc(adminDb, "rentStayPrivate", "legacy-public"))).data();
+  assert.equal(migratedListing.contactName, undefined);
+  assert.equal(migratedListing.phone, undefined);
+  assert.equal(migratedPrivate.contactName, "Test Owner");
+  assert.equal(migratedPrivate.phone, "9876543210");
+
+  const alreadyPrivateListing = (await getDoc(doc(adminDb, "rentStayListings", "already-private"))).data();
+  assert.equal(alreadyPrivateListing.contactName, undefined);
+  assert.equal(alreadyPrivateListing.phone, undefined);
+
+  const skippedListing = (await getDoc(doc(adminDb, "rentStayListings", "invalid-public"))).data();
+  assert.equal(skippedListing.contactName, "Test Owner");
+  assert.equal(skippedListing.phone, "123");
+
+  const conflictPrivate = (await getDoc(doc(adminDb, "rentStayPrivate", "private-wins"))).data();
+  const conflictListing = (await getDoc(doc(adminDb, "rentStayListings", "private-wins"))).data();
+  assert.equal(conflictPrivate.contactName, "Existing Private Owner");
+  assert.equal(conflictPrivate.phone, "9876543212");
+  assert.equal(conflictListing.contactName, undefined);
+  assert.equal(conflictListing.phone, undefined);
+
+  assert.equal((await getDoc(doc(adminDb, "rentStayCounters", "rent"))).data().lastNumber, 20);
+  assert.equal((await getDoc(doc(adminDb, "rentStayCounters", "stay"))).data().lastNumber, 2);
 });

@@ -274,14 +274,24 @@ propertyForm.addEventListener("submit",async e=>{
  try{
   let imageUrl=editingImageUrl;
   if(selectedFile){showStatus(globalStatus,"Property image Cloudinary पर upload हो रही है...","info");const uploaded=await uploadToCloudinary(selectedFile,propertyUploadUI);imageUrl=uploaded.imageUrl}
-  const legacyStatus=getValue("status")||"Available";
+  const approvalStatus=getValue("approvalStatus")||"pending";
+  const active=getValue("active")==="true";
+  const availability=getValue("availability")||"available";
+  if(!["pending","approved","rejected"].includes(approvalStatus)||
+     !["available","sold","rented","unavailable"].includes(availability)){
+   showStatus(globalStatus,"Approval या Availability की value सही नहीं है।","warning");return;
+  }
+  if(active&&(approvalStatus!=="approved"||availability!=="available")){
+   showStatus(globalStatus,"Public Listing को Active करने के लिए Approval = Approved और Availability = Available होना जरूरी है।","warning");return;
+  }
+  const legacyStatus=availability.charAt(0).toUpperCase()+availability.slice(1);
   const data={
    title,type,location,price,area:getValue("area"),
    propertyLink:getValue("propertyLink"),image:imageUrl||"",imageUrl:imageUrl||"",
    status:legacyStatus,
-   approvalStatus:getValue("approvalStatus")||"pending",
-   active:getValue("active")==="true",
-   availability:getValue("availability")||"available",
+   approvalStatus,
+   active,
+   availability,
    listingPurpose:getValue("listingPurpose")||"sale",
    featured:getValue("featured")==="true",
    description:getValue("description"),

@@ -292,9 +292,12 @@ test("Admin Rent/Stay activation transaction requires Approved state and a valid
   await seed("rentStayListings", "toggle-pending", rentStay({
     listingId: "RNT-TEST-31", category: "rent", approvalStatus: "pending", active: false
   }));
-  await seed("rentStayListings", "toggle-approved-no-contact", rentStay({
+  const approvedWithoutContact = rentStay({
     listingId: "STY-TEST-32", approvalStatus: "approved", active: false
-  }));
+  });
+  delete approvedWithoutContact.contactName;
+  delete approvedWithoutContact.phone;
+  await seed("rentStayListings", "toggle-approved-no-contact", approvedWithoutContact);
   await seed("rentStayListings", "toggle-approved-private", rentStay({
     listingId: "STY-TEST-33", approvalStatus: "approved", active: false
   }));

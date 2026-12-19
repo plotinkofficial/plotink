@@ -55,10 +55,10 @@ const categoryBox=document.getElementById('categories');
 cats.forEach(c=>categoryBox.append(makeTile(c[1],c[2],c[0],c[0].startsWith('For ') ? c[0].split(' – ')[0] : '')));
 const quick=document.getElementById('quick');
 [
- ['Houses & Apartments','house','Houses & Apartments'],
- ['Lands & Plots','land','Lands & Plots'],
- ['Shops & Offices','shop','Shops & Offices'],
- ['PG & Guest Houses','bed','PG & Guest Houses']
+ ['Buy Houses & Apartments','house','For Sale – Houses & Apartments'],
+ ['Plots & Land','land','Lands & Plots'],
+ ['Rent Shops & Offices','shop','For Rent – Shops & Offices'],
+ ['Stay / PG / Guest Houses','bed','For Stay – PG | Home Stay | Hotels & Guest Houses']
 ].forEach(c=>quick.append(makeTile(c[0],c[1],c[2],'')));
 </script>
 <script type="module">

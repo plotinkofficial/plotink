@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="View MDEVBHOOMI property details, photos, price, location and available Stay offers. Contact the MDEVBHOOMI team for an enquiry.">
+<meta name="description" content="View property photos, price, location and details on MDEVBHOOMI. Contact us for a property enquiry.">
+<link id="dynamicCanonical" rel="canonical" href="https://plotink.online/mdevbhoomi/marketplace-details.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MDEVBHOOMI"><meta property="og:title" content="Property Details | MDEVBHOOMI"><meta property="og:description" content="View property details and enquire on MDEVBHOOMI."><meta property="og:url" content="https://plotink.online/mdevbhoomi/marketplace-details.html"><meta name="twitter:card" content="summary">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MDEVBHOOMI">
@@ -33,13 +35,13 @@
 <div class="fact"><span class="muted">Bedrooms</span><br><strong id="beds">—</strong></div>
 <div class="fact"><span class="muted">Bathrooms</span><br><strong id="baths">—</strong></div>
 </div>
-<div class="offer-box" id="stayOffer"><strong>Special Stay Offer</strong><div id="offerDiscount"></div><div class="offer-code" id="offerCode"></div><small id="offerExpiry"></small></div><h2>Property Description</h2><p id="description" class="muted">Loading description…</p><p class="muted" style="font-size:12px;margin-top:16px">Final listing details and availability must be confirmed by the property provider.</p>
+<div class="offer-box" id="stayOffer"><strong>Special Stay Offer</strong><div id="offerDiscount"></div><div class="offer-code" id="offerCode"></div><small id="offerExpiry"></small></div><h2>Property Description</h2><p id="description" class="muted">Loading description…</p><p class="muted" style="font-size:12px;margin-top:16px">Final listing details and availability must be confirmed by the property provider. Verify ownership, original documents and property condition independently before paying any amount.</p>
 <div class="actions"><a class="btn wa" id="whatsapp" href="https://wa.me/918586854328" target="_blank" rel="noopener">WhatsApp Enquiry</a><a class="btn all" href="marketplace-listings.html">All Listings</a></div>
 </section>
 </div>
 </main>
 <section class="similar" id="similarSection" hidden><h2>Similar Properties</h2><div class="similar-grid" id="similarGrid"></div></section>
-<footer>MDEVBHOOMI · A property marketplace by Devbhoomi Plotink</footer>
+<footer>MDEVBHOOMI · देवभूमि PLOTINK · <a href="enquiry.html">Contact</a></footer>
 <script type="module">
 import {db} from "./firebase-config.js";
 import {doc,getDoc,collection,getDocs,query,where,limit} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -63,6 +65,10 @@ async function load(){
   const photoBox=$("photo");photoBox.replaceChildren();const photoUrls=Array.isArray(x.imageUrls)?x.imageUrls.slice(0,5):[];if(photoUrls.length){photoUrls.forEach((url,i)=>{if(typeof url!=="string"||!url.startsWith("https://res.cloudinary.com/bmihbvug/image/upload/"))return;const img=document.createElement("img");img.src=url;img.alt="Property photo "+(i+1);img.loading="lazy";photoBox.append(img)});if(!photoBox.children.length)photoBox.textContent="Property photo not supplied"}else photoBox.textContent="Property photo not supplied";
   $("whatsapp").href="https://wa.me/918586854328?text="+encodeURIComponent("I am interested in listing "+(x.listingCode||"")+" - "+(x.title||"")+" at "+(x.location||"")+". Please connect me with the property provider.");
   document.title=(x.title||"Property Details")+" | MDEVBHOOMI";
+  const canonical=document.getElementById("dynamicCanonical");if(canonical)canonical.href="https://plotink.online/mdevbhoomi/marketplace-details.html?id="+encodeURIComponent(id);
+  const ogTitle=document.querySelector('meta[property="og:title"]');if(ogTitle)ogTitle.content=(x.title||"Property Details")+" | MDEVBHOOMI";
+  const ogDescription=document.querySelector('meta[property="og:description"]');if(ogDescription)ogDescription.content=[x.category,x.price,x.location].filter(Boolean).join(" · ")+" | View details and enquire on MDEVBHOOMI.";
+  const ogUrl=document.querySelector('meta[property="og:url"]');if(ogUrl)ogUrl.content=canonical?.href||location.href;
   await loadSimilar(x.category||"",id);
   if((x.category||"").startsWith("For Stay"))await loadStayOffer(id);
  }catch(e){console.error(e);showError("Unable to load property details");}

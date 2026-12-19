@@ -32,13 +32,31 @@
 </div>
 </main>
 <footer>MDEVBHOOMI · A property marketplace by Devbhoomi Plotink</footer>
-<script>
-const p=new URLSearchParams(location.search);
-const get=(k,fallback)=>p.get(k)||fallback;
-const data={title:get("title","Property details"),type:get("type","—"),category:get("category","Property"),price:get("price","Contact for price"),location:get("location","Location not provided"),area:get("area","—"),beds:get("beds","—"),baths:get("baths","—")};
-for(const [key,value] of Object.entries(data)){const el=document.getElementById(key);if(el)el.textContent=value}
-document.getElementById("whatsapp").href="https://wa.me/918586854328?text="+encodeURIComponent("I am interested in "+data.title+" in "+data.location+". Please share more details.");
-document.title=data.title+" | MDEVBHOOMI";
+<script type="module">
+import {db} from "./firebase-config.js";
+import {doc,getDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const id=new URLSearchParams(location.search).get("id");
+const $=id=>document.getElementById(id);
+function showError(message){$("title").textContent=message;$("category").textContent="LISTING UNAVAILABLE";$("price").textContent="";$("location").textContent="This listing may have been removed or is no longer active.";$("whatsapp").style.display="none";}
+async function load(){
+ if(!id){showError("Property listing not selected");return;}
+ try{
+  const snap=await getDoc(doc(db,"mdevbhoomi_listings",id));
+  if(!snap.exists()){showError("Listing not found");return;}
+  const x=snap.data();
+  if(x.status!=="approved"||x.active!==true){showError("This listing is not currently available");return;}
+  $("category").textContent=(x.category||"PROPERTY")+" · "+(x.listingCode||"");
+  $("title").textContent=x.title||"Property details";
+  $("price").textContent=x.price||"Contact for price";
+  $("location").textContent="📍 "+(x.location||"Location not provided");
+  $("type").textContent=x.type||"—";$("area").textContent=x.area||"—";
+  $("beds").textContent=x.beds||"—";$("baths").textContent=x.baths||"—";
+  $("description").textContent=x.description||"No additional description provided.";
+  $("whatsapp").href="https://wa.me/918586854328?text="+encodeURIComponent("I am interested in listing "+(x.listingCode||"")+" - "+(x.title||"")+" at "+(x.location||"")+". Please connect me with the property provider.");
+  document.title=(x.title||"Property Details")+" | MDEVBHOOMI";
+ }catch(e){console.error(e);showError("Unable to load property details");}
+}
+load();
 </script>
 </body>
 </html>

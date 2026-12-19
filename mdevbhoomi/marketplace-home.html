@@ -153,7 +153,7 @@ quickCategories.forEach(([title,icon,category,photos,kind],cardIndex)=>{
 </script>
 <script type="module">
 import {db} from "./firebase-config.js";
-import {collection,getDocs,query,where,limit} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {collection,getDocs,query,where} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const latestBox=document.getElementById("latestProperties");
 const safe=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const favKey="mdevbhoomi_favorites";
@@ -162,7 +162,7 @@ function listingDate(x){const d=x.createdAt?.toDate?x.createdAt.toDate():x.creat
 function detailUrl(x){return "marketplace-details.html?id="+encodeURIComponent(x.id)+"&title="+encodeURIComponent(x.title||"")+"&type="+encodeURIComponent(x.type||"")+"&category="+encodeURIComponent(x.category||"")+"&price="+encodeURIComponent(x.price||"")+"&location="+encodeURIComponent(x.location||"")+"&area="+encodeURIComponent(x.area||"")+"&beds="+encodeURIComponent(x.beds||0)+"&baths="+encodeURIComponent(x.baths||0)}
 async function loadLatest(){
  try{
-  const snap=await getDocs(query(collection(db,"mdevbhoomi_listings"),where("status","==","approved"),where("active","==",true),limit(100)));
+  const snap=await getDocs(query(collection(db,"mdevbhoomi_listings"),where("status","==","approved"),where("active","==",true)));
   const allItems=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
   const items=allItems,favs=getFavorites();
   if(!items.length){latestBox.innerHTML='<div class="panel muted">No approved properties are available right now. Please check again soon.</div>';return;}

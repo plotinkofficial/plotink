@@ -38,7 +38,7 @@ body{padding-bottom:150px!important}
 @media(min-width:701px){.business-sticky{max-width:520px;left:50%;right:auto;transform:translateX(-50%);border-radius:14px 14px 0 0}}
 
 .business-sticky{position:relative;z-index:1;left:auto;right:auto;bottom:auto;transform:none;width:100%;max-width:none;margin:26px 0 24px;padding:18px 20px;display:flex;align-items:center;gap:14px;border-radius:17px;box-shadow:0 5px 18px #102b5020}.business-sticky-copy strong{font-size:clamp(20px,3vw,27px);font-weight:950;line-height:1.25;white-space:normal}.business-sticky-copy span{font-size:clamp(16px,2.3vw,20px);font-weight:900;color:#fff1a8;margin-top:5px}.business-sticky-start{font-size:15px;padding:13px 17px}.business-sticky-wa,.business-sticky-call{width:44px;height:44px;font-size:22px;flex-shrink:0}body{padding-bottom:80px!important}@media(max-width:650px){.business-sticky{position:relative;bottom:auto;left:auto;right:auto;transform:none;margin:22px 0;padding:15px 12px;gap:8px;border-radius:15px}.business-sticky-copy strong{font-size:18px;white-space:normal}.business-sticky-copy span{font-size:15px}.business-sticky-start{font-size:12px;padding:11px 10px}.business-sticky-wa,.business-sticky-call{width:37px;height:37px;font-size:18px}body{padding-bottom:80px!important}}
-</style>
+.quick-category-card{min-height:145px;justify-content:flex-end;gap:7px;padding:12px 8px;text-align:center;background-position:center;background-size:cover}.quick-category-card strong{font-size:14px;line-height:1.25;color:#fff;text-shadow:0 1px 3px #071b38}@media(max-width:650px){.quick-category-card{min-height:132px;padding:9px 5px}.quick-category-card strong{font-size:12px}}\n</style>
 </head>
 <body>
 <header>
@@ -71,19 +71,25 @@ body{padding-bottom:150px!important}
 <footer class="mdb-site-footer"><h2>Contact Us</h2><p><strong>ShreeKanth Properties</strong><br>Street No: 2,3 New Haridwar, Uttarakhand</p><p><a href="tel:+918586854328">+91 8586854328</a> <span>|</span> <a href="tel:+917088144062">+91 7088144062</a></p><p><a href="mailto:plotinkofficial@gmail.com">plotinkofficial@gmail.com</a></p><p><a href="https://plotink.online/mdevbhoomi/enquiry.html?service=Channel%20Partners%20Career">Channel Partners Career</a></p><p class="mdb-footer-copy">© 2026 Devbhoomi PLOTINK. All Rights Reserved.</p><nav aria-label="Legal links"><a href="https://plotink.online/privacy-policy.html">Privacy Policy</a><span> · </span><a href="https://plotink.online/impressum.html">Impressum</a></nav></footer>
 
 <script>
-const listingPage='marketplace-listings.html';
 const quick=document.getElementById('quick');
-[
- ['Buy Houses & Apartments','house','For Sale – Houses & Apartments'],
- ['Plots & Land','land','Lands & Plots'],
- ['Rent Shops & Offices','shop','For Rent – Shops & Offices'],
- ['Stay / PG / Guest Houses','bed','For Stay – PG | Home Stay | Hotels & Guest Houses']
-].forEach((c,i)=>{const tile=makeTile(c[0],c[1],c[2],'');const quickPhotos=[
-  'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=700&q=85',
-  'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=700&q=85',
-  'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=700&q=85',
-  'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=700&q=85'
-];tile.style.backgroundImage='linear-gradient(0deg,rgba(5,20,40,.86),rgba(5,20,40,.02) 76%),url('+String.fromCharCode(34)+quickPhotos[i]+String.fromCharCode(34)+')';quick.append(tile)});
+const quickCategories=[
+ ['Houses & Apartments','⌂','For Sale – Houses & Apartments','https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=700&q=85'],
+ ['Lands & Plots','▱','Lands & Plots','https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=700&q=85'],
+ ['Shops & Offices','▤','For Rent – Shops & Offices','https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=700&q=85'],
+ ['PG & Guest Houses','▣','For Stay – PG | Home Stay | Hotels & Guest Houses','https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=700&q=85'],
+ ['Hotel Rooms','▦','For Stay – Hotels & Guest Houses','https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=700&q=85'],
+ ['Home Stays','⌂','For Stay – Home Stay','https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=85'],
+ ['Resorts','♧','For Stay – Resorts','https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=700&q=85'],
+ ['Cottages & Villas','⌂','For Stay – Cottages & Villas','https://images.unsplash.com/photo-1449158743715-0a90e6086d2d?auto=format&fit=crop&w=700&q=85']
+];
+quickCategories.forEach(([title,icon,category,photo])=>{
+ const card=document.createElement('a');
+ card.className='tile quick-category-card';
+ card.href='marketplace-listings.html?category='+encodeURIComponent(category);
+ card.style.backgroundImage='linear-gradient(0deg,rgba(5,20,40,.9),rgba(5,20,40,.08) 82%),url("'+photo+'")';
+ card.innerHTML='<span aria-hidden="true" style="font-size:30px;line-height:1">'+icon+'</span><strong>'+title+'</strong>';
+ quick.append(card);
+});
 </script>
 <script type="module">
 import {db} from "./firebase-config.js";

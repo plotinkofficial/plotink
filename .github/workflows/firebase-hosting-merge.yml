@@ -22,11 +22,3 @@ jobs:
           projectId: plotink-d7fcb
           channelId: live
 
-      - name: Deploy Firestore security rules
-        env:
-          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_PLOTINK_D7FCB }}
-        run: |
-          npm install --global firebase-tools
-          echo "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/firebase-service-account.json"
-          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/firebase-service-account.json"
-          firebase deploy --only firestore:rules --project plotink-d7fcb --non-interactive

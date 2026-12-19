@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MDEVBHOOMI | Property Marketplace</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#102b50;font:16px/1.5 system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit}header,main,footer{max-width:1100px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:white;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:24px;line-height:1.1}.brand .plo{color:#2563eb}.brand .tink{color:#f59e0b}.brand .market{font-size:13px;color:#50627a;font-weight:700;letter-spacing:.4px}nav{display:flex;gap:8px;flex-wrap:wrap}button{border:1px solid #ccd7e7;background:white;border-radius:12px;padding:9px 14px}button:focus-visible,input:focus-visible{outline:3px solid #2563eb;outline-offset:2px}main{padding:16px}.hero{border-radius:20px;background:linear-gradient(120deg,#10345c,#146a85);color:white;padding:clamp(24px,6vw,64px);min-height:190px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.hero h1{font-size:clamp(30px,5vw,54px);line-height:1.1;margin:0 0 18px}.primary{background:#f59e0b;color:#102b50;border:0;font-weight:750}.search{display:flex;gap:8px;margin:14px 0}.search input{min-width:0;flex:1;padding:12px;border:1px solid #a9b9ce;border-radius:12px}.maincards,.quick,.categories{display:grid;gap:10px}.maincards{grid-template-columns:repeat(2,1fr);margin:16px 0}.maincards a{display:block;text-decoration:none;color:inherit;font-weight:750;font-size:19px;padding:16px;background:#e0ecff;border-radius:12px}.maincards a+ a{background:#fff0d6}.maincards small{display:block;font-size:14px;font-weight:500}.quick{grid-template-columns:repeat(4,1fr)}.categories{grid-template-columns:repeat(4,1fr)}.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;min-height:112px;font-weight:700;padding:12px 7px;background:white;overflow-wrap:anywhere;text-decoration:none;color:inherit;border:1px solid #d5deeb;border-radius:12px}.tile svg{width:32px;height:32px;stroke:#2563eb;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.tile small{font-size:13px;color:#485d78}.section{margin:24px 0}.section h2{font-size:23px;margin:0 0 10px}.panel{background:white;border:1px solid #d5deeb;border-radius:16px;padding:18px}.muted{color:#50627a}.bottom{display:none}footer{padding:20px;text-align:center;color:#50627a}.hidden,[hidden]{display:none!important}@media(max-width:650px){header nav{display:none}header{justify-content:center}.quick,.categories{grid-template-columns:repeat(2,1fr)}main{padding:12px}.bottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #cbd5e1;justify-content:space-around;padding:8px 2px max(8px,env(safe-area-inset-bottom));z-index:2}.bottom a{border:0;padding:4px;font-size:12px;flex:1;text-align:center;text-decoration:none;color:inherit}.bottom svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;display:block;margin:auto}footer{padding-bottom:85px}.tile{min-height:96px}}@media(min-width:651px){.tile:hover,button:hover,.maincards a:hover{filter:brightness(.96)}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="marketplace-home.html" aria-label="MDEVBHOOMI Home"><span><span class="plo">PLO</span><span class="tink">TINK</span></span><span class="market">MDEVBHOOMI</span></a>
+  <nav aria-label="Main"><a href="marketplace-home.html">Home</a><a href="marketplace-listings.html">Properties</a><a href="#services">Services</a><a href="marketplace-listings.html?view=favorites">Favorites</a></nav>
+</header>
+<main>
+<section class="hero"><h1>Find a Place<br>That Feels Right</h1><a class="primary" style="display:inline-block;text-decoration:none;padding:10px 16px;border-radius:12px" href="marketplace-listings.html">Search Properties →</a></section>
+<div class="maincards"><a href="marketplace-listings.html">Properties<small>Buy · Sell · Rent · Stay</small></a><a href="#services">Services<small>Repair · Virtual Office · Digital Marketing</small></a></div>
+<section class="section"><h2>Quick Categories</h2><div class="quick" id="quick"></div></section>
+<section class="section" id="explore"><h2>Explore Properties</h2><div class="categories" id="categories"></div></section>
+<section class="section"><h2>Latest Approved Properties</h2><div class="panel muted">Approved property listings will appear here when the listing data connection is enabled.</div></section>
+<section class="section" id="services"><h2>Our Services</h2><div class="panel">Repair &amp; Maintenance · Virtual Office · Digital Marketing · Website Design</div></section>
+<section class="section" id="more"><h2>More Services</h2><div class="panel"><a href="https://bhulekh.uk.gov.in/public/public_ror/Public_ROR.jsp" target="_blank" rel="noopener">Uttarakhand Bhulekh</a></div></section>
+</main>
+<footer>MDEVBHOOMI · A property marketplace by Devbhoomi Plotink</footer>
+<nav class="bottom" aria-label="Mobile navigation"><a href="marketplace-home.html">⌂<br>Home</a><a href="marketplace-listings.html">⌕<br>Search</a><a href="marketplace-listings.html?view=favorites">♡<br>Favorites</a><a href="marketplace-listings.html?view=enquiry">◉<br>Chat</a><a href="#more">•••<br>More</a></nav>
+<script>
+const listingPage='marketplace-listings.html';
+const cats=[
+ ['For Sale – Houses & Apartments','Houses & Apartments','house'],
+ ['For Rent – Houses & Apartments','Houses & Apartments','house'],
+ ['Lands & Plots','Lands & Plots','land'],
+ ['For Rent – Shops & Offices','Shops & Offices','shop'],
+ ['For Sale – Shops & Offices','Shops & Offices','shop'],
+ ['For Stay – PG | Home Stay | Hotels & Guest Houses','PG & Guest Houses','bed'],
+ ['For Sale – New Projects & Properties','New Projects & Properties','building'],
+ ['Virtual Office','Virtual Office','office']
+];
+const paths={
+ house:'<path d="M3 12 12 4l9 8M5 11v9h14v-9M9 20v-7h6v7"/>',
+ land:'<path d="M2 20 9 9l5 7 3-4 5 8z"/><circle cx="16" cy="6" r="2"/>',
+ shop:'<path d="M3 10h18l-2-6H5zM5 10v10h14V10M9 20v-6h6v6"/>',
+ bed:'<path d="M3 19V7m18 12v-8H3m0 5h18M7 11V8h5v3"/>',
+ building:'<path d="M5 21V3h14v18M2 21h20M8 7h2m4 0h2M8 11h2m4 0h2M10 21v-6h4v6"/>',
+ office:'<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V3h8v4M3 13h18"/>'
+};
+function icon(type){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+paths[type]+'</svg>'}
+function makeTile(label,type,category,sub){
+ const a=document.createElement('a');a.className='tile';a.href=listingPage+'?category='+encodeURIComponent(category);a.innerHTML=icon(type);
+ const t=document.createElement('span');t.textContent=label;a.append(t);
+ if(sub){const s=document.createElement('small');s.textContent=sub;a.append(s)}
+ return a;
+}
+const categoryBox=document.getElementById('categories');
+cats.forEach(c=>categoryBox.append(makeTile(c[1],c[2],c[0],c[0].startsWith('For ') ? c[0].split(' – ')[0] : '')));
+const quick=document.getElementById('quick');
+[
+ ['Houses & Apartments','house','Houses & Apartments'],
+ ['Lands & Plots','land','Lands & Plots'],
+ ['Shops & Offices','shop','Shops & Offices'],
+ ['PG & Guest Houses','bed','PG & Guest Houses']
+].forEach(c=>quick.append(makeTile(c[0],c[1],c[2],'')));
+</script>
+</body>
+</html>

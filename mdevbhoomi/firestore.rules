@@ -1,0 +1,145 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid == "1pmppqB4cpOrEsdb3txdZlPXawZ2";
+    }
+
+    // EXISTING DEV BHOOMI COLLECTIONS — PRESERVED
+    match /pending_properties/{document} {
+      allow create: if true;
+      allow read, update, delete: if request.auth != null;
+    }
+
+    match /properties/{document} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /customer_leads/{leadId} {
+      allow read, create, update, delete: if isAdmin();
+    }
+
+    match /advertisements/{adId} {
+      allow read: if isAdmin()
+        || (
+          resource.data.approvalStatus == "approved"
+          && resource.data.active == true
+        );
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /rentStayListings/{listingId} {
+      allow create: if
+        request.resource.data.keys().hasOnly([
+          "category", "title", "location", "price", "contactName", "phone",
+          "details", "imageUrl", "approvalStatus", "active", "createdAt", "updatedAt"
+        ])
+        && request.resource.data.keys().hasAll([
+          "category", "title", "location", "price", "contactName", "phone",
+          "details", "imageUrl", "approvalStatus", "active", "createdAt", "updatedAt"
+        ])
+        && request.resource.data.category in ["rent", "stay"]
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 100
+        && request.resource.data.location is string
+        && request.resource.data.price is string
+        && request.resource.data.contactName is string
+        && request.resource.data.phone.matches('^[0-9]{10,15}$')
+        && request.resource.data.imageUrl is string
+        && request.resource.data.imageUrl.size() <= 2048
+        && request.resource.data.imageUrl.matches(
+          '^https://res\\.cloudinary\\.com/[A-Za-z0-9_-]+/image/upload/v[0-9]+/devbhoomi/rent-stay/.*$'
+        )
+        && request.resource.data.approvalStatus == "pending"
+        && request.resource.data.active == false
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt is timestamp;
+
+      allow read: if isAdmin()
+        || (
+          resource.data.approvalStatus == "approved"
+          && resource.data.active == true
+        );
+      allow update, delete: if isAdmin();
+    }
+
+    match /rentStayPrivate/{listingId} {
+      allow read, create, update, delete: if isAdmin();
+    }
+
+    match /rentStayCounters/{counterId} {
+      allow read, write: if isAdmin();
+    }
+
+    // MDEVBHOOMI — SEPARATE MARKETPLACE DATA
+    // Public listing documents must never contain owner name or phone number.
+    match /mdevbhoomi_listings/{listingId} {
+      allow create: if
+        request.resource.data.keys().hasOnly([
+          "listingCode", "category", "type", "title", "price", "location",
+          "area", "beds", "baths", "description", "status", "active",
+          "verified", "createdAt", "updatedAt"
+        ])
+        && request.resource.data.keys().hasAll([
+          "listingCode", "category", "type", "title", "price", "location",
+          "area", "beds", "baths", "description", "status", "active",
+          "verified", "createdAt", "updatedAt"
+        ])
+        && request.resource.data.listingCode is string
+        && request.resource.data.category is string
+        && request.resource.data.type is string
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 100
+        && request.resource.data.price is string
+        && request.resource.data.location is string
+        && request.resource.data.area is string
+        && request.resource.data.beds is int
+        && request.resource.data.baths is int
+        && request.resource.data.description is string
+        && request.resource.data.description.size() <= 1500
+        && request.resource.data.status == "pending"
+        && request.resource.data.active == false
+        && request.resource.data.verified == false
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt is timestamp;
+
+      allow read: if isAdmin()
+        || (
+          resource.data.status == "approved"
+          && resource.data.active == true
+        );
+      allow update, delete: if isAdmin();
+    }
+
+    // Owner contact data is private; only the authorized admin can read it.
+    // A visitor may create their own contact document during listing submission.
+    match /mdevbhoomi_private/{listingId} {
+      allow create: if
+        request.resource.data.keys().hasOnly(["ownerName", "phone", "createdAt"])
+        && request.resource.data.keys().hasAll(["ownerName", "phone", "createdAt"])
+        && request.resource.data.ownerName is string
+        && request.resource.data.ownerName.size() > 0
+        && request.resource.data.ownerName.size() <= 80
+        && request.resource.data.phone is string
+        && request.resource.data.phone.matches('^[0-9]{10,15}$')
+        && request.resource.data.createdAt is timestamp;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Stay offer records are separately controlled by MDEVBHOOMI Admin.
+    match /mdevbhoomi_stayOffers/{offerId} {
+      allow read: if isAdmin()
+        || (
+          resource.data.status == "approved"
+          && resource.data.active == true
+        );
+      allow create, update, delete: if isAdmin();
+    }
+  }
+}

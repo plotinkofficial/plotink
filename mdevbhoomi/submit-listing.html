@@ -51,7 +51,7 @@ form.addEventListener("submit",async e=>{
    status:"pending",active:false,verified:false,createdAt:serverTimestamp(),updatedAt:serverTimestamp()
   });
   batch.set(doc(db,"mdevbhoomi_private",listingRef.id),{
-   ownerName:val("ownerName"),phone:val("phone").replace(/\\D/g,""),createdAt:serverTimestamp()
+   ownerName:val("ownerName"),phone:val("phone").replace(/\D/g,""),createdAt:serverTimestamp()
   });
   await batch.commit();
   form.reset();status.className="status ok";status.textContent="Submit successful! We will connect with you soon. Your reference code: "+code;

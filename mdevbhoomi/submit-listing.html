@@ -58,4 +58,5 @@ form.addEventListener("submit",async e=>{
  }catch(err){console.error(err);status.className="status err";status.textContent=err.code==="permission-denied"?"Submission permission is not enabled yet. Please contact the administrator.":(err.message||"Submission failed. Please try again later.")}
  finally{btn.disabled=false;btn.textContent="Submit Property for Review"}
 });
-</script></body></html>
+</script><script src="mobile-nav.js"></script>
+</body></html>

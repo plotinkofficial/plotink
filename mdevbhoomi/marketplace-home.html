@@ -76,7 +76,9 @@ function renderCategoryCards(items=[]){
   const a=document.createElement('a');a.className='category-card';a.href=listingPage+'?category='+encodeURIComponent(c[0]);
   const photo=items.find(x=>x.category===c[0]&&Array.isArray(x.imageUrls)&&x.imageUrls.some(u=>typeof u==='string'&&u.startsWith('https://res.cloudinary.com/bmihbvug/image/upload/')));
   const url=photo?.imageUrls?.find(u=>typeof u==='string'&&u.startsWith('https://res.cloudinary.com/bmihbvug/image/upload/'));
-  if(url)a.style.backgroundImage='linear-gradient(0deg,rgba(5,20,40,.82),rgba(5,20,40,.12)),url("'+url.replace(/["\\]/g,'')+'")';
+  const fallbackImages=['../images/property1.jpg','../images/property2.jpg','../images/property3.jpg','../images/property4.jpg','../images/banner1.jpg','../images/apnaghar.png','../images/devbhoomi-banner-1.jpg','../images/devbhoomi-banner-2.jpg'];
+  const image=url||fallbackImages[cats.indexOf(c)%fallbackImages.length];
+  a.style.backgroundImage='linear-gradient(0deg,rgba(5,20,40,.88),rgba(5,20,40,.08) 78%),url('+String.fromCharCode(34)+image+String.fromCharCode(34)+')';
   const copy=document.createElement('span');copy.className='cat-copy';
   const title=document.createElement('strong');title.textContent=c[1];
   const sub=document.createElement('small');sub.textContent=c[0].startsWith('For ')?c[0].split(' – ')[0]:'Explore options';

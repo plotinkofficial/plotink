@@ -52,14 +52,21 @@ footer{text-align:center;padding:20px;color:var(--muted)}footer p{max-width:850p
 }
 @media(min-width:601px) and (max-width:850px){.card{flex-direction:row;min-height:145px}.photo{width:35%;height:auto;min-height:145px}.card-link{flex-direction:row}.info{flex:1}}
 
-/* Slightly larger, clearer listing-card text */
-.tag{font-size:13px;font-weight:800;line-height:1.3}
-.info h3{font-size:17px;line-height:1.3;font-weight:800}
-.meta{font-size:14px;line-height:1.35;font-weight:600;color:#34465f;white-space:normal;overflow:visible;text-overflow:clip}
+
+/* Improve readability across every listing card and category */
+.info{padding:12px 13px}
+.tag{font-size:13px!important;line-height:1.35!important;font-weight:850!important}
+.price{font-size:22px!important;line-height:1.25!important}
+.info h3{font-size:18px!important;line-height:1.35!important;font-weight:850!important}
+.meta{font-size:14px!important;line-height:1.4!important;font-weight:650!important;color:#34465f!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+.date{font-size:12px!important;line-height:1.3!important;font-weight:600!important}
 @media(max-width:600px){
- .tag{font-size:11px;line-height:1.25}
- .info h3{font-size:15px;line-height:1.25}
- .meta{font-size:12px;line-height:1.3;font-weight:600}
+ .info{padding:8px 10px!important}
+ .tag{font-size:12px!important;line-height:1.3!important}
+ .price{font-size:20px!important;line-height:1.2!important}
+ .info h3{font-size:16px!important;line-height:1.3!important}
+ .meta{font-size:12px!important;line-height:1.35!important}
+ .date{font-size:11px!important;line-height:1.25!important}
 }
 
 </style>

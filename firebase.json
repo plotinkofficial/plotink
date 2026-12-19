@@ -7,5 +7,8 @@
       "**/node_modules/**",
       "functions/**"
     ]
+  },
+  "firestore": {
+    "rules": "mdevbhoomi/firestore.rules"
   }
 }

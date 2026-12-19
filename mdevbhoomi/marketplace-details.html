@@ -75,7 +75,7 @@ async function loadSimilar(category,currentId){
   if(!matches.length)return;
   const grid=$("similarGrid");grid.replaceChildren();
   matches.forEach(d=>{const x=d.data(),a=document.createElement("a");a.className="similar-card";a.href="marketplace-details.html?id="+encodeURIComponent(d.id);
-   if(x.imageUrls&&x.imageUrls[0]){const img=document.createElement("img");img.src=x.imageUrls[0];img.alt=x.title||"Property photo";img.loading="lazy";a.append(img)}else{const ph=document.createElement("div");ph.className="similar-placeholder";ph.textContent="Photo not supplied";a.append(ph)}
+   const safePhoto=Array.isArray(x.imageUrls)?x.imageUrls.find(url=>typeof url==="string"&&url.startsWith("https://res.cloudinary.com/bmihbvug/image/upload/")):null;if(safePhoto){const img=document.createElement("img");img.src=safePhoto;img.alt=x.title||"Property photo";img.loading="lazy";a.append(img)}else{const ph=document.createElement("div");ph.className="similar-placeholder";ph.textContent="Photo not supplied";a.append(ph)}
    const info=document.createElement("div");info.className="similar-info";const title=document.createElement("strong");title.textContent=x.title||"Property";const price=document.createElement("div");price.className="similar-price";price.textContent=x.price||"Contact for price";const loc=document.createElement("small");loc.className="muted";loc.textContent=x.location||"";info.append(title,price,loc);a.append(info);grid.append(a);
   });
   $("similarSection").hidden=false;

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Property Details | MDEVBHOOMI</title>
+<style>
+:root{--blue:#2563eb;--gold:#f59e0b;--navy:#17365d;--ink:#1f2937;--muted:#667085;--line:#e5e7eb;--bg:#f6f8fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,Arial,sans-serif}header{background:white;border-bottom:1px solid var(--line)}.top,main,footer{max-width:1050px;margin:auto}.top{padding:14px 18px;display:flex;justify-content:space-between;align-items:center}.logo{font-weight:850;font-size:24px;text-decoration:none}.plo{color:var(--blue)}.tink{color:var(--gold)}main{padding:22px 16px}.back{display:inline-block;margin-bottom:16px;color:var(--blue);text-decoration:none;font-weight:650}.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.photo,.panel{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden}.photo{min-height:270px;display:grid;place-items:center;background:linear-gradient(135deg,#dbeafe,#eef2f7);color:#52657e}.panel{padding:20px}.tag{color:var(--blue);font-weight:750;font-size:13px}.price{font-size:26px;font-weight:850;color:var(--navy);margin:10px 0}.muted{color:var(--muted)}.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}.fact{background:#f6f8fb;border-radius:9px;padding:10px}.actions{display:flex;gap:10px;margin-top:20px}.btn{display:block;text-align:center;text-decoration:none;padding:12px;border-radius:9px;font-weight:750;flex:1}.wa{background:#16a34a;color:white}.all{background:#eaf1ff;color:#1d4ed8}footer{text-align:center;padding:22px;color:var(--muted);font-size:13px}@media(max-width:700px){.layout{grid-template-columns:1fr}.photo{min-height:210px}.panel{padding:16px}.price{font-size:23px}}
+</style>
+</head>
+<body>
+<header><div class="top"><a class="logo" href="marketplace-home.html"><span class="plo">PLO</span><span class="tink">TINK</span></a><strong style="font-size:13px;color:#667085">MDEVBHOOMI</strong></div></header>
+<main>
+<a class="back" href="marketplace-listings.html">← Back to listings</a>
+<div class="layout">
+<div class="photo">Property photo will appear when supplied</div>
+<section class="panel">
+<div class="tag" id="category">PROPERTY DETAILS</div>
+<h1 id="title">Property details</h1>
+<div class="price" id="price">Contact for price</div>
+<div class="muted" id="location">Location not provided</div>
+<div class="facts">
+<div class="fact"><span class="muted">Property type</span><br><strong id="type">—</strong></div>
+<div class="fact"><span class="muted">Area / Size</span><br><strong id="area">—</strong></div>
+<div class="fact"><span class="muted">Bedrooms</span><br><strong id="beds">—</strong></div>
+<div class="fact"><span class="muted">Bathrooms</span><br><strong id="baths">—</strong></div>
+</div>
+<div class="actions"><a class="btn wa" id="whatsapp" href="https://wa.me/918586854328" target="_blank" rel="noopener">WhatsApp Enquiry</a><a class="btn all" href="marketplace-listings.html">All Listings</a></div>
+<p class="muted" style="font-size:12px;margin-top:16px">This is a sample property detail view. Final listing details and availability must be confirmed by the MDEVBHOOMI team.</p>
+</section>
+</div>
+</main>
+<footer>MDEVBHOOMI · A property marketplace by Devbhoomi Plotink</footer>
+<script>
+const p=new URLSearchParams(location.search);
+const get=(k,fallback)=>p.get(k)||fallback;
+const data={title:get("title","Property details"),type:get("type","—"),category:get("category","Property"),price:get("price","Contact for price"),location:get("location","Location not provided"),area:get("area","—"),beds:get("beds","—"),baths:get("baths","—")};
+for(const [key,value] of Object.entries(data)){const el=document.getElementById(key);if(el)el.textContent=value}
+document.getElementById("whatsapp").href="https://wa.me/918586854328?text="+encodeURIComponent("I am interested in "+data.title+" in "+data.location+". Please share more details.");
+document.title=data.title+" | MDEVBHOOMI";
+</script>
+</body>
+</html>

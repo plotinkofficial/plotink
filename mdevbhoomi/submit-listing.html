@@ -20,7 +20,7 @@
 </form></section></main>
 <script type="module">
 import {db} from "./firebase-config.js";
-import {collection,addDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {collection,doc,writeBatch,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const form=document.getElementById("listingForm"),btn=document.getElementById("submitBtn"),status=document.getElementById("status");
 const val=id=>document.getElementById(id).value.trim();
 form.addEventListener("submit",async e=>{
@@ -28,11 +28,17 @@ form.addEventListener("submit",async e=>{
  btn.disabled=true;btn.textContent="Submitting...";status.className="status";status.textContent="";
  try{
   const code="MDB-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
-  await addDoc(collection(db,"mdevbhoomi_listings"),{
+  const listingRef=doc(collection(db,"mdevbhoomi_listings"));
+  const batch=writeBatch(db);
+  batch.set(listingRef,{
    listingCode:code,category:val("category"),type:val("type"),title:val("title"),price:val("price"),location:val("location"),area:val("area"),
-   beds:Number(val("beds")||0),baths:Number(val("baths")||0),ownerName:val("ownerName"),phone:val("phone"),description:val("description"),
+   beds:Number(val("beds")||0),baths:Number(val("baths")||0),description:val("description"),
    status:"pending",active:false,verified:false,createdAt:serverTimestamp(),updatedAt:serverTimestamp()
   });
+  batch.set(doc(db,"mdevbhoomi_private",listingRef.id),{
+   ownerName:val("ownerName"),phone:val("phone"),createdAt:serverTimestamp()
+  });
+  await batch.commit();
   form.reset();status.className="status ok";status.textContent="Submit successful! We will connect with you soon. Your reference code: "+code;
  }catch(err){console.error(err);status.className="status err";status.textContent=err.code==="permission-denied"?"Submission permission is not enabled yet. Please contact the administrator.":"Submission failed. Please try again later."}
  finally{btn.disabled=false;btn.textContent="Submit Property for Review"}

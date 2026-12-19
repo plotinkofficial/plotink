@@ -103,7 +103,8 @@ const quickCategories=[
  ['Repair & Maintenance','🔧','Repair & Maintenance',['https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=700&q=85','https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=700&q=85','https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=700&q=85'],'service']
 ];
 const repairSubcats=['Plumbing Services','Electrical Services','AC & Appliance Repair','Carpentry & Furniture Repair','Civil & Tile Repair','Painting & Polishing','Home & Office Cleaning','Pest Control','Waterproofing','Property Maintenance','CCTV & Solar Services','Hotel & Resort Maintenance'];
-quickCategories.forEach(([title,icon,category,photos,kind])=>{
+const quickSlideIntervals=[3900,4700,5400,4300,6100,5000,5700,4500];
+quickCategories.forEach(([title,icon,category,photos,kind],cardIndex)=>{
  const wrap=document.createElement('div');wrap.className='quick-card-wrap';
  const card=document.createElement(kind==='service'?'button':'a');card.className='tile quick-category-card';if(kind==='service'){card.type='button';card.setAttribute('aria-expanded','false')}else card.href='marketplace-listings.html?category='+encodeURIComponent(category);
  card.style.backgroundImage='none';
@@ -111,7 +112,7 @@ quickCategories.forEach(([title,icon,category,photos,kind])=>{
  wrap.append(card);
  if(kind==='service'){const sub=document.createElement('div');sub.className='quick-repair-subcats';sub.hidden=true;sub.innerHTML=repairSubcats.map(s=>'<a href="enquiry.html?service='+encodeURIComponent(category)+'&category='+encodeURIComponent(s)+'">'+s+'</a>').join('');card.addEventListener('click',()=>{sub.hidden=!sub.hidden;card.setAttribute('aria-expanded',String(!sub.hidden))});wrap.append(sub)}
  quick.append(wrap);
- const track=card.querySelector('.quick-photo-track');let n=0;setInterval(()=>{track.style.transition='transform .7s cubic-bezier(.22,.7,.25,1)';track.style.transform='translateX(-33.3333%)';setTimeout(()=>{track.appendChild(track.firstElementChild);track.style.transition='none';track.style.transform='translateX(0)';void track.offsetWidth;track.style.transition='transform .7s cubic-bezier(.22,.7,.25,1)'},730);n=(n+1)%photos.length},4200);
+ const track=card.querySelector('.quick-photo-track');let n=0;const slideNext=()=>{track.style.transition='transform .7s cubic-bezier(.22,.7,.25,1)';track.style.transform='translateX(-33.3333%)';setTimeout(()=>{track.appendChild(track.firstElementChild);track.style.transition='none';track.style.transform='translateX(0)';void track.offsetWidth;track.style.transition='transform .7s cubic-bezier(.22,.7,.25,1)'},730);n=(n+1)%photos.length};setTimeout(()=>{slideNext();setInterval(slideNext,quickSlideIntervals[cardIndex])},cardIndex*420);
 });
 </script>
 <script type="module">

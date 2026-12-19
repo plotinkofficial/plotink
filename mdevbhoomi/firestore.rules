@@ -87,7 +87,7 @@ service cloud.firestore {
         ])
         && request.resource.data.keys().hasAll([
           "listingCode", "category", "type", "title", "price", "location",
-          "area", "beds", "baths", "description", "status", "active",
+          "area", "imageUrls", "beds", "baths", "description", "status", "active",
           "verified", "createdAt", "updatedAt"
         ])
         && request.resource.data.listingCode is string

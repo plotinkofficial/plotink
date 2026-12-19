@@ -82,7 +82,7 @@ service cloud.firestore {
       allow create: if
         request.resource.data.keys().hasOnly([
           "listingCode", "category", "type", "title", "price", "location",
-          "area", "beds", "baths", "description", "status", "active",
+          "area", "imageUrls", "beds", "baths", "description", "status", "active",
           "verified", "createdAt", "updatedAt"
         ])
         && request.resource.data.keys().hasAll([
@@ -99,6 +99,8 @@ service cloud.firestore {
         && request.resource.data.price is string
         && request.resource.data.location is string
         && request.resource.data.area is string
+        && request.resource.data.imageUrls is list
+        && request.resource.data.imageUrls.size() <= 5
         && request.resource.data.beds is int
         && request.resource.data.baths is int
         && request.resource.data.description is string

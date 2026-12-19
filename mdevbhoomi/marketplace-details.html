@@ -53,14 +53,14 @@ async function load(){
   $("type").textContent=x.type||"—";$("area").textContent=x.area||"—";
   $("beds").textContent=x.beds||"—";$("baths").textContent=x.baths||"—";
   $("description").textContent=x.description||"No additional description provided.";
-  $("photo").innerHTML=(x.imageUrls||[]).map((url,i)=>`<img src="${url}" alt="Property photo ${i+1}" loading="lazy">`).join("")||"Property photo not supplied";
+  const photoBox=$("photo");photoBox.replaceChildren();const photoUrls=Array.isArray(x.imageUrls)?x.imageUrls.slice(0,5):[];if(photoUrls.length){photoUrls.forEach((url,i)=>{if(typeof url!=="string"||!url.startsWith("https://res.cloudinary.com/bmihbvug/image/upload/"))return;const img=document.createElement("img");img.src=url;img.alt="Property photo "+(i+1);img.loading="lazy";photoBox.append(img)});if(!photoBox.children.length)photoBox.textContent="Property photo not supplied"}else photoBox.textContent="Property photo not supplied";
   $("whatsapp").href="https://wa.me/918586854328?text="+encodeURIComponent("I am interested in listing "+(x.listingCode||"")+" - "+(x.title||"")+" at "+(x.location||"")+". Please connect me with the property provider.");
   document.title=(x.title||"Property Details")+" | MDEVBHOOMI";
   await loadSimilar(x.category||"",id);
   if((x.category||"").startsWith("For Stay"))await loadStayOffer(id);
  }catch(e){console.error(e);showError("Unable to load property details");}
 }
-async function loadStayOffer(listingId){try{const snap=await getDocs(query(collection(db,"mdevbhoomi_stayOffers"),where("listingId","==",listingId),limit(20)));const match=snap.docs.map(d=>d.data()).filter(o=>o.status==="approved"&&o.active===true&&(!o.validUntil||o.validUntil>=new Date().toISOString().slice(0,10))).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0))[0];if(!match)return;const offer=match;$("offerDiscount").textContent=offer.discount||"Special discount available";$("offerCode").textContent="Offer Code: "+(offer.offerCode||"");$("offerExpiry").textContent=offer.validUntil?"Valid until: "+offer.validUntil:"Please confirm offer validity with the provider.";$("stayOffer").style.display="block"}catch(e){console.warn("Stay offer unavailable",e)}}
+async function loadStayOffer(listingId){try{const snap=await getDocs(query(collection(db,"mdevbhoomi_stayOffers"),where("listingId","==",listingId),where("status","==","approved"),where("active","==",true),limit(20)));const match=snap.docs.map(d=>d.data()).filter(o=>!o.validUntil||o.validUntil>=new Date().toISOString().slice(0,10)).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0))[0];if(!match)return;const offer=match;$("offerDiscount").textContent=offer.discount||"Special discount available";$("offerCode").textContent="Offer Code: "+(offer.offerCode||"");$("offerExpiry").textContent=offer.validUntil?"Valid until: "+offer.validUntil:"Please confirm offer validity with the provider.";$("stayOffer").style.display="block"}catch(e){console.warn("Stay offer unavailable",e)}}
 async function loadSimilar(category,currentId){
  try{
   const snap=await getDocs(query(collection(db,"mdevbhoomi_listings"),where("status","==","approved"),where("active","==",true),limit(30)));

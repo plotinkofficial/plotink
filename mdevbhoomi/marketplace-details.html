@@ -6,7 +6,7 @@
 <title>Property Details | MDEVBHOOMI</title>
 <style>
 :root{--blue:#2563eb;--gold:#f59e0b;--navy:#17365d;--ink:#1f2937;--muted:#667085;--line:#e5e7eb;--bg:#f6f8fb}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,Arial,sans-serif}header{background:white;border-bottom:1px solid var(--line)}.top,main,footer{max-width:1050px;margin:auto}.top{padding:14px 18px;display:flex;justify-content:space-between;align-items:center}.logo{font-weight:850;font-size:24px;text-decoration:none}.plo{color:var(--blue)}.tink{color:var(--gold)}main{padding:22px 16px}.back{display:inline-block;margin-bottom:16px;color:var(--blue);text-decoration:none;font-weight:650}.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.photo,.panel{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden}.photo{min-height:270px;display:grid;place-items:center;background:linear-gradient(135deg,#dbeafe,#eef2f7);color:#52657e}.panel{padding:20px}.tag{color:var(--blue);font-weight:750;font-size:13px}.price{font-size:26px;font-weight:850;color:var(--navy);margin:10px 0}.muted{color:var(--muted)}.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}.fact{background:#f6f8fb;border-radius:9px;padding:10px}.actions{display:flex;gap:10px;margin-top:20px}.btn{display:block;text-align:center;text-decoration:none;padding:12px;border-radius:9px;font-weight:750;flex:1}.wa{background:#16a34a;color:white}.all{background:#eaf1ff;color:#1d4ed8}footer{text-align:center;padding:22px;color:var(--muted);font-size:13px}@media(max-width:700px){.layout{grid-template-columns:1fr}.photo{min-height:210px}.panel{padding:16px}.price{font-size:23px}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,Arial,sans-serif}header{background:white;border-bottom:1px solid var(--line)}.top,main,footer{max-width:1050px;margin:auto}.top{padding:14px 18px;display:flex;justify-content:space-between;align-items:center}.logo{font-weight:850;font-size:24px;text-decoration:none}.plo{color:var(--blue)}.tink{color:var(--gold)}main{padding:22px 16px}.back{display:inline-block;margin-bottom:16px;color:var(--blue);text-decoration:none;font-weight:650}.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.photo,.panel{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden}.photo{min-height:270px;display:grid;place-items:center;background:linear-gradient(135deg,#dbeafe,#eef2f7);color:#52657e;overflow:hidden}.photo img{width:100%;height:100%;max-height:520px;object-fit:cover}.panel{padding:20px}.tag{color:var(--blue);font-weight:750;font-size:13px}.price{font-size:26px;font-weight:850;color:var(--navy);margin:10px 0}.muted{color:var(--muted)}.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}.fact{background:#f6f8fb;border-radius:9px;padding:10px}.actions{display:flex;gap:10px;margin-top:20px}.btn{display:block;text-align:center;text-decoration:none;padding:12px;border-radius:9px;font-weight:750;flex:1}.wa{background:#16a34a;color:white}.all{background:#eaf1ff;color:#1d4ed8}footer{text-align:center;padding:22px;color:var(--muted);font-size:13px}@media(max-width:700px){.layout{grid-template-columns:1fr}.photo{min-height:210px}.panel{padding:16px}.price{font-size:23px}}
 </style>
 </head>
 <body>
@@ -14,7 +14,7 @@
 <main>
 <a class="back" href="marketplace-listings.html">← Back to listings</a>
 <div class="layout">
-<div class="photo">Property photo will appear when supplied</div>
+<div class="photo" id="photo">Property photo will appear when supplied</div>
 <section class="panel">
 <div class="tag" id="category">PROPERTY DETAILS</div>
 <h1 id="title">Property details</h1>
@@ -27,7 +27,7 @@
 <div class="fact"><span class="muted">Bathrooms</span><br><strong id="baths">—</strong></div>
 </div>
 <div class="actions"><a class="btn wa" id="whatsapp" href="https://wa.me/918586854328" target="_blank" rel="noopener">WhatsApp Enquiry</a><a class="btn all" href="marketplace-listings.html">All Listings</a></div>
-<p class="muted" style="font-size:12px;margin-top:16px">This is a sample property detail view. Final listing details and availability must be confirmed by the MDEVBHOOMI team.</p>
+<h2>Property Description</h2><p id="description" class="muted">Loading description…</p><p class="muted" style="font-size:12px;margin-top:16px">Final listing details and availability must be confirmed by the property provider.</p>
 </section>
 </div>
 </main>
@@ -52,6 +52,7 @@ async function load(){
   $("type").textContent=x.type||"—";$("area").textContent=x.area||"—";
   $("beds").textContent=x.beds||"—";$("baths").textContent=x.baths||"—";
   $("description").textContent=x.description||"No additional description provided.";
+  $("photo").innerHTML=(x.imageUrls||[]).map((url,i)=>`<img src="${url}" alt="Property photo ${i+1}" loading="lazy">`).join("")||"Property photo not supplied";
   $("whatsapp").href="https://wa.me/918586854328?text="+encodeURIComponent("I am interested in listing "+(x.listingCode||"")+" - "+(x.title||"")+" at "+(x.location||"")+". Please connect me with the property provider.");
   document.title=(x.title||"Property Details")+" | MDEVBHOOMI";
  }catch(e){console.error(e);showError("Unable to load property details");}

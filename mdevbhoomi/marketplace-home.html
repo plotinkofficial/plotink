@@ -164,7 +164,7 @@ async function loadLatest(){
  try{
   const snap=await getDocs(query(collection(db,"mdevbhoomi_listings"),where("status","==","approved"),where("active","==",true),limit(100)));
   const allItems=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
-  const items=allItems.slice(0,4),favs=getFavorites();
+  const items=allItems,favs=getFavorites();
   if(!items.length){latestBox.innerHTML='<div class="panel muted">No approved properties are available right now. Please check again soon.</div>';return;}
   latestBox.innerHTML=items.map(x=>{
    const cat=String(x.category||""),badge=/rent/i.test(cat)?"For Rent":/stay/i.test(cat)?"For Stay":/sale/i.test(cat)?"For Sale":"Explore",cls=badge==="For Rent"?"rent":badge==="For Stay"?"stay":"sale";

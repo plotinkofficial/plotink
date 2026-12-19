@@ -6,7 +6,7 @@
 <title>Property Details | MDEVBHOOMI</title>
 <style>
 :root{--blue:#2563eb;--gold:#f59e0b;--navy:#17365d;--ink:#1f2937;--muted:#667085;--line:#e5e7eb;--bg:#f6f8fb}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,Arial,sans-serif}header{background:white;border-bottom:1px solid var(--line)}.top,main,footer{max-width:1050px;margin:auto}.top{padding:14px 18px;display:flex;justify-content:space-between;align-items:center}.logo{font-weight:850;font-size:24px;text-decoration:none}.plo{color:var(--blue)}.tink{color:var(--gold)}main{padding:22px 16px}.back{display:inline-block;margin-bottom:16px;color:var(--blue);text-decoration:none;font-weight:650}.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.photo,.panel{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden}.photo{min-height:270px;display:grid;place-items:center;background:linear-gradient(135deg,#dbeafe,#eef2f7);color:#52657e;overflow:hidden}.photo img{width:100%;height:100%;max-height:520px;object-fit:cover}.panel{padding:20px}.tag{color:var(--blue);font-weight:750;font-size:13px}.price{font-size:26px;font-weight:850;color:var(--navy);margin:10px 0}.muted{color:var(--muted)}.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}.fact{background:#f6f8fb;border-radius:9px;padding:10px}.actions{display:flex;gap:10px;margin-top:20px}.btn{display:block;text-align:center;text-decoration:none;padding:12px;border-radius:9px;font-weight:750;flex:1}.wa{background:#16a34a;color:white}.all{background:#eaf1ff;color:#1d4ed8}footer{text-align:center;padding:22px;color:var(--muted);font-size:13px}@media(max-width:700px){.layout{grid-template-columns:1fr}.photo{min-height:210px}.panel{padding:16px}.price{font-size:23px}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,Arial,sans-serif}header{background:white;border-bottom:1px solid var(--line)}.top,main,footer{max-width:1050px;margin:auto}.top{padding:14px 18px;display:flex;justify-content:space-between;align-items:center}.logo{font-weight:850;font-size:24px;text-decoration:none}.plo{color:var(--blue)}.tink{color:var(--gold)}main{padding:22px 16px}.back{display:inline-block;margin-bottom:16px;color:var(--blue);text-decoration:none;font-weight:650}.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.photo,.panel{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden}.photo{min-height:270px;display:grid;place-items:center;background:linear-gradient(135deg,#dbeafe,#eef2f7);color:#52657e;overflow:hidden}.photo img{width:100%;height:100%;max-height:520px;object-fit:cover}.panel{padding:20px}.tag{color:var(--blue);font-weight:750;font-size:13px}.price{font-size:26px;font-weight:850;color:var(--navy);margin:10px 0}.muted{color:var(--muted)}.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}.fact{background:#f6f8fb;border-radius:9px;padding:10px}.actions{display:flex;gap:10px;margin-top:20px}.btn{display:block;text-align:center;text-decoration:none;padding:12px;border-radius:9px;font-weight:750;flex:1}.wa{background:#16a34a;color:white}.all{background:#eaf1ff;color:#1d4ed8}.similar{margin-top:24px}.similar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.similar-card{background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden;text-decoration:none;color:inherit}.similar-card img,.similar-placeholder{width:100%;height:130px;object-fit:cover;display:grid;place-items:center;background:#eef2f7;color:var(--muted)}.similar-info{padding:11px}.similar-info strong{display:block;margin-bottom:5px}.similar-price{font-weight:800;color:var(--navy)}@media(max-width:700px){.similar-grid{grid-template-columns:1fr 1fr}}footer{text-align:center;padding:22px;color:var(--muted);font-size:13px}@media(max-width:700px){.layout{grid-template-columns:1fr}.photo{min-height:210px}.panel{padding:16px}.price{font-size:23px}}
 </style>
 </head>
 <body>
@@ -26,15 +26,16 @@
 <div class="fact"><span class="muted">Bedrooms</span><br><strong id="beds">—</strong></div>
 <div class="fact"><span class="muted">Bathrooms</span><br><strong id="baths">—</strong></div>
 </div>
-<div class="actions"><a class="btn wa" id="whatsapp" href="https://wa.me/918586854328" target="_blank" rel="noopener">WhatsApp Enquiry</a><a class="btn all" href="marketplace-listings.html">All Listings</a></div>
 <h2>Property Description</h2><p id="description" class="muted">Loading description…</p><p class="muted" style="font-size:12px;margin-top:16px">Final listing details and availability must be confirmed by the property provider.</p>
+<div class="actions"><a class="btn wa" id="whatsapp" href="https://wa.me/918586854328" target="_blank" rel="noopener">WhatsApp Enquiry</a><a class="btn all" href="marketplace-listings.html">All Listings</a></div>
 </section>
 </div>
 </main>
+<section class="similar" id="similarSection" hidden><h2>Similar Properties</h2><div class="similar-grid" id="similarGrid"></div></section>
 <footer>MDEVBHOOMI · A property marketplace by Devbhoomi Plotink</footer>
 <script type="module">
 import {db} from "./firebase-config.js";
-import {doc,getDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {doc,getDoc,collection,getDocs,query,where,limit} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const id=new URLSearchParams(location.search).get("id");
 const $=id=>document.getElementById(id);
 function showError(message){$("title").textContent=message;$("category").textContent="LISTING UNAVAILABLE";$("price").textContent="";$("location").textContent="This listing may have been removed or is no longer active.";$("whatsapp").style.display="none";}
@@ -55,7 +56,21 @@ async function load(){
   $("photo").innerHTML=(x.imageUrls||[]).map((url,i)=>`<img src="${url}" alt="Property photo ${i+1}" loading="lazy">`).join("")||"Property photo not supplied";
   $("whatsapp").href="https://wa.me/918586854328?text="+encodeURIComponent("I am interested in listing "+(x.listingCode||"")+" - "+(x.title||"")+" at "+(x.location||"")+". Please connect me with the property provider.");
   document.title=(x.title||"Property Details")+" | MDEVBHOOMI";
+  await loadSimilar(x.category||"",id);
  }catch(e){console.error(e);showError("Unable to load property details");}
+}
+async function loadSimilar(category,currentId){
+ try{
+  const snap=await getDocs(query(collection(db,"mdevbhoomi_listings"),where("status","==","approved"),where("active","==",true),limit(30)));
+  const matches=snap.docs.filter(d=>d.id!==currentId&&d.data().category===category).slice(0,3);
+  if(!matches.length)return;
+  const grid=$("similarGrid");grid.replaceChildren();
+  matches.forEach(d=>{const x=d.data(),a=document.createElement("a");a.className="similar-card";a.href="marketplace-details.html?id="+encodeURIComponent(d.id);
+   if(x.imageUrls&&x.imageUrls[0]){const img=document.createElement("img");img.src=x.imageUrls[0];img.alt=x.title||"Property photo";img.loading="lazy";a.append(img)}else{const ph=document.createElement("div");ph.className="similar-placeholder";ph.textContent="Photo not supplied";a.append(ph)}
+   const info=document.createElement("div");info.className="similar-info";const title=document.createElement("strong");title.textContent=x.title||"Property";const price=document.createElement("div");price.className="similar-price";price.textContent=x.price||"Contact for price";const loc=document.createElement("small");loc.className="muted";loc.textContent=x.location||"";info.append(title,price,loc);a.append(info);grid.append(a);
+  });
+  $("similarSection").hidden=false;
+ }catch(e){console.warn("Similar properties unavailable",e)}
 }
 load();
 </script>

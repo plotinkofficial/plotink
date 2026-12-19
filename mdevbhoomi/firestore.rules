@@ -143,17 +143,7 @@ service cloud.firestore {
         && request.resource.data.name.size() > 0
         && request.resource.data.name.size() <= 80
         && request.resource.data.phone is string
-        && request.resource.data.phone.matches('^[0-9]{10,15}
-    match /mdevbhoomi_stayOffers/{offerId} {
-      allow read: if isAdmin()
-        || (
-          resource.data.status == "approved"
-          && resource.data.active == true
-        );
-      allow create, update, delete: if isAdmin();
-    }
-  }
-})
+        && request.resource.data.phone.matches('^[0-9]{10,15}$')
         && request.resource.data.listingCode is string
         && request.resource.data.listingCode.size() <= 40
         && request.resource.data.message is string

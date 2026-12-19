@@ -10,7 +10,7 @@
 <script type="module">
 import {db} from "./firebase-config.js";
 import {collection,getDocs,query,where,limit} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const box=document.getElementById("cards");let listings=[];
+const box=document.getElementById("cards");let listings=[];\nconst params=new URLSearchParams(location.search);\nif(params.get("category"))document.getElementById("category").value=params.get("category");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function load(){try{const snap=await getDocs(query(collection(db,"mdevbhoomi_listings"),where("status","==","approved"),where("active","==",true),limit(100)));listings=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));render()}catch(e){console.error(e);box.innerHTML='<div class="empty">Listings are temporarily unavailable. Please try again later.</div>'}}
 function render(){const q=document.getElementById("search").value.trim().toLowerCase(),cat=document.getElementById("category").value,type=document.getElementById("type").value;

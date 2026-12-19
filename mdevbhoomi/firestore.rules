@@ -134,6 +134,36 @@ service cloud.firestore {
       allow read, update, delete: if isAdmin();
     }
 
+    // Public enquiries are stored for the Admin dashboard; only Admin can read/manage them.
+    match /mdevbhoomi_enquiries/{enquiryId} {
+      allow create: if
+        request.resource.data.keys().hasOnly(["name", "phone", "listingCode", "message", "status", "createdAt"])
+        && request.resource.data.keys().hasAll(["name", "phone", "listingCode", "message", "status", "createdAt"])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.phone is string
+        && request.resource.data.phone.matches('^[0-9]{10,15}
+    match /mdevbhoomi_stayOffers/{offerId} {
+      allow read: if isAdmin()
+        || (
+          resource.data.status == "approved"
+          && resource.data.active == true
+        );
+      allow create, update, delete: if isAdmin();
+    }
+  }
+})
+        && request.resource.data.listingCode is string
+        && request.resource.data.listingCode.size() <= 40
+        && request.resource.data.message is string
+        && request.resource.data.message.size() > 0
+        && request.resource.data.message.size() <= 1000
+        && request.resource.data.status == "new"
+        && request.resource.data.createdAt is timestamp;
+      allow read, update, delete: if isAdmin();
+    }
+
     // Stay offer records are separately controlled by MDEVBHOOMI Admin.
     match /mdevbhoomi_stayOffers/{offerId} {
       allow read: if isAdmin()

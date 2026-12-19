@@ -1,113 +1,20 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MDEVBHOOMI | Property Listings</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Property Listings | MDEVBHOOMI</title>
 <style>
-:root{--navy:#17365d;--blue:#2563eb;--gold:#f59e0b;--ink:#1f2937;--muted:#667085;--line:#e5e7eb;--bg:#f6f8fb}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg)}
-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.top{max-width:1200px;margin:auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.logo{font-size:25px;font-weight:800;letter-spacing:.2px}.logo .plo{color:var(--blue)}.logo .tink{color:var(--gold)}
-nav{display:flex;gap:20px;align-items:center}nav a{color:#344054;text-decoration:none;font-size:14px;font-weight:600}
-.wrap{max-width:1200px;margin:24px auto;padding:0 18px}
-.heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}.heading h1{font-size:26px;margin:0 0 6px}.sub{color:var(--muted);font-size:14px}
-.filters{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-bottom:18px}
-input,select{width:100%;padding:12px;border:1px solid #d0d5dd;border-radius:8px;font-size:14px;background:#fff;color:var(--ink)}
-.layout{display:grid;grid-template-columns:230px 1fr;gap:18px}
-.side,.listing-area{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
-.side h3{font-size:16px;margin:0 0 14px}.side label{display:block;font-size:14px;margin:12px 0;color:#475467}.side input[type=checkbox]{width:auto;margin-right:8px}
-.results-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:14px;color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.card{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#fff;min-width:0}
-.photo{height:155px;background:linear-gradient(135deg,#dbeafe,#e9eef5);display:flex;align-items:center;justify-content:center;color:#64748b;font-size:13px;position:relative}
-.tag{position:absolute;left:10px;top:10px;background:#fff;border-radius:5px;padding:5px 8px;font-size:11px;font-weight:700;color:var(--navy)}
-.heart{position:absolute;right:10px;top:8px;border:0;background:#fff;border-radius:50%;width:32px;height:32px;font-size:18px;cursor:pointer}
-.info{padding:12px}.type{font-size:11px;color:var(--blue);font-weight:700;text-transform:uppercase}.info h3{font-size:16px;margin:7px 0}.price{font-weight:800;color:#101828;font-size:18px;margin:7px 0}.loc,.meta{font-size:12px;color:var(--muted);margin:6px 0}.actions{display:flex;gap:8px;margin-top:12px}.btn{border:0;border-radius:7px;padding:10px 11px;font-weight:700;font-size:12px;cursor:pointer;text-align:center;text-decoration:none;flex:1}.details{background:#eef4ff;color:#1d4ed8}.wa{background:#16a34a;color:white}
-.empty{padding:35px 12px;text-align:center;color:var(--muted);display:none}
-.notice{margin:0 0 14px;padding:10px 12px;background:#fff8e6;border:1px solid #f5d78e;border-radius:9px;color:#73510a;font-size:13px}
-footer{margin-top:28px;background:#17365d;color:#fff;text-align:center;padding:22px 15px;font-size:13px}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.side{display:block}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{grid-template-columns:1fr 1fr}nav{display:none}}
-@media(max-width:520px){.wrap{margin:18px auto;padding:0 12px}.heading h1{font-size:21px}.cards{grid-template-columns:1fr}.photo{height:185px}.filters{grid-template-columns:1fr 1fr}.top{padding:12px}.logo{font-size:22px}}
-</style>
-</head>
-<body>
-<header><div class="top">
-  <a class="logo" href="marketplace-home.html" style="text-decoration:none"><span class="plo">PLO</span><span class="tink">TINK</span></a>
-  <nav><a href="marketplace-home.html">Home</a><a href="#listings">Properties</a><a href="marketplace-home.html#services">Services</a><a href="#footer">Contact</a></nav>
-  <strong style="font-size:13px;color:#667085">MDEVBHOOMI</strong>
-</div></header>
-<main class="wrap" id="listings">
-  <div class="heading"><div><h1 id="pageTitle">Property Listings</h1><div class="sub">Find a property that matches your needs.</div></div><div class="sub" id="categoryLabel"></div></div>
-  <div class="notice">Sample listings are shown for layout testing. Live approved property data is not connected yet.</div>
-  <section class="filters" aria-label="Search and sorting">
-    <input id="search" type="search" placeholder="Search by title, location or area" aria-label="Search by title, location or area">
-    <select id="type"><option value="">All property types</option><option>House</option><option>Apartment</option><option>Plot</option><option>Shop</option><option>Office</option><option>PG</option><option>Home Stay</option><option>Hotel</option></select>
-    <select id="sort"><option value="latest">Latest</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select>
-    <select id="area"><option value="">All locations</option><option>Haridwar</option><option>Dehradun</option><option>Rishikesh</option></select>
-  </section>
-  <div class="layout">
-    <aside class="side"><h3>Refine Results</h3>
-      <label><input type="checkbox" id="verified"> Verified listings only</label>
-      <label><input type="checkbox" id="photoOnly"> With photos</label>
-    </aside>
-    <section class="listing-area">
-      <div class="results-head"><span id="count">Showing listings</span><span>Sort: <strong id="sortText">Latest</strong></span></div>
-      <div class="cards" id="cards"></div>
-      <div class="empty" id="empty">No properties found. Please change your search or filters.</div>
-    </section>
-  </div>
-</main>
-<footer id="footer">MDEVBHOOMI · A property marketplace by Devbhoomi Plotink</footer>
-<script>
-const sampleListings = [
- {id:1,title:"Ready to Move Family House",type:"House",category:"For Sale – Houses & Apartments",price:2850000,priceText:"₹28.50 Lac",location:"Haridwar",area:"1200 sq.ft.",beds:3,baths:2,date:3,verified:true,hasPhoto:false},
- {id:2,title:"2 BHK Apartment",type:"Apartment",category:"For Rent – Houses & Apartments",price:12500,priceText:"₹12,500 / month",location:"Dehradun",area:"950 sq.ft.",beds:2,baths:2,date:2,verified:true,hasPhoto:false},
- {id:3,title:"Residential Plot",type:"Plot",category:"Lands & Plots",price:1800000,priceText:"₹18 Lac",location:"Haridwar",area:"150 sq.yd.",beds:0,baths:0,date:1,verified:false,hasPhoto:false},
- {id:4,title:"Commercial Shop",type:"Shop",category:"For Rent – Shops & Offices",price:18000,priceText:"₹18,000 / month",location:"Rishikesh",area:"300 sq.ft.",beds:0,baths:1,date:4,verified:true,hasPhoto:false},
- {id:5,title:"Office Space",type:"Office",category:"For Sale – Shops & Offices",price:4200000,priceText:"₹42 Lac",location:"Dehradun",area:"850 sq.ft.",beds:0,baths:1,date:5,verified:false,hasPhoto:false},
- {id:6,title:"Comfortable Home Stay",type:"Home Stay",category:"For Stay – PG | Home Stay | Hotels & Guest Houses",price:1600,priceText:"₹1,600 / day",location:"Rishikesh",area:"Private room",beds:1,baths:1,date:6,verified:true,hasPhoto:false},
- {id:7,title:"New Residential Project",type:"Apartment",category:"For Sale – New Projects & Properties",price:5100000,priceText:"₹51 Lac onwards",location:"Dehradun",area:"Project listing",beds:2,baths:2,date:7,verified:true,hasPhoto:false}
-];
-const params=new URLSearchParams(location.search);
-const selectedCategory=params.get("category")||"";
-const title=document.getElementById("pageTitle");
-const groupNames={
- "Houses & Apartments":"Houses & Apartments · Sale and Rent",
- "Shops & Offices":"Shops & Offices · Sale and Rent",
- "PG & Guest Houses":"PG & Guest Houses · Stay"
-};
-if(selectedCategory){title.textContent=groupNames[selectedCategory]||selectedCategory;document.getElementById("categoryLabel").textContent="Selected category";}
-function categoryMatches(item){
- if(!selectedCategory)return true;
- if(selectedCategory==="Houses & Apartments")return item.category==="For Sale – Houses & Apartments"||item.category==="For Rent – Houses & Apartments";
- if(selectedCategory==="Shops & Offices")return item.category==="For Sale – Shops & Offices"||item.category==="For Rent – Shops & Offices";
- if(selectedCategory==="PG & Guest Houses")return item.category.indexOf("For Stay – ")===0;
- return item.category===selectedCategory;
-}
-function render(){
- let rows=sampleListings.filter(categoryMatches);
- const q=document.getElementById("search").value.toLowerCase();
- const type=document.getElementById("type").value, area=document.getElementById("area").value;
- if(q)rows=rows.filter(x=>(x.title+" "+x.location+" "+x.area).toLowerCase().includes(q));
- if(type)rows=rows.filter(x=>x.type===type);
- if(area)rows=rows.filter(x=>x.location===area);
- if(document.getElementById("verified").checked)rows=rows.filter(x=>x.verified);
- if(document.getElementById("photoOnly").checked)rows=rows.filter(x=>x.hasPhoto);
- const sort=document.getElementById("sort").value;
- if(sort==="low")rows.sort((a,b)=>a.price-b.price);
- if(sort==="high")rows.sort((a,b)=>b.price-a.price);
- document.getElementById("sortText").textContent=document.getElementById("sort").selectedOptions[0].text;
- document.getElementById("count").textContent="Showing "+rows.length+" listing(s)";
- document.getElementById("cards").innerHTML=rows.map(x=>'<article class="card">'+
-  '<div class="photo"><span class="tag">'+x.category+'</span><button class="heart" aria-label="Add to favourites" onclick="this.textContent=this.textContent===\'♡\'?\'♥\':\'♡\'">♡</button>Photo not supplied</div>'+
-  '<div class="info"><div class="type">'+x.type+'</div><h3>'+x.title+'</h3><div class="price">'+x.priceText+'</div><div class="loc">📍 '+x.location+'</div><div class="meta">'+x.area+(x.beds?' · '+x.beds+' Beds':'')+(x.baths?' · '+x.baths+' Baths':'')+'</div>'+
-  '<div class="actions"><a class="btn details" href="marketplace-details.html?id='+x.id+'&title='+encodeURIComponent(x.title)+'&type='+encodeURIComponent(x.type)+'&category='+encodeURIComponent(x.category)+'&price='+encodeURIComponent(x.priceText)+'&location='+encodeURIComponent(x.location)+'&area='+encodeURIComponent(x.area)+'&beds='+x.beds+'&baths='+x.baths'>View Details</a><a class="btn wa" href="https://wa.me/918586854328?text='+encodeURIComponent('I am interested in: '+x.title+' - '+x.location)+'" target="_blank" rel="noopener">WhatsApp</a></div></div></article>').join("");
- document.getElementById("empty").style.display=rows.length?"none":"block";
-}
-["search","type","sort","area","verified","photoOnly"].forEach(id=>document.getElementById(id).addEventListener("input",render));
-render();
-</script>
-</body>
-</html>
+:root{--blue:#2563eb;--gold:#f59e0b;--navy:#17365d;--ink:#172033;--muted:#64748b;--line:#dbe2ea;--bg:#f5f7fb}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Arial}header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.top,.wrap,footer{max-width:1200px;margin:auto}.top{padding:14px 18px;display:flex;justify-content:space-between;align-items:center}.logo{font-size:24px;font-weight:850;text-decoration:none}.plo{color:var(--blue)}.tink{color:var(--gold)}nav{display:flex;gap:18px}nav a{color:var(--ink);text-decoration:none;font-weight:650}.wrap{padding:22px 18px}.heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.heading h1{margin:0;font-size:27px}.post{background:var(--gold);color:#172033;text-decoration:none;padding:10px 14px;border-radius:9px;font-weight:800}.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;background:white;border:1px solid var(--line);border-radius:13px;padding:14px;margin:16px 0}.filters input,.filters select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}.photo{height:150px;background:linear-gradient(135deg,#dbeafe,#eef2f7);display:grid;place-items:center;color:var(--muted)}.info{padding:14px}.tag{font-size:12px;color:var(--blue);font-weight:800}.info h3{margin:6px 0;font-size:18px}.price{font-weight:850;font-size:19px;margin:6px 0}.muted{color:var(--muted);font-size:13px}.actions{display:flex;gap:8px;margin-top:12px}.btn{flex:1;text-align:center;text-decoration:none;padding:10px 8px;border-radius:8px;font-weight:750;font-size:13px}.details{background:#eaf1ff;color:#1d4ed8}.wa{background:#16a34a;color:white}.empty{background:#fff;border:1px solid var(--line);border-radius:12px;padding:35px;text-align:center;color:var(--muted)}footer{text-align:center;padding:22px;color:var(--muted)}@media(max-width:850px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.wrap{padding:16px 12px}.cards{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}nav{display:none}.heading h1{font-size:23px}}
+</style></head><body>
+<header><div class="top"><a class="logo" href="marketplace-home.html"><span class="plo">PLO</span><span class="tink">TINK</span></a><nav><a href="marketplace-home.html">Home</a><a href="submit-listing.html">Post Property</a><a href="admin.html">Admin</a></nav><b>MDEVBHOOMI</b></div></header>
+<main class="wrap"><div class="heading"><div><h1 id="title">Approved Properties</h1><div class="muted">Only admin-approved and active listings are displayed.</div></div><a class="post" href="submit-listing.html">+ Post Your Property</a></div>
+<section class="filters"><input id="search" type="search" placeholder="Search title, location or area"><select id="category"><option value="">All categories</option><option>For Sale – Houses & Apartments</option><option>For Rent – Houses & Apartments</option><option>Lands & Plots</option><option>For Rent – Shops & Offices</option><option>For Sale – Shops & Offices</option><option>For Stay – PG | Home Stay | Hotels & Guest Houses</option><option>For Sale – New Projects & Properties</option><option>Virtual Office</option></select><select id="type"><option value="">All property types</option><option>House</option><option>Apartment</option><option>Plot</option><option>Shop</option><option>Office</option><option>PG</option><option>Home Stay</option><option>Hotel</option></select></section>
+<div id="cards" class="cards"><div class="empty">Loading approved listings…</div></div></main><footer>MDEVBHOOMI · A property marketplace by Devbhoomi Plotink</footer>
+<script type="module">
+import {db} from "./firebase-config.js";
+import {collection,getDocs,query,where,limit} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const box=document.getElementById("cards");let listings=[];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function load(){try{const snap=await getDocs(query(collection(db,"mdevbhoomi_listings"),where("status","==","approved"),where("active","==",true),limit(100)));listings=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));render()}catch(e){console.error(e);box.innerHTML='<div class="empty">Listings are temporarily unavailable. Please try again later.</div>'}}
+function render(){const q=document.getElementById("search").value.trim().toLowerCase(),cat=document.getElementById("category").value,type=document.getElementById("type").value;
+const rows=listings.filter(x=>(!cat||x.category===cat)&&(!type||x.type===type)&&(!q||[x.title,x.location,x.area,x.description].join(" ").toLowerCase().includes(q))).slice(0,10);
+box.innerHTML=rows.length?rows.map(x=>'<article class="card"><div class="photo">Property photo not supplied</div><div class="info"><div class="tag">'+esc(x.category)+' · '+esc(x.listingCode)+'</div><h3>'+esc(x.title)+'</h3><div class="price">'+esc(x.price)+'</div><div class="muted">📍 '+esc(x.location)+' · '+esc(x.area)+'</div><div class="muted">'+esc(x.type)+(x.beds?' · '+x.beds+' Beds':'')+(x.baths?' · '+x.baths+' Baths':'')+'</div><div class="actions"><a class="btn details" href="marketplace-details.html?id='+encodeURIComponent(x.id)+'&title='+encodeURIComponent(x.title||"")+'&type='+encodeURIComponent(x.type||"")+'&category='+encodeURIComponent(x.category||"")+'&price='+encodeURIComponent(x.price||"")+'&location='+encodeURIComponent(x.location||"")+'&area='+encodeURIComponent(x.area||"")+'&beds='+encodeURIComponent(x.beds||0)+'&baths='+encodeURIComponent(x.baths||0)+'">View Details</a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/918586854328?text='+encodeURIComponent("I am interested in listing "+x.listingCode+" - "+x.title+" at "+x.location)+'">WhatsApp</a></div></div></article>').join(""):'<div class="empty">No approved properties found. Please change your filters or check again later.</div>'}
+["search","category","type"].forEach(id=>document.getElementById(id).addEventListener("input",render));load();
+</script></body></html>

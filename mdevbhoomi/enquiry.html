@@ -6,12 +6,12 @@ notice.className="muted";notice.setAttribute("role","status");form.after(notice)
 const val=id=>document.getElementById(id).value.trim();
 form.addEventListener("submit",async e=>{
  e.preventDefault();if(!form.reportValidity())return;
- const phone=val("phone").replace(/\\D/g,"");
+ const phone=val("phone").replace(/\D/g,"");
  if(phone.length<10||phone.length>15){notice.textContent="Please enter a valid mobile number.";return}
  button.disabled=true;button.textContent="Saving enquiry...";
  try{
   await addDoc(collection(db,"mdevbhoomi_enquiries"),{name:val("name"),phone,listingCode:val("code"),message:val("message"),status:"new",createdAt:serverTimestamp()});
-  const msg="MDEVBHOOMI Enquiry\\nName: "+val("name")+"\\nMobile: "+phone+"\\nListing Code: "+(val("code")||"Not provided")+"\\nEnquiry: "+val("message");
+  const msg="MDEVBHOOMI Enquiry\nName: "+val("name")+"\nMobile: "+phone+"\nListing Code: "+(val("code")||"Not provided")+"\nEnquiry: "+val("message");
   notice.textContent="Enquiry saved. WhatsApp is opening; please review and send your message.";
   window.open("https://wa.me/918586854328?text="+encodeURIComponent(msg),"_blank","noopener");
   form.reset();

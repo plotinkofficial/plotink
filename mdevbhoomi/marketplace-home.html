@@ -78,6 +78,36 @@ body{padding-bottom:150px!important}
 .property-card-location,.property-card-meta{font-size:11px!important;line-height:1.2!important;margin-top:3px!important;font-weight:400!important}
 .property-card-date{font-size:10px!important;margin-top:auto!important;padding-top:3px!important}
 @media(max-width:650px){.property-card-wrap,.property-card,.property-card-photo{height:128px!important;min-height:128px!important}.property-card{grid-template-columns:35% minmax(0,1fr)!important}.property-card-info{padding:7px 9px!important}.property-card-price{font-size:19px!important}.property-card-location,.property-card-meta{font-size:10px!important}.property-card-date{font-size:9px!important}}
+
+/* FINAL OVERRIDE: stack every Explore Properties listing vertically */
+#latestProperties.property-carousel{
+  display:flex!important;
+  flex-direction:column!important;
+  flex-wrap:nowrap!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:8px!important;
+  width:100%!important;
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+  overflow-x:visible!important;
+  overflow-y:visible!important;
+  scroll-snap-type:none!important;
+}
+#latestProperties.property-carousel > .property-card-wrap{
+  display:block!important;
+  position:relative!important;
+  flex:0 0 128px!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  height:128px!important;
+  min-height:128px!important;
+  margin:0!important;
+  scroll-snap-align:none!important;
+}
+
 </style>
 </head>
 <body>

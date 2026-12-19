@@ -3,19 +3,19 @@ import {db} from "./firebase-config.js";
 import {collection,addDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const form=document.getElementById("enquiryForm"),button=form.querySelector("button"),notice=document.createElement("p");
 notice.className="muted";notice.setAttribute("role","status");form.after(notice);
-const val=id=>document.getElementById(id).value.trim();
+const val=id=>document.getElementById(id).value.trim();const service=new URLSearchParams(location.search).get("service");if(service){document.getElementById("message").value="I am interested in "+service+". Please share details.";}
 form.addEventListener("submit",async e=>{
  e.preventDefault();if(!form.reportValidity())return;
  const phone=val("phone").replace(/\D/g,"");
  if(phone.length<10||phone.length>15){notice.textContent="Please enter a valid mobile number.";return}
- button.disabled=true;button.textContent="Saving enquiry...";
+ button.disabled=true;button.textContent="Saving enquiry...";let waWindow=null;try{waWindow=window.open("about:blank","_blank");}catch{}
  try{
   await addDoc(collection(db,"mdevbhoomi_enquiries"),{name:val("name"),phone,listingCode:val("code"),message:val("message"),status:"new",createdAt:serverTimestamp()});
   const msg="MDEVBHOOMI Enquiry\nName: "+val("name")+"\nMobile: "+phone+"\nListing Code: "+(val("code")||"Not provided")+"\nEnquiry: "+val("message");
   notice.textContent="Enquiry saved. WhatsApp is opening; please review and send your message.";
-  window.open("https://wa.me/918586854328?text="+encodeURIComponent(msg),"_blank","noopener");
+  if(waWindow){waWindow.location.href="https://wa.me/918586854328?text="+encodeURIComponent(msg);}else{notice.textContent="Enquiry saved. Please allow pop-ups and open WhatsApp, or contact 8586854328.";}
   form.reset();
- }catch(err){notice.textContent="Could not save enquiry: "+(err.message||"Please try again.");}
+ }catch(err){if(waWindow)waWindow.close();notice.textContent="Could not save enquiry: "+(err.message||"Please try again.");}
  finally{button.disabled=false;button.textContent="Continue to WhatsApp";}
 });
 </script><script src="mobile-nav.js"></script></body></html>

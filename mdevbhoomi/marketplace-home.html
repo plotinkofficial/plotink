@@ -234,17 +234,39 @@ body{padding-bottom:150px!important}
 .quick-category-card small{display:block;position:static;color:#60738a;font-size:12px;font-weight:650;line-height:1.25;text-align:center}
 @media(max-width:850px){.quick{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){.quick{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.quick-category-card{min-height:155px;padding:8px 5px}.quick-icon-wrap{width:104px;height:104px}.quick-category-card strong{font-size:14px}.quick-category-card small{font-size:11px}}
+
+/* MDEVBHOOMI brand palette */
+:root{--mdb-bg:#FFFFFF;--mdb-en:#12366A;--mdb-hi:#9B174C;--mdb-yellow:#F5B800}
+html,body{background:var(--mdb-bg);color:var(--mdb-en)}
+body{background:var(--mdb-bg)}
+header,.panel,.bottom,.menu-links,.property-card,.latest-card{background-color:var(--mdb-bg)}
+h1,h2,h3,h4,p,label,nav a,button,.maincards a,.section-heading,.service-tile{color:var(--mdb-en)}
+.hindi-text,[lang="hi"],.quick-category-card small[lang="hi"]{color:var(--mdb-hi)!important}
+.brand .brand-main{color:var(--mdb-hi)}
+.brand .brand-sub{color:var(--mdb-yellow)}
+.primary,.hero-cta,.business-promo-cta{background:var(--mdb-yellow);color:var(--mdb-en)}
+.view-all-link,.property-card-price{color:var(--mdb-en)}
+.maincards a,.maincards a+a{background:#fff;border:1px solid #e7d58e}
+.category-card,.tile{border-color:#e6d58c}
+.business-promo{background:linear-gradient(115deg,#12366A,#1c4c86 65%,#F5B800)}
+.business-promo-copy p{color:#fff}
+.mdb-site-footer{background:var(--mdb-bg);color:var(--mdb-en);border-top-color:#e7eaf0}
+.mdb-site-footer h2,.mdb-site-footer a{color:var(--mdb-en)}
+.property-card-badge.sale,.property-card-badge.rent,.property-card-badge.stay{background:var(--mdb-en)}
+.quick-category-card strong{color:var(--mdb-en)}
+.quick-category-card small{color:var(--mdb-hi)}
+@media(max-width:650px){.bottom{background:var(--mdb-bg)}}
 </style>
 </head>
 <body>
 <header>
   <details class="menu"><summary aria-label="Open navigation menu">☰</summary><div class="menu-links"><a href="marketplace-home.html">Home</a><a href="marketplace-listings.html">Search Properties</a><a href="submit-listing.html">Post Property</a><a href="favorites.html">Favorites</a><a href="#more">More Services</a><a href="enquiry.html">Contact / Enquiry</a></div></details>
-  <a class="brand" href="marketplace-home.html" aria-label="देवभूमि होम"><span><span class="brand-main">देवभूमि</span><small class="brand-sub">PLOTINK</small></span></a>
+  <a class="brand" href="marketplace-home.html" aria-label="देवभूमि होम"><span><span class="brand-main" lang="hi">देवभूमि</span><small class="brand-sub">PLOTINK</small></span></a>
   <a class="bell" href="#latestProperties" aria-label="View latest property updates">🔔</a>
   <nav aria-label="Main"><a href="marketplace-home.html">Home</a><a href="marketplace-listings.html">Properties</a><a href="submit-listing.html">Post Property</a><a href="#more">More Services</a></nav>
 </header>
 <main>
-<section class="hero-slider" aria-label="MDEVBHOOMI promotions"><article class="hero-slide active" style="--hero-image:url(../images/hero-bg.jpg)"><div class="hero-copy"><small>देवभूमि · UTTARAKHAND</small><h1>Your Property<br><em>Our Priority</em></h1><p>Buy · Sell · Rent · Stay — all in one place</p><a class="hero-cta" href="marketplace-listings.html">Explore Properties →</a></div></article><article class="hero-slide" style="--hero-image:url(../images/banner1.jpg)"><div class="hero-copy"><small>FIND YOUR NEXT SPACE</small><h1>Discover the<br><em>Right Property</em></h1><p>Explore houses, plots, shops, offices and stays.</p><a class="hero-cta" href="marketplace-listings.html">Search Now →</a></div></article><article class="hero-slide" style="--hero-image:url(https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85)"><div class="hero-copy"><small>LIST YOUR PROPERTY</small><h1>Ready to<br><em>Find a Buyer or Tenant?</em></h1><p>Share your property details. Our team reviews every listing before it appears publicly.</p><a class="hero-cta" href="submit-listing.html">Post Your Property →</a></div></article><button class="hero-arrow prev" type="button" aria-label="Previous slide">‹</button><button class="hero-arrow next" type="button" aria-label="Next slide">›</button><div class="hero-dots"><button type="button" aria-label="Slide 1"></button><button type="button" aria-label="Slide 2"></button><button type="button" aria-label="Slide 3"></button></div></section>
+<section class="hero-slider" aria-label="MDEVBHOOMI promotions"><article class="hero-slide active" style="--hero-image:url(../images/hero-bg.jpg)"><div class="hero-copy"><small><span lang="hi">देवभूमि</span> · UTTARAKHAND</small><h1>Your Property<br><em>Our Priority</em></h1><p>Buy · Sell · Rent · Stay — all in one place</p><a class="hero-cta" href="marketplace-listings.html">Explore Properties →</a></div></article><article class="hero-slide" style="--hero-image:url(../images/banner1.jpg)"><div class="hero-copy"><small>FIND YOUR NEXT SPACE</small><h1>Discover the<br><em>Right Property</em></h1><p>Explore houses, plots, shops, offices and stays.</p><a class="hero-cta" href="marketplace-listings.html">Search Now →</a></div></article><article class="hero-slide" style="--hero-image:url(https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85)"><div class="hero-copy"><small>LIST YOUR PROPERTY</small><h1>Ready to<br><em>Find a Buyer or Tenant?</em></h1><p>Share your property details. Our team reviews every listing before it appears publicly.</p><a class="hero-cta" href="submit-listing.html">Post Your Property →</a></div></article><button class="hero-arrow prev" type="button" aria-label="Previous slide">‹</button><button class="hero-arrow next" type="button" aria-label="Next slide">›</button><div class="hero-dots"><button type="button" aria-label="Slide 1"></button><button type="button" aria-label="Slide 2"></button><button type="button" aria-label="Slide 3"></button></div></section>
 <div class="maincards"><a href="marketplace-listings.html">Properties<small>Buy · Sell · Rent · Stay</small></a><a href="#more">Services<small>Repair · Digital Marketing</small></a></div>
 <section class="section"><h2>Quick Categories</h2><div class="quick" id="quick"></div></section>
 <section class="section" aria-labelledby="explorePropertiesTitle"><div class="section-heading"><h2 id="explorePropertiesTitle">Explore Properties</h2><a class="view-all-link" href="marketplace-listings.html">View All <span aria-hidden="true">→</span></a></div><div class="latest-grid property-carousel" id="latestProperties" aria-label="Featured properties"><div class="panel muted">Loading properties…</div></div></section>
@@ -301,7 +323,7 @@ quickCategories.forEach(item=>{
  card.className='tile quick-category-card';
  if(item.service){card.type='button';card.setAttribute('aria-expanded','false')}
  else card.href=item.href;
- card.innerHTML='<span class="quick-icon-wrap"><img class="quick-icon-image" src="'+item.image+'" alt="" loading="lazy"></span><strong>'+item.title+'</strong><small>'+item.subtitle+'</small>';
+ card.innerHTML='<span class="quick-icon-wrap"><img class="quick-icon-image" src="'+item.image+'" alt="" loading="lazy"></span><strong>'+item.title+'</strong><small class="hindi-text" lang="hi">'+item.subtitle+'</small>';
  wrap.append(card);
  if(item.service){
   const sub=document.createElement('div');sub.className='quick-repair-subcats';sub.hidden=true;
@@ -338,7 +360,7 @@ async function loadLatest(){
 }
 loadLatest();
 </script>
-<script>(function(){var root=document.querySelector(".hero-slider");if(!root)return;var slides=[].slice.call(root.querySelectorAll(".hero-slide"));var dots=[].slice.call(root.querySelectorAll(".hero-dots button"));var index=0,timer;function show(n){index=(n+slides.length)%slides.length;slides.forEach(function(s,i){s.classList.toggle("active",i===index)});dots.forEach(function(d,i){d.classList.toggle("active",i===index)})}function start(){clearInterval(timer);if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)timer=setInterval(function(){show(index+1)},5500)}root.querySelector(".prev").onclick=function(){show(index-1);start()};root.querySelector(".next").onclick=function(){show(index+1);start()};dots.forEach(function(d,i){d.onclick=function(){show(i);start()}});root.onmouseenter=function(){clearInterval(timer)};root.onmouseleave=start;root.onfocusin=function(){clearInterval(timer)};root.onfocusout=start;show(0);start()})();</script><aside class="business-sticky" aria-label="Advertise your business and contact"><div class="business-sticky-copy"><strong>Advertise Your Business</strong><span>अपने Business का Ad लगाएँ</span></div><a class="business-sticky-start" href="enquiry.html?service=Advertise%20Your%20Business">Get Started →</a><a class="business-sticky-wa" href="https://wa.me/918586854328" target="_blank" rel="noopener" aria-label="WhatsApp">☏</a><a class="business-sticky-call" href="tel:+918586854328" aria-label="Call">☎</a></aside>
+<script>(function(){var root=document.querySelector(".hero-slider");if(!root)return;var slides=[].slice.call(root.querySelectorAll(".hero-slide"));var dots=[].slice.call(root.querySelectorAll(".hero-dots button"));var index=0,timer;function show(n){index=(n+slides.length)%slides.length;slides.forEach(function(s,i){s.classList.toggle("active",i===index)});dots.forEach(function(d,i){d.classList.toggle("active",i===index)})}function start(){clearInterval(timer);if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)timer=setInterval(function(){show(index+1)},5500)}root.querySelector(".prev").onclick=function(){show(index-1);start()};root.querySelector(".next").onclick=function(){show(index+1);start()};dots.forEach(function(d,i){d.onclick=function(){show(i);start()}});root.onmouseenter=function(){clearInterval(timer)};root.onmouseleave=start;root.onfocusin=function(){clearInterval(timer)};root.onfocusout=start;show(0);start()})();</script><aside class="business-sticky" aria-label="Advertise your business and contact"><div class="business-sticky-copy"><strong>Advertise Your Business</strong><span class="hindi-text" lang="hi">अपने Business का Ad लगाएँ</span></div><a class="business-sticky-start" href="enquiry.html?service=Advertise%20Your%20Business">Get Started →</a><a class="business-sticky-wa" href="https://wa.me/918586854328" target="_blank" rel="noopener" aria-label="WhatsApp">☏</a><a class="business-sticky-call" href="tel:+918586854328" aria-label="Call">☎</a></aside>
 <script src="mobile-nav.js"></script>
 </body>
 </html>

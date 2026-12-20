@@ -180,6 +180,20 @@ body{padding-bottom:150px!important}
   #latestProperties .property-card-date{font-size:10px!important}
 }
 
+
+/* More Services: consistent transparent vector illustrations; keep all other homepage sections unchanged */
+.service-icon-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.service-icon-tile{min-width:0;min-height:116px;padding:13px 12px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;border-radius:15px;background:#fff;box-shadow:0 4px 13px #102b5010}
+.service-illustration{width:82px;height:70px;flex:0 0 82px;display:flex;align-items:center;justify-content:center;background:transparent}
+.service-illustration svg{display:block;width:100%;height:100%;overflow:visible}
+.service-copy{display:flex;min-width:0;flex-direction:column;gap:4px;text-align:left}
+.service-copy strong{display:block;color:#17365d;font-size:16px;line-height:1.2;font-weight:850;overflow-wrap:anywhere}
+.service-copy small{display:block;color:#52657d;font-size:12px;line-height:1.3;font-weight:600;margin:0}
+.service-icon-tile.service-category-tile{display:block;padding:0;overflow:hidden}
+.service-icon-tile .service-main-link{display:flex;align-items:center;gap:12px;padding:13px 12px;text-decoration:none;color:inherit;border-bottom:1px solid #e4eaf2}
+.service-icon-tile .service-main-link .service-copy{flex:1}
+.service-icon-tile .service-subcats{padding:10px;grid-template-columns:1fr 1fr}
+@media(max-width:380px){.service-icon-grid{gap:8px}.service-icon-tile{padding:10px 8px;gap:7px}.service-illustration{width:65px;height:62px;flex-basis:65px}.service-copy strong{font-size:14px}.service-copy small{font-size:11px}}
 </style>
 </head>
 <body>
@@ -196,10 +210,10 @@ body{padding-bottom:150px!important}
 <section class="section" aria-labelledby="explorePropertiesTitle"><div class="section-heading"><h2 id="explorePropertiesTitle">Explore Properties</h2><a class="view-all-link" href="marketplace-listings.html">View All <span aria-hidden="true">→</span></a></div><div class="latest-grid property-carousel" id="latestProperties" aria-label="Featured properties"><div class="panel muted">Loading properties…</div></div></section>
 
 
-<section class="section" id="more"><h2>More Services</h2><div class="service-grid">
-<a class="service-tile" href="https://bhulekh.uk.gov.in/public/public_ror/Public_ROR.jsp" target="_blank" rel="noopener">भूमि रिकॉर्ड <small>Uttarakhand Bhulekh</small></a>
-<a class="service-tile" href="enquiry.html?service=Website%20Design">Website Design <small>वेबसाइट बनवाएँ</small></a>
-<div class="service-tile service-category-tile"><a class="service-main-link" href="enquiry.html?service=Digital%20Marketing">Digital Marketing <small>ऑनलाइन प्रचार</small></a><div class="service-subcats" aria-label="Digital Marketing services">
+<section class="section" id="more"><h2>More Services</h2><div class="service-grid service-icon-grid">
+<a class="service-tile service-icon-tile" href="https://bhulekh.uk.gov.in/public/public_ror/Public_ROR.jsp" target="_blank" rel="noopener"><span class="service-illustration"><svg viewBox="0 0 96 76" role="img" aria-label="भूमि रिकॉर्ड icon"><path d="M19 9h39l16 16v42H19z" fill="#fff" stroke="#245b9b" stroke-width="3" stroke-linejoin="round"/><path d="M58 9v17h16" fill="#dcecff" stroke="#245b9b" stroke-width="3"/><path d="M27 48l12-13 9 8 9-12 13 17" fill="none" stroke="#26965f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 56h38" stroke="#e7a323" stroke-width="3" stroke-linecap="round"/><path d="M33 24h16" stroke="#245b9b" stroke-width="3" stroke-linecap="round"/></svg></span><span class="service-copy"><strong>भूमि रिकॉर्ड</strong><small>Bhulekh Services</small></span></a>
+<a class="service-tile service-icon-tile" href="enquiry.html?service=Website%20Design"><span class="service-illustration"><svg viewBox="0 0 96 76" role="img" aria-label="Website design icon"><rect x="10" y="9" width="76" height="48" rx="6" fill="#e9f4ff" stroke="#2673bd" stroke-width="3"/><path d="M10 21h76" stroke="#2673bd" stroke-width="3"/><circle cx="19" cy="15" r="2" fill="#f0a323"/><circle cx="26" cy="15" r="2" fill="#ef7650"/><circle cx="33" cy="15" r="2" fill="#26965f"/><path d="M31 34l-8 7 8 7M65 34l8 7-8 7M54 31l-9 21" fill="none" stroke="#245b9b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 65h18M48 57v8" stroke="#e7a323" stroke-width="4" stroke-linecap="round"/></svg></span><span class="service-copy"><strong>Website Design</strong><small>Website &amp; Development</small></span></a>
+<div class="service-tile service-category-tile service-icon-tile"><a class="service-main-link" href="enquiry.html?service=Digital%20Marketing"><span class="service-illustration"><svg viewBox="0 0 96 76" role="img" aria-label="Digital marketing icon"><path d="M13 32h17l40-16v43L30 43H13z" fill="#ffe7a8" stroke="#c77913" stroke-width="3" stroke-linejoin="round"/><path d="M30 43l7 21h13l-9-25" fill="#dcecff" stroke="#2673bd" stroke-width="3" stroke-linejoin="round"/><path d="M71 27l10-7M73 38h13M71 49l10 7" stroke="#e59a1b" stroke-width="4" stroke-linecap="round"/><path d="M18 33v9" stroke="#245b9b" stroke-width="3"/></svg></span><span class="service-copy"><strong>Digital Marketing</strong><small>Ads, SEO &amp; Promotions</small></span></a><div class="service-subcats" aria-label="Digital Marketing services">
 <a href="enquiry.html?service=Digital%20Marketing&amp;category=Google%20Listing">Google Listing</a>
 <a href="enquiry.html?service=Digital%20Marketing&amp;category=Social%20Media%20Ads">Social Media Ads</a>
 <a href="enquiry.html?service=Digital%20Marketing&amp;category=Brand%20Promotions">Brand Promotions</a>
@@ -208,7 +222,7 @@ body{padding-bottom:150px!important}
 <a href="enquiry.html?service=Digital%20Marketing&amp;category=SEO%20%E2%80%93%20Search%20Engine%20Optimization">SEO – Search Engine Optimization</a>
 <a href="enquiry.html?service=Digital%20Marketing&amp;category=AI%20Marketing%20%26%20Automation">AI Marketing &amp; Automation</a>
 </div></div>
-<div class="service-tile service-category-tile"><a class="service-main-link" href="enquiry.html?service=Repair%20%26%20Maintenance">Repair &amp; Maintenance <small>मरम्मत एवं रखरखाव</small></a><div class="service-subcats" aria-label="Repair and Maintenance services">
+<div class="service-tile service-category-tile service-icon-tile"><a class="service-main-link" href="enquiry.html?service=Repair%20%26%20Maintenance"><span class="service-illustration"><svg viewBox="0 0 96 76" role="img" aria-label="Repair and maintenance icon"><path d="M15 33h66l-5 33H20z" fill="#e5f1ff" stroke="#2673bd" stroke-width="3" stroke-linejoin="round"/><path d="M34 33v-9a8 8 0 0 1 8-8h12a8 8 0 0 1 8 8v9" fill="none" stroke="#2673bd" stroke-width="4"/><path d="M48 38l-8 10 7 5-3 10 14-16-7-4 4-5z" fill="#f3b52b" stroke="#b87512" stroke-width="2" stroke-linejoin="round"/><path d="M22 43h11M63 43h11" stroke="#26965f" stroke-width="3" stroke-linecap="round"/></svg></span><span class="service-copy"><strong>Repair &amp; Maintenance</strong><small>Home &amp; Property Services</small></span></a><div class="service-subcats" aria-label="Repair and Maintenance services">
 <a href="enquiry.html?service=Repair%20%26%20Maintenance&amp;category=Plumbing%20Services">Plumbing Services</a>
 <a href="enquiry.html?service=Repair%20%26%20Maintenance&amp;category=Electrical%20Services">Electrical Services</a>
 <a href="enquiry.html?service=Repair%20%26%20Maintenance&amp;category=AC%20%26%20Appliance%20Repair">AC &amp; Appliance Repair</a>

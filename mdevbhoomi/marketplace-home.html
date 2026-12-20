@@ -205,6 +205,23 @@ body{padding-bottom:150px!important}
 .service-icon-tile .service-main-link{gap:9px!important;padding:12px 10px!important}
 .service-icon-tile .service-main-link .service-illustration{width:54px!important;height:50px!important;flex-basis:54px!important}
 @media(max-width:380px){.service-icon-tile{gap:7px!important;padding:10px 8px!important}.service-illustration,.service-icon-tile .service-main-link .service-illustration{width:46px!important;height:44px!important;flex-basis:46px!important}.service-copy strong{font-size:15px!important}.service-copy small{font-size:11px!important}}
+
+/* More Services visual refresh based on the supplied 3D icon reference */
+#more .service-icon-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important;align-items:stretch!important}
+#more .service-icon-tile{min-width:0!important;min-height:0!important;padding:12px 10px 14px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;border:1px solid #e6edf7!important;border-radius:18px!important;background:linear-gradient(180deg,#fff 0%,#f7faff 100%)!important;box-shadow:0 5px 16px #17365d14!important;text-align:center!important;overflow:hidden!important}
+#more .service-illustration{width:100%!important;height:116px!important;flex:0 0 116px!important;display:flex!important;align-items:center!important;justify-content:center!important;opacity:1!important;background:transparent!important}
+#more .service-illustration svg{width:100%!important;height:100%!important;max-width:150px!important;transform:none!important;filter:drop-shadow(0 4px 2px #17365d20)!important}
+#more .service-copy{width:100%!important;min-width:0!important;display:flex!important;align-items:center!important;gap:5px!important;text-align:center!important}
+#more .service-copy strong{width:100%!important;padding:7px 5px!important;border-radius:999px!important;background:linear-gradient(180deg,#173d72,#092753)!important;color:#fff!important;font-size:clamp(14px,2.2vw,19px)!important;line-height:1.15!important;font-weight:900!important;overflow-wrap:anywhere!important;box-shadow:0 3px 0 #071d3c!important}
+#more .service-copy small{width:100%!important;padding:6px 5px!important;border-radius:999px!important;background:linear-gradient(180deg,#ffd33d,#ffb900)!important;color:#171717!important;font-size:clamp(11px,1.65vw,15px)!important;line-height:1.2!important;font-weight:850!important;overflow-wrap:anywhere!important;box-shadow:0 3px 0 #e6a000!important}
+#more .service-icon-tile.service-category-tile{display:flex!important;padding:12px 10px 0!important}
+#more .service-icon-tile .service-main-link{width:100%!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:8px!important;padding:0 0 12px!important;border:0!important;text-decoration:none!important}
+#more .service-icon-tile .service-main-link .service-illustration{width:100%!important;height:116px!important;flex-basis:116px!important}
+#more .service-icon-tile .service-main-link .service-copy{flex:0 0 auto!important}
+#more .service-icon-tile .service-subcats{width:100%!important;padding:10px 0 12px!important;grid-template-columns:1fr 1fr!important;border-top:1px solid #e7edf5!important}
+#more .service-subcats a{font-size:12px!important;font-weight:700!important}
+@media(max-width:380px){#more .service-icon-grid{gap:10px!important}#more .service-icon-tile{padding:9px 7px 11px!important;border-radius:14px!important}#more .service-illustration,#more .service-icon-tile .service-main-link .service-illustration{height:92px!important;flex-basis:92px!important}#more .service-copy strong{font-size:13px!important;padding:7px 3px!important}#more .service-copy small{font-size:10px!important;padding:6px 3px!important}}
+
 </style>
 </head>
 <body>

@@ -285,12 +285,15 @@ body{padding-bottom:150px!important}
 <script>
 const quick=document.getElementById('quick');
 const quickCategories=[
- {title:'Houses & Apartments',subtitle:'मकान और अपार्टमेंट',image:'images/quick-categories/houses-apartments.webp',href:'marketplace-listings.html?category='+encodeURIComponent('For Sale – Houses & Apartments')},
+ {title:'Houses & Apartments for Sale',subtitle:'मकान और अपार्टमेंट बिक्री हेतु',image:'images/quick-categories/houses-apartments.webp',href:'marketplace-listings.html?category='+encodeURIComponent('For Sale – Houses & Apartments')},
+ {title:'Houses & Apartments for Rent',subtitle:'मकान और अपार्टमेंट किराये पर',image:'images/quick-categories/rent.webp',href:'marketplace-listings.html?category='+encodeURIComponent('For Rent – Houses & Apartments')},
+ {title:'New Projects & Properties',subtitle:'नई प्रॉपर्टी और प्रोजेक्ट्स',image:'images/quick-categories/buy-sell.webp',href:'marketplace-listings.html?category='+encodeURIComponent('For Sale – New Projects & Properties')},
  {title:'Lands & Plots',subtitle:'जमीन और प्लॉट',image:'images/quick-categories/lands-plots.webp',href:'marketplace-listings.html?category='+encodeURIComponent('Lands & Plots')},
- {title:'Shops | Offices | Virtual Office',subtitle:'दुकान, ऑफिस और वर्चुअल ऑफिस',image:'images/quick-categories/shops-offices.webp',href:'marketplace-listings.html'},
- {title:'PG | Guest Houses | Hotels | Home Stays | Resorts | Camp',subtitle:'रहने के सभी विकल्प',image:'images/quick-categories/stay-pg-hotel-resort-camp.webp',href:'marketplace-listings.html?category='+encodeURIComponent('For Stay – PG | Home Stay | Hotels & Guest Houses')},
+ {title:'Shops & Offices for Rent',subtitle:'दुकान और ऑफिस किराये पर',image:'images/quick-categories/shops-offices.webp',href:'marketplace-listings.html?category='+encodeURIComponent('For Rent – Shops & Offices')},
+ {title:'Shops & Offices for Sale / Virtual Office',subtitle:'दुकान, ऑफिस बिक्री और वर्चुअल ऑफिस',image:'images/quick-categories/shops-offices.webp',href:'marketplace-listings.html?category='+encodeURIComponent('For Sale – Shops & Offices')},
+ {title:'PG | Guest Houses | Hotels | Home Stays | Resorts | Camps',subtitle:'रहने के सभी विकल्प',image:'images/quick-categories/hotels-stays.webp',href:'marketplace-listings.html?category='+encodeURIComponent('For Stay – PG | Home Stay | Hotels & Guest Houses')},
  {title:'Repair & Maintenance',subtitle:'रिपेयर और मेंटेनेंस',image:'images/quick-categories/repair-maintenance.webp',service:true}
-];
+];;
 const repairSubcats=['Plumbing Services','Electrical Services','AC & Appliance Repair','Carpentry & Furniture Repair','Civil & Tile Repair','Painting & Polishing','Home & Office Cleaning','Pest Control','Waterproofing','Property Maintenance','CCTV & Solar Services','Hotel & Resort Maintenance'];
 quickCategories.forEach(item=>{
  const wrap=document.createElement('div');wrap.className='quick-card-wrap';

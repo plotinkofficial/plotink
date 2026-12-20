@@ -284,6 +284,29 @@ h1,h2,h3,h4,p,label,nav a,button,.maincards a,.section-heading,.service-tile{col
  .section h2,.section-heading h2{font-size:22px;font-weight:900;color:#12366A}
 }
 
+
+/* FINAL PLOTINK MORE SERVICES: OLX-inspired vertical listing cards */
+#more .section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#more .more-services-kicker{font-size:11px;font-weight:800;letter-spacing:.06em;color:#a77a22;text-transform:uppercase}
+#more .more-service-list{display:flex;flex-direction:column;gap:13px;margin-top:15px}
+#more .more-service-row{display:flex;align-items:center;gap:15px;min-width:0;padding:12px;border:1px solid #e2e9f2;border-radius:17px;background:#fff;box-shadow:0 4px 14px rgba(16,43,80,.08);overflow:hidden}
+#more .more-service-art{width:116px;height:108px;flex:0 0 116px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#fff,#f5f8fc);border-radius:13px;overflow:hidden}
+#more .more-service-art img{display:block;width:100%;height:100%;object-fit:contain}
+#more .more-service-content{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+#more .more-service-title{color:#12366a;font-size:16px;font-weight:950;line-height:1.2;overflow-wrap:anywhere}
+#more .more-service-hindi{color:#8b2345;font-size:14px;font-weight:850;line-height:1.3}
+#more .more-service-content p{margin:0 0 3px;color:#5c6d82;font-size:12px;line-height:1.35}
+#more .more-service-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:37px;padding:8px 13px;border-radius:9px;background:linear-gradient(180deg,#ffdc78,#efb83e);color:#18365c;text-decoration:none;font-size:12px;font-weight:900;box-shadow:0 2px 0 #d49b26}
+#more .more-service-details{width:100%;margin:3px 0 2px}
+#more .more-service-details summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px;padding:7px 11px;border-radius:9px;background:#12366a;color:#fff;font-size:11px;font-weight:900;letter-spacing:.04em;cursor:pointer;list-style:none}
+#more .more-service-details summary::-webkit-details-marker{display:none}
+#more .more-service-details[open] summary span{transform:rotate(45deg)}
+#more .more-service-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:9px 2px 2px}
+#more .more-service-links a{display:flex;align-items:center;min-height:38px;padding:8px 9px;border:1px solid #e3eaf3;border-radius:8px;background:#f7f9fc;color:#24466f;text-decoration:none;font-size:11px;font-weight:750;line-height:1.3}
+#more .more-service-links a:hover{background:#edf3fb}
+@media(max-width:480px){#more .more-service-list{gap:10px}#more .more-service-row{gap:10px;padding:9px;border-radius:14px}#more .more-service-art{width:94px;height:94px;flex-basis:94px}#more .more-service-title{font-size:13px}#more .more-service-hindi{font-size:12px}#more .more-service-content p{font-size:10px}#more .more-service-cta{min-height:34px;padding:7px 10px;font-size:11px}#more .more-service-details summary{min-height:34px;font-size:10px}#more .more-service-links{grid-template-columns:1fr;gap:6px}#more .more-service-links a{min-height:36px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){#more *{scroll-behavior:auto!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -300,33 +323,54 @@ h1,h2,h3,h4,p,label,nav a,button,.maincards a,.section-heading,.service-tile{col
 <section class="section" aria-labelledby="explorePropertiesTitle"><div class="section-heading"><h2 id="explorePropertiesTitle">Explore Properties</h2><a class="view-all-link" href="marketplace-listings.html">View All <span aria-hidden="true">→</span></a></div><div class="latest-grid property-carousel" id="latestProperties" aria-label="Featured properties"><div class="panel muted">Loading properties…</div></div></section>
 
 
-<section class="section" id="more"><h2>More Services</h2><div class="service-grid service-icon-grid">
-<a class="service-tile service-icon-tile" href="https://bhulekh.uk.gov.in/public/public_ror/Public_ROR.jsp" target="_blank" rel="noopener"><span class="service-illustration"><svg viewBox="0 0 96 76" role="img" aria-label="भूमि रिकॉर्ड icon"><path d="M19 9h39l16 16v42H19z" fill="#fff" stroke="#245b9b" stroke-width="3" stroke-linejoin="round"/><path d="M58 9v17h16" fill="#dcecff" stroke="#245b9b" stroke-width="3"/><path d="M27 48l12-13 9 8 9-12 13 17" fill="none" stroke="#26965f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 56h38" stroke="#e7a323" stroke-width="3" stroke-linecap="round"/><path d="M33 24h16" stroke="#245b9b" stroke-width="3" stroke-linecap="round"/></svg></span><span class="service-copy"><strong>भूमि रिकॉर्ड</strong><small>Bhulekh Services</small></span></a>
-<a class="service-tile service-icon-tile" href="enquiry.html?service=Website%20Design"><span class="service-illustration"><svg viewBox="0 0 96 76" role="img" aria-label="Website design icon"><rect x="10" y="9" width="76" height="48" rx="6" fill="#e9f4ff" stroke="#2673bd" stroke-width="3"/><path d="M10 21h76" stroke="#2673bd" stroke-width="3"/><circle cx="19" cy="15" r="2" fill="#f0a323"/><circle cx="26" cy="15" r="2" fill="#ef7650"/><circle cx="33" cy="15" r="2" fill="#26965f"/><path d="M31 34l-8 7 8 7M65 34l8 7-8 7M54 31l-9 21" fill="none" stroke="#245b9b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 65h18M48 57v8" stroke="#e7a323" stroke-width="4" stroke-linecap="round"/></svg></span><span class="service-copy"><strong>Website Design</strong><small>Website &amp; Development</small></span></a>
-<div class="service-tile service-category-tile service-icon-tile"><a class="service-main-link" href="enquiry.html?service=Digital%20Marketing"><span class="service-illustration"><svg viewBox="0 0 96 76" role="img" aria-label="Digital marketing icon"><path d="M13 32h17l40-16v43L30 43H13z" fill="#ffe7a8" stroke="#c77913" stroke-width="3" stroke-linejoin="round"/><path d="M30 43l7 21h13l-9-25" fill="#dcecff" stroke="#2673bd" stroke-width="3" stroke-linejoin="round"/><path d="M71 27l10-7M73 38h13M71 49l10 7" stroke="#e59a1b" stroke-width="4" stroke-linecap="round"/><path d="M18 33v9" stroke="#245b9b" stroke-width="3"/></svg></span><span class="service-copy"><strong>Digital Marketing</strong><small>Ads, SEO &amp; Promotions</small></span></a><div class="service-subcats" aria-label="Digital Marketing services">
-<a href="enquiry.html?service=Digital%20Marketing&amp;category=Google%20Listing">Google Listing</a>
-<a href="enquiry.html?service=Digital%20Marketing&amp;category=Social%20Media%20Ads">Social Media Ads</a>
-<a href="enquiry.html?service=Digital%20Marketing&amp;category=Brand%20Promotions">Brand Promotions</a>
-<a href="enquiry.html?service=Digital%20Marketing&amp;category=Social%20Media%20Marketing%20(SMM)">Social Media Marketing (SMM)</a>
-<a href="enquiry.html?service=Digital%20Marketing&amp;category=Performance%20Marketing%20%2F%20Paid%20Ads">Performance Marketing / Paid Ads</a>
-<a href="enquiry.html?service=Digital%20Marketing&amp;category=SEO%20%E2%80%93%20Search%20Engine%20Optimization">SEO – Search Engine Optimization</a>
-<a href="enquiry.html?service=Digital%20Marketing&amp;category=AI%20Marketing%20%26%20Automation">AI Marketing &amp; Automation</a>
-</div></div>
-<div class="service-tile service-category-tile service-icon-tile"><a class="service-main-link" href="enquiry.html?service=Repair%20%26%20Maintenance"><span class="service-illustration"><svg viewBox="0 0 96 76" role="img" aria-label="Repair and maintenance icon"><path d="M15 33h66l-5 33H20z" fill="#e5f1ff" stroke="#2673bd" stroke-width="3" stroke-linejoin="round"/><path d="M34 33v-9a8 8 0 0 1 8-8h12a8 8 0 0 1 8 8v9" fill="none" stroke="#2673bd" stroke-width="4"/><path d="M48 38l-8 10 7 5-3 10 14-16-7-4 4-5z" fill="#f3b52b" stroke="#b87512" stroke-width="2" stroke-linejoin="round"/><path d="M22 43h11M63 43h11" stroke="#26965f" stroke-width="3" stroke-linecap="round"/></svg></span><span class="service-copy"><strong>Repair &amp; Maintenance</strong><small>Home &amp; Property Services</small></span></a><div class="service-subcats" aria-label="Repair and Maintenance services">
-<a href="enquiry.html?service=Repair%20%26%20Maintenance&amp;category=Plumbing%20Services">Plumbing Services</a>
-<a href="enquiry.html?service=Repair%20%26%20Maintenance&amp;category=Electrical%20Services">Electrical Services</a>
-<a href="enquiry.html?service=Repair%20%26%20Maintenance&amp;category=AC%20%26%20Appliance%20Repair">AC &amp; Appliance Repair</a>
-<a href="enquiry.html?service=Repair%20%26%20Maintenance&amp;category=Carpentry%20%26%20Furniture%20Repair">Carpentry &amp; Furniture Repair</a>
-<a href="enquiry.html?service=Repair%20%26%20Maintenance&amp;category=Civil%20%26%20Tile%20Repair">Civil &amp; Tile Repair</a>
-<a href="enquiry.html?service=Repair%20%26%20Maintenance&amp;category=Painting%20%26%20Polishing">Painting &amp; Polishing</a>
-<a href="enquiry.html?service=Repair%20%26%20Maintenance&amp;category=Home%20%26%20Office%20Cleaning">Home &amp; Office Cleaning</a>
-<a href="enquiry.html?service=Repair%20%26%20Maintenance&amp;category=Pest%20Control">Pest Control</a>
-<a href="enquiry.html?service=Repair%20%26%20Maintenance&amp;category=Waterproofing">Waterproofing</a>
-<a href="enquiry.html?service=Repair%20%26%20Maintenance&amp;category=Property%20Maintenance">Property Maintenance</a>
-<a href="enquiry.html?service=Repair%20%26%20Maintenance&amp;category=CCTV%20%26%20Solar%20Services">CCTV &amp; Solar Services</a>
-<a href="enquiry.html?service=Repair%20%26%20Maintenance&amp;category=Hotel%20%26%20Resort%20Maintenance">Hotel &amp; Resort Maintenance</a>
-</div></div>
-</div></section>
+<section class="section" id="more" aria-labelledby="moreServicesTitle">
+  <div class="section-heading"><h2 id="moreServicesTitle">More Services</h2><span class="more-services-kicker">Explore • Connect • Get Help</span></div>
+  <div class="more-service-list">
+    <article class="more-service-row">
+      <div class="more-service-art"><img src="images/more-services/rent-lease-stay.webp" alt="3D house, key and travel suitcase" loading="lazy"></div>
+      <div class="more-service-content"><div class="more-service-title">RENT | LEASE | STAY</div><div class="more-service-hindi" lang="hi">किराये पर लें • लीज़ करें • ठहरें</div><p>Homes, shops, offices and stay options.</p>
+        <details class="more-service-details"><summary>VIEW SERVICES <span aria-hidden="true">＋</span></summary><div class="more-service-links">
+          <a href="marketplace-listings.html?category=For%20Rent%20%E2%80%93%20Houses%20%26%20Apartments">Houses &amp; Apartments for Rent</a>
+          <a href="marketplace-listings.html?category=For%20Rent%20%E2%80%93%20Shops%20%26%20Offices">Shops &amp; Offices for Rent</a>
+          <a href="marketplace-listings.html?category=For%20Stay%20%E2%80%93%20PG%20%7C%20Home%20Stay%20%7C%20Hotels%20%26%20Guest%20Houses">PG • Guest Houses • Hotels • Home Stays</a>
+        </div></details>
+        <a class="more-service-cta" href="marketplace-listings.html">Explore Listings <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="more-service-row">
+      <div class="more-service-art"><img src="images/more-services/repair-maintenance.webp" alt="3D repair toolbox and tools" loading="lazy"></div>
+      <div class="more-service-content"><div class="more-service-title">REPAIR &amp; MAINTENANCE</div><div class="more-service-hindi" lang="hi">मरम्मत और रखरखाव सेवाएँ</div><p>Home, office and property care.</p>
+        <details class="more-service-details"><summary>VIEW SERVICES <span aria-hidden="true">＋</span></summary><div class="more-service-links">
+          <a href="enquiry.html?service=Repair%20%26%20Maintenance&amp;category=Plumbing%20Services">Plumbing Services</a>
+          <a href="enquiry.html?service=Repair%20%26%20Maintenance&amp;category=Electrical%20Services">Electrical Services</a>
+          <a href="enquiry.html?service=Repair%20%26%20Maintenance&amp;category=AC%20%26%20Appliance%20Repair">AC &amp; Appliance Repair</a>
+          <a href="enquiry.html?service=Repair%20%26%20Maintenance&amp;category=Carpentry%20%26%20Furniture%20Repair">Carpentry &amp; Furniture Repair</a>
+          <a href="enquiry.html?service=Repair%20%26%20Maintenance&amp;category=Civil%20%26%20Tile%20Repair">Civil &amp; Tile Repair</a>
+          <a href="enquiry.html?service=Repair%20%26%20Maintenance&amp;category=Painting%20%26%20Polishing">Painting &amp; Polishing</a>
+          <a href="enquiry.html?service=Repair%20%26%20Maintenance&amp;category=Home%20%26%20Office%20Cleaning">Home &amp; Office Cleaning</a>
+          <a href="enquiry.html?service=Repair%20%26%20Maintenance&amp;category=Pest%20Control">Pest Control</a>
+          <a href="enquiry.html?service=Repair%20%26%20Maintenance&amp;category=Waterproofing">Waterproofing</a>
+          <a href="enquiry.html?service=Repair%20%26%20Maintenance&amp;category=Property%20Maintenance">Property Maintenance</a>
+          <a href="enquiry.html?service=Repair%20%26%20Maintenance&amp;category=CCTV%20%26%20Solar%20Services">CCTV &amp; Solar Services</a>
+          <a href="enquiry.html?service=Repair%20%26%20Maintenance&amp;category=Hotel%20%26%20Resort%20Maintenance">Hotel &amp; Resort Maintenance</a>
+        </div></details>
+        <a class="more-service-cta" href="enquiry.html?service=Repair%20%26%20Maintenance">Request a Service <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="more-service-row">
+      <div class="more-service-art"><img src="images/more-services/advertise-business.webp" alt="3D business shop and megaphone" loading="lazy"></div>
+      <div class="more-service-content"><div class="more-service-title">ADVERTISE YOUR BUSINESS</div><div class="more-service-hindi" lang="hi">अपने व्यवसाय का प्रचार करें</div><p>Promote your shop, brand or local service.</p><a class="more-service-cta" href="enquiry.html?service=Advertise%20Your%20Business">Get Started <span aria-hidden="true">→</span></a></div>
+    </article>
+    <article class="more-service-row">
+      <div class="more-service-art"><img src="images/more-services/dham-yatra.webp" alt="3D Himalayan temple and mountains" loading="lazy"></div>
+      <div class="more-service-content"><div class="more-service-title">DHAM YATRA</div><div class="more-service-hindi" lang="hi">धाम यात्रा • तीर्थ दर्शन</div><p>Explore pilgrimage and yatra assistance.</p><a class="more-service-cta" href="enquiry.html?service=Dham%20Yatra">Explore Dham Yatra <span aria-hidden="true">→</span></a></div>
+    </article>
+    <article class="more-service-row">
+      <div class="more-service-art"><img src="images/more-services/bhulekh.webp" alt="3D land map, location marker and document" loading="lazy"></div>
+      <div class="more-service-content"><div class="more-service-title">BHULEKH</div><div class="more-service-hindi" lang="hi">भूलेख • भूमि रिकॉर्ड</div><p>Access Uttarakhand land record services.</p><a class="more-service-cta" href="https://bhulekh.uk.gov.in/public/public_ror/Public_ROR.jsp" target="_blank" rel="noopener">Open Bhulekh <span aria-hidden="true">→</span></a></div>
+    </article>
+  </div>
+</section>
 
 </main>
 

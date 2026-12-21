@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Apply for career opportunities with PLOTINK. Submit your details and resume.">
+<meta name="robots" content="noindex,follow">
+<title>Career Application | PLOTINK MDEVBHOOMI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#17365d;font:16px/1.5 system-ui,Arial,sans-serif}header{background:#fff;border-bottom:1px solid #dbe3ee;padding:14px 18px}.head,main{max-width:760px;margin:auto}.brand{font-size:24px;font-weight:900;text-decoration:none;color:#17365d}.plo{color:#2563eb}.tink{color:#f59e0b}main{padding:24px 16px 50px}.card{background:#fff;border:1px solid #dbe3ee;border-radius:18px;padding:clamp(18px,4vw,30px);box-shadow:0 8px 28px #17365d0d}h1{margin:0 0 5px;font-size:clamp(26px,5vw,34px)}.muted{color:#64748b;margin:0 0 22px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:grid;gap:6px}.wide{grid-column:1/-1}label{font-weight:700;font-size:14px}input,textarea{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:12px;font:inherit;color:#172033;background:#fff}input[type=file]{padding:10px;background:#f8fafc}textarea{min-height:110px;resize:vertical}.hint{font-size:12px;color:#64748b}.btn{margin-top:20px;width:100%;border:0;border-radius:12px;padding:14px;background:#f59e0b;color:#172033;font-weight:850;font-size:16px;cursor:pointer}.status{margin-top:15px;padding:12px;border-radius:10px;background:#eff6ff;color:#17417a;display:none}.back{display:inline-block;margin-top:18px;color:#2563eb;font-weight:700;text-decoration:none}@media(max-width:560px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><div class="head"><a class="brand" href="marketplace-home.html"><span class="plo">PLO</span><span class="tink">TINK</span> <small style="font-size:12px;color:#64748b">MDEVBHOOMI</small></a></div></header>
+<main><section class="card">
+<h1>Career Application</h1>
+<p class="muted">Interested in working with PLOTINK? Share your details and upload your resume. Your application will be reviewed by our team.</p>
+<form id="careerForm" action="https://formsubmit.co/plotinkofficial@gmail.com" method="POST" enctype="multipart/form-data" target="careerEmailWindow">
+<input type="hidden" name="_subject" value="New Career Application - MDEVBHOOMI">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="https://plotink.online/mdevbhoomi/career.html?submitted=1">
+<div class="grid">
+<div class="field"><label for="fullName">Full Name *</label><input id="fullName" name="Full Name" autocomplete="name" maxlength="100" required></div>
+<div class="field"><label for="phone">Mobile Number *</label><input id="phone" name="Mobile Number" type="tel" inputmode="numeric" pattern="[0-9+() -]{10,18}" maxlength="18" autocomplete="tel" required></div>
+<div class="field"><label for="email">Email ID *</label><input id="email" name="Email ID" type="email" maxlength="150" autocomplete="email" required></div>
+<div class="field"><label for="city">City / Address *</label><input id="city" name="City / Address" maxlength="150" autocomplete="street-address" required></div>
+<div class="field wide"><label for="qualification">Qualification *</label><input id="qualification" name="Qualification" maxlength="150" placeholder="Your highest qualification" required></div>
+<div class="field wide"><label for="experience">Work Experience (Optional)</label><input id="experience" name="Work Experience" maxlength="150" placeholder="e.g. Fresher / 2 years"></div>
+<div class="field wide"><label for="resume">Upload Resume (Word, PDF or Image) *</label><input id="resume" name="Resume Attachment" type="file" accept=".doc,.docx,.pdf,.jpg,.jpeg,.png,.webp,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/pdf,image/jpeg,image/png,image/webp" required><span class="hint">Accepted: DOC, DOCX, PDF, JPG, JPEG, PNG, WEBP. Maximum file size: 9 MB.</span></div>
+<div class="field wide"><label for="comments">Additional Comments (Optional)</label><textarea id="comments" name="Additional Comments" maxlength="1500" placeholder="Write anything else you would like us to know..."></textarea></div>
+</div>
+<button class="btn" type="submit" id="submitBtn">Submit Application</button>
+<p class="hint">Your application details are visible only to the authorized Admin. Your resume is sent as an email attachment.</p>
+</form>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<a class="back" href="marketplace-home.html">← Back to MDEVBHOOMI</a>
+</section></main>
+<script type="module">
+import {db} from "./firebase-config.js";
+import {collection,addDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const form=document.getElementById("careerForm"),statusBox=document.getElementById("status"),submitBtn=document.getElementById("submitBtn");
+if(new URLSearchParams(location.search).get("submitted")==="1"){statusBox.style.display="block";statusBox.textContent="Thank you! Your career application has been submitted. Our team will review it.";form.hidden=true;}
+form.addEventListener("submit",async event=>{
+ const file=document.getElementById("resume").files[0];
+ if(file&&file.size>9*1024*1024){event.preventDefault();statusBox.style.display="block";statusBox.textContent="Please upload a file smaller than 9 MB.";return;}
+ const phone=document.getElementById("phone").value.replace(/\D/g,"");
+ const payload={fullName:document.getElementById("fullName").value.trim(),phone,email:document.getElementById("email").value.trim(),city:document.getElementById("city").value.trim(),qualification:document.getElementById("qualification").value.trim(),experience:document.getElementById("experience").value.trim(),comments:document.getElementById("comments").value.trim(),resumeName:file?file.name:"",status:"new",createdAt:serverTimestamp()};
+ submitBtn.disabled=true;submitBtn.textContent="Submitting...";
+ try{await addDoc(collection(db,"mdevbhoomi_careerApplications"),payload);statusBox.style.display="block";statusBox.textContent="Application details saved. The email submission is opening in a new tab.";submitBtn.textContent="Application Submitted";}
+ catch(error){event.preventDefault();submitBtn.disabled=false;submitBtn.textContent="Submit Application";statusBox.style.display="block";statusBox.textContent="Could not save application details. Please try again. "+error.message;}
+});
+</script>
+</body></html>

@@ -154,6 +154,53 @@ service cloud.firestore {
       allow read, update, delete: if isAdmin();
     }
 
+    // Career applications: public create only; private read/manage for the authorized Admin.
+    // Resume bytes are emailed by the form provider and are never stored in Firestore.
+    match /mdevbhoomi_careerApplications/{applicationId} {
+      allow create: if
+        request.resource.data.keys().hasOnly([
+          "fullName", "phone", "email", "city", "qualification",
+          "experience", "comments", "resumeName", "status", "createdAt"
+        ])
+        && request.resource.data.keys().hasAll([
+          "fullName", "phone", "email", "city", "qualification",
+          "experience", "comments", "resumeName", "status", "createdAt"
+        ])
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() >= 2
+        && request.resource.data.fullName.size() <= 100
+        && request.resource.data.phone is string
+        && request.resource.data.phone.matches('^[0-9]{10,15}
+    match /mdevbhoomi_stayOffers/{offerId} {
+      allow read: if isAdmin()
+        || (
+          resource.data.status == "approved"
+          && resource.data.active == true
+        );
+      allow create, update, delete: if isAdmin();
+    }
+  }
+})
+        && request.resource.data.email is string
+        && request.resource.data.email.size() >= 5
+        && request.resource.data.email.size() <= 150
+        && request.resource.data.city is string
+        && request.resource.data.city.size() >= 2
+        && request.resource.data.city.size() <= 150
+        && request.resource.data.qualification is string
+        && request.resource.data.qualification.size() >= 2
+        && request.resource.data.qualification.size() <= 150
+        && request.resource.data.experience is string
+        && request.resource.data.experience.size() <= 150
+        && request.resource.data.comments is string
+        && request.resource.data.comments.size() <= 1500
+        && request.resource.data.resumeName is string
+        && request.resource.data.resumeName.size() <= 200
+        && request.resource.data.status == "new"
+        && request.resource.data.createdAt is timestamp;
+      allow read, update, delete: if isAdmin();
+    }
+
     // Stay offer records are separately controlled by MDEVBHOOMI Admin.
     match /mdevbhoomi_stayOffers/{offerId} {
       allow read: if isAdmin()

@@ -1,6 +1,11 @@
 name: Deploy MDEVBHOOMI Firestore Rules
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'mdevbhoomi/firestore.rules'
+      - '.github/workflows/firestore-rules-deploy.yml'
   workflow_dispatch:
 
 jobs:

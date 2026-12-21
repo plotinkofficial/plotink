@@ -317,7 +317,16 @@ header .brand .brand-sub{font-size:11px}
 .hero-slide img{display:block;width:100%;height:100%;object-fit:contain}
 .hero-dots{background:#102b5070;padding:6px 9px;border-radius:20px}
 @media(max-width:650px){header .brand .brand-main{font-size:38px}.hero-slider{aspect-ratio:16/9;min-height:0}.hero-arrow{width:27px;height:34px}.hero-arrow.prev{left:5px}.hero-arrow.next{right:5px}.hero-dots{bottom:5px}}
-</style><style>.mdb-social{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:16px 0}.mdb-social a{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border:1px solid #dbe2ea;border-radius:10px;background:white}.mdb-review{max-width:360px;width:calc(100% - 32px);border:1px solid #dbe2ea;border-radius:18px;padding:22px;color:#12345a;box-shadow:0 12px 40px #102b5033}.mdb-review::backdrop{background:#102b5070}.mdb-review h2{margin:0 0 8px}.mdb-review a{display:inline-block;background:#2563eb;color:white;text-decoration:none;padding:10px 15px;border-radius:9px;font-weight:700}.mdb-review button{margin:8px 0 0 8px}.mdb-review p{margin:8px 0 14px}</style></head>
+</style><style>.mdb-social{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:16px 0}.mdb-social a{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border:1px solid #dbe2ea;border-radius:10px;background:white}.mdb-review{max-width:360px;width:calc(100% - 32px);border:1px solid #dbe2ea;border-radius:18px;padding:22px;color:#12345a;box-shadow:0 12px 40px #102b5033}.mdb-review::backdrop{background:#102b5070}.mdb-review h2{margin:0 0 8px}.mdb-review a{display:inline-block;background:#2563eb;color:white;text-decoration:none;padding:10px 15px;border-radius:9px;font-weight:700}.mdb-review button{margin:8px 0 0 8px}.mdb-review p{margin:8px 0 14px}</style><style>
+/* Let each banner determine its own height; never crop on mobile. */
+.hero-slider{aspect-ratio:auto!important;min-height:0!important;height:auto!important;overflow:hidden;background:#f1f5f9}
+.hero-slider .hero-slide{position:relative!important;inset:auto!important;display:none;height:auto!important;min-height:0!important;padding:0!important;background:none!important}
+.hero-slider .hero-slide.active{display:block!important}
+.hero-slider .hero-slide img{display:block;width:100%!important;height:auto!important;max-width:100%;max-height:none!important;object-fit:contain!important}
+.hero-slider .hero-arrow{z-index:2;top:50%}
+.hero-slider .hero-dots{z-index:2;bottom:8px}
+@media(max-width:650px){.hero-slider{border-radius:12px}.hero-slider .hero-arrow{width:26px;height:32px}.hero-slider .hero-dots{gap:5px;padding:4px 6px}.hero-slider .hero-dots button{width:6px;height:6px}}
+</style></head>
 <body>
 <header>
   <details class="menu"><summary aria-label="Open navigation menu">☰</summary><div class="menu-links"><a href="marketplace-home.html">Home</a><a href="marketplace-listings.html">Search Properties</a><a href="submit-listing.html">Post Property</a><a href="favorites.html">Favorites</a><a href="#more">More Services</a><a href="enquiry.html">Contact / Enquiry</a></div></details>

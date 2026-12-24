@@ -22,12 +22,18 @@ form.addEventListener("submit",async e=>{
  if(phone.length<10||phone.length>15){notice.textContent="Please enter a valid mobile number.";return}
  button.disabled=true;button.textContent="Saving enquiry...";let waWindow=null;try{waWindow=window.open("about:blank","_blank");}catch{}
  try{
-  await addDoc(collection(db,"mdevbhoomi_enquiries"),{name:val("name"),phone,listingCode:val("code"),message:val("message"),serviceAddress:isRepair?val("serviceAddress"):"",serviceLocation:isRepair?val("serviceLocation"):"",status:"new",createdAt:serverTimestamp()});
   const msg="MDEVBHOOMI Enquiry\nName: "+val("name")+"\nMobile: "+phone+"\nListing Code: "+(val("code")||"Not provided")+"\nEnquiry: "+val("message")+(isRepair?"\nService Address: "+val("serviceAddress")+"\nArea / City / PIN: "+val("serviceLocation"):"");
-  notice.textContent="Enquiry saved. WhatsApp is opening; please review and send your message.";
-  if(waWindow){waWindow.location.href="https://wa.me/918586854328?text="+encodeURIComponent(msg);}else{notice.textContent="Enquiry saved. Please allow pop-ups and open WhatsApp, or contact 8586854328.";}
-  form.reset();
- }catch(err){if(waWindow)waWindow.close();notice.textContent="Could not save enquiry: "+(err.message||"Please try again.");}
+  const waUrl="https://wa.me/918586854328?text="+encodeURIComponent(msg);
+  let saved=false,saveError="";
+  try{
+   await addDoc(collection(db,"mdevbhoomi_enquiries"),{name:val("name"),phone,listingCode:val("code"),message:val("message"),serviceAddress:isRepair?val("serviceAddress"):"",serviceLocation:isRepair?val("serviceLocation"):"",status:"new",createdAt:serverTimestamp()});
+   saved=true;
+  }catch(err){saveError=err.message||"Firebase save failed";}
+  if(waWindow){waWindow.location.href=waUrl;}
+  else{location.href=waUrl;}
+  notice.textContent=saved?"Enquiry saved. WhatsApp is opening; please review and send your message.":"WhatsApp is opening. Note: enquiry could not be saved to admin records ("+saveError+").";
+  if(saved)form.reset();
+ }catch(err){notice.textContent="Could not continue: "+(err.message||"Please try again.");if(waWindow)waWindow.location.href="https://wa.me/918586854328?text="+encodeURIComponent("MDEVBHOOMI Enquiry\nName: "+val("name")+"\nMobile: "+phone+"\nListing Code: "+(val("code")||"Not provided")+"\nEnquiry: "+val("message"));}
  finally{button.disabled=false;button.textContent="Continue to WhatsApp";}
 });
 </script><script src="mobile-nav.js"></script></body></html>

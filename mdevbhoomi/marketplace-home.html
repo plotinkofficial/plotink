@@ -328,6 +328,12 @@ h1,h2,h3,h4,p,label,nav a,button,.maincards a,.section-heading,.service-tile{col
 @media(max-width:480px){#more .more-service-list{gap:10px}#more .more-service-row{gap:10px;padding:9px;border-radius:14px}#more .more-service-art{width:94px;height:94px;flex-basis:94px}#more .more-service-title{font-size:13px}#more .more-service-hindi{font-size:12px}#more .more-service-content p{font-size:10px}#more .more-service-cta{min-height:34px;padding:7px 10px;font-size:11px}#more .more-service-details summary{min-height:34px;font-size:10px}#more .more-service-links{grid-template-columns:1fr;gap:6px}#more .more-service-links a{min-height:36px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){#more *{scroll-behavior:auto!important;transition:none!important}}
 
+.seo-category-section{margin-top:14px}
+.seo-category-intro{margin:5px 0 12px;color:#64748b;font-size:14px;line-height:1.5}
+.seo-category-links{display:flex;flex-wrap:wrap;gap:9px}
+.seo-category-links a{display:inline-flex;align-items:center;padding:9px 13px;border:1px solid #dbe5f1;border-radius:999px;background:#fff;color:#17365d;text-decoration:none;font-size:13px;font-weight:750;line-height:1.35}
+.seo-category-links a:hover{border-color:#f59e0b;background:#fffaf0}
+@media(max-width:600px){.seo-category-links{gap:7px}.seo-category-links a{font-size:12px;padding:8px 10px}}
 </style>
 <style>
 /* Image-only homepage banners: preserve the entire uploaded artwork. */
@@ -362,6 +368,19 @@ header .brand .brand-sub{font-size:11px}
 <section class="hero-slider" aria-label="MDEVBHOOMI promotions"><article class="hero-slide active"><img src="images/banners/banner1.jpg" alt="Devbhoomi banner 1" fetchpriority="high"></article><article class="hero-slide"><img src="images/banners/banner2.jpg" alt="Devbhoomi banner 2" loading="lazy"></article><article class="hero-slide"><img src="images/banners/banner3.jpg" alt="Devbhoomi banner 3" loading="lazy"></article><article class="hero-slide"><img src="images/banners/banner4.jpg" alt="Devbhoomi banner 4" loading="lazy"></article><article class="hero-slide"><img src="images/banners/banner5.jpg" alt="Devbhoomi banner 5" loading="lazy"></article><article class="hero-slide"><img src="images/banners/banner6.jpg" alt="Devbhoomi banner 6" loading="lazy"></article><article class="hero-slide"><img src="images/banners/banner7.jpg" alt="Devbhoomi banner 7" loading="lazy"></article><button class="hero-arrow prev" type="button" aria-label="Previous slide">‹</button><button class="hero-arrow next" type="button" aria-label="Next slide">›</button><div class="hero-dots" aria-label="Choose banner"></div></section>
 <div class="maincards"><a href="marketplace-listings.html">Properties<small>Buy · Sell · Rent · Stay</small></a><a href="#more">Services<small>Repair · Digital Marketing</small></a></div>
 <section class="section"><h2>Quick Categories</h2><div class="quick" id="quick"></div></section>
+<section class="section seo-category-section" aria-labelledby="seoCategoryTitle">
+  <h2 id="seoCategoryTitle">Browse Property Categories</h2>
+  <p class="seo-category-intro">Explore properties for sale, rent and stay across Haridwar and Uttarakhand.</p>
+  <nav class="seo-category-links" aria-label="Browse property categories">
+    <a href="marketplace-listings.html?category=For%20Sale%20%E2%80%93%20Houses%20%26%20Apartments">Houses &amp; Apartments for Sale</a>
+    <a href="marketplace-listings.html?category=For%20Rent%20%E2%80%93%20Houses%20%26%20Apartments">Houses &amp; Apartments for Rent</a>
+    <a href="marketplace-listings.html?category=Lands%20%26%20Plots">Lands &amp; Plots</a>
+    <a href="marketplace-listings.html?category=For%20Sale%20%E2%80%93%20Shops%20%26%20Offices">Shops &amp; Offices for Sale</a>
+    <a href="marketplace-listings.html?category=For%20Rent%20%E2%80%93%20Shops%20%26%20Offices">Shops &amp; Offices for Rent</a>
+    <a href="marketplace-listings.html?category=For%20Sale%20%E2%80%93%20New%20Projects%20%26%20Properties">New Projects &amp; Properties</a>
+    <a href="marketplace-listings.html?category=For%20Stay%20%E2%80%93%20PG%20%7C%20Home%20Stay%20%7C%20Hotels%20%26%20Guest%20Houses">PG, Home Stays, Hotels &amp; Guest Houses</a>
+  </nav>
+</section>
 <section class="section" aria-labelledby="explorePropertiesTitle"><div class="section-heading"><h2 id="explorePropertiesTitle">Explore Properties</h2><a class="view-all-link" href="marketplace-listings.html">View All <span aria-hidden="true">→</span></a></div><div class="latest-grid property-carousel" id="latestProperties" aria-label="Featured properties"><div class="panel muted">Loading properties…</div></div></section>
 
 

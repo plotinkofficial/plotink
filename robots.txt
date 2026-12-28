@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://plotink.online/sitemap.xml
+Sitemap: https://plotink.online/mdevbhoomi/sitemap.xml

@@ -48,7 +48,7 @@ import {db} from "./firebase-config.js";
 import {doc,getDoc,collection,getDocs,query,where,limit} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const id=new URLSearchParams(location.search).get("id");
 const $=id=>document.getElementById(id);
-function showError(message){$("title").textContent=message;$("category").textContent="LISTING UNAVAILABLE";$("price").textContent="";$("location").textContent="This listing may have been removed or is no longer active.";$("whatsapp").style.display="none";}
+function showError(message){$("title").textContent=message;$("category").textContent="LISTING UNAVAILABLE";$("price").textContent="";$("location").textContent="This listing may have been removed or is no longer active.";$("whatsapp").style.display="none";const robots=document.querySelector('meta[name="robots"]');if(robots)robots.content="noindex,follow";document.title="Listing unavailable | MDEVBHOOMI";}
 async function load(){
  if(!id){showError("Property listing not selected");return;}
  try{
@@ -67,9 +67,14 @@ async function load(){
   $("whatsapp").href="https://wa.me/918586854328?text="+encodeURIComponent("I am interested in listing "+(x.listingCode||"")+" - "+(x.title||"")+" at "+(x.location||"")+". Please connect me with the property provider.");
   document.title=(x.title||"Property Details")+" | MDEVBHOOMI";
   const canonical=document.getElementById("dynamicCanonical");if(canonical)canonical.href="https://plotink.online/mdevbhoomi/marketplace-details.html?id="+encodeURIComponent(id);
+  const robots=document.querySelector('meta[name="robots"]');if(robots)robots.content="index,follow";
+  const seoDescription=[x.title,x.category,x.location,x.price,x.description].filter(Boolean).join(" · ").replace(/\\s+/g," ").slice(0,300);
+  const descriptionMeta=document.querySelector('meta[name="description"]');if(descriptionMeta)descriptionMeta.content=seoDescription||"View approved property details and enquire on MDEVBHOOMI.";
   const ogTitle=document.querySelector('meta[property="og:title"]');if(ogTitle)ogTitle.content=(x.title||"Property Details")+" | MDEVBHOOMI";
-  const ogDescription=document.querySelector('meta[property="og:description"]');if(ogDescription)ogDescription.content=[x.category,x.price,x.location].filter(Boolean).join(" · ")+" | View details and enquire on MDEVBHOOMI.";
+  const ogDescription=document.querySelector('meta[property="og:description"]');if(ogDescription)ogDescription.content=seoDescription||"View property details and enquire on MDEVBHOOMI.";
   const ogUrl=document.querySelector('meta[property="og:url"]');if(ogUrl)ogUrl.content=canonical?.href||location.href;
+  let structuredData=document.getElementById("listingStructuredData");if(!structuredData){structuredData=document.createElement("script");structuredData.id="listingStructuredData";structuredData.type="application/ld+json";document.head.appendChild(structuredData);}
+  structuredData.textContent=JSON.stringify({"@context":"https://schema.org","@type":"WebPage","name":document.title,"description":seoDescription,"url":canonical?.href||location.href,"inLanguage":"en-IN","isPartOf":{"@type":"WebSite","name":"MDEVBHOOMI","url":"https://plotink.online/mdevbhoomi/"},"about":{"@type":"Thing","name":[x.category,x.location].filter(Boolean).join(" in ")||"Property listing"}});
   await loadSimilar(x.category||"",id);
   if((x.category||"").startsWith("For Stay"))await loadStayOffer(id);
  }catch(e){console.error(e);showError("Unable to load property details");}

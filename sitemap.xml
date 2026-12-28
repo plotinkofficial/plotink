@@ -1,24 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
   <url>
-    <loc>https://plotink-d7fcb.web.app/</loc>
+    <loc>https://plotink.online/</loc>
   </url>
-
   <url>
-    <loc>https://plotink-d7fcb.web.app/buy.html</loc>
+    <loc>https://plotink.online/mdevbhoomi/</loc>
   </url>
-
-  <url>
-    <loc>https://plotink-d7fcb.web.app/sell.html</loc>
-  </url>
-
-  <url>
-    <loc>https://plotink-d7fcb.web.app/rent.html</loc>
-  </url>
-
-  <url>
-    <loc>https://plotink-d7fcb.web.app/contact.html</loc>
-  </url>
-
 </urlset>

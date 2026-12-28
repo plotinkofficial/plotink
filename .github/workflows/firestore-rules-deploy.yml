@@ -18,6 +18,7 @@ jobs:
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_PLOTINK_D7FCB }}
         run: |
+          node -e 'const c=JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT); console.log("Firebase deploy identity:", c.client_email)'
           npm install --global firebase-tools
           echo "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/firebase-service-account.json"
           export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/firebase-service-account.json"

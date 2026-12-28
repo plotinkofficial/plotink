@@ -58,6 +58,11 @@ button,input,textarea{font:inherit}
 .form-group input,.form-group textarea{font-size:14px;max-width:100%}.form-group input:focus,.form-group textarea:focus{outline:2px solid #F9731644;border-color:var(--primary-accent)}button:disabled{opacity:.65;cursor:wait}
 @media(min-width:700px){.hero-slider{height:260px;max-width:1100px;margin:20px auto}.section-title{max-width:1100px;margin-left:auto;margin-right:auto}.category-grid{max-width:1100px;margin-left:auto;margin-right:auto;grid-template-columns:repeat(4,1fr)}.property-list{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.advertise-section{max-width:1100px;margin:auto}.footer{padding-left:max(24px,calc((100% - 1068px)/2));padding-right:max(24px,calc((100% - 1068px)/2))}.modal-overlay{align-items:center}.modal-content{max-width:600px;border-radius:20px}.subpage-overlay{left:50%;transform:translateX(-50%);width:min(100%,900px);box-shadow:0 0 0 100vmax #0005}.subpage-header{flex-shrink:0}}
 @media(max-width:360px){.card-img{width:88px;height:100px}.card-details{padding-right:40px}.card-price{font-size:16px}.category-card{padding:16px 8px}.category-card span{font-size:15px}}
+.mdb-marketplace-bridge{max-width:1100px;margin:18px auto 24px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(110deg,#fff7ed,#eff6ff);border:1px solid #fed7aa;border-radius:16px}
+.mdb-marketplace-copy h2{margin:0 0 6px;color:#17365d;font-size:clamp(17px,2.6vw,22px);line-height:1.25}
+.mdb-marketplace-copy p{margin:0;color:#475569;font-size:14px;line-height:1.5}
+.mdb-marketplace-bridge>a{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;padding:11px 15px;border-radius:999px;background:#f97316;color:#fff;text-decoration:none;font-weight:800;font-size:13px}
+@media(max-width:600px){.mdb-marketplace-bridge{margin:14px 12px 20px;padding:15px;align-items:flex-start;flex-direction:column}.mdb-marketplace-bridge>a{align-self:flex-start}}
 </style>
 </head>
 <body>
@@ -78,6 +83,13 @@ button,input,textarea{font:inherit}
 <div class="category-card" onclick="openSubPage('rent')" role="button" tabindex="0"><i class="fa-solid fa-key"></i><span>Rent</span></div>
 <a class="category-card" href="stay.html"><i class="fa-solid fa-hotel"></i><span>Stay</span></a>
 </div>
+<section class="mdb-marketplace-bridge" aria-labelledby="mdbMarketplaceHeading">
+  <div class="mdb-marketplace-copy">
+    <h2 id="mdbMarketplaceHeading">Explore the MDEVBHOOMI Property Marketplace</h2>
+    <p>Browse approved houses, apartments, plots, shops, offices and stay options across Haridwar, Laksar, Roorkee, Dehradun and Uttarakhand.</p>
+  </div>
+  <a href="https://plotink.online/mdevbhoomi/" aria-label="Open MDEVBHOOMI property marketplace">Explore Properties <span aria-hidden="true">→</span></a>
+</section>
 
 <h2 class="section-title" id="listingTitle">Latest Properties</h2>
 <div class="property-list" id="propertyListContainer"><p style="text-align:center;padding:20px;color:#64748B">Loading properties...</p></div>

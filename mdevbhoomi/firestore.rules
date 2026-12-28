@@ -202,6 +202,12 @@ service cloud.firestore {
       allow read, update, delete: if isAdmin();
     }
 
+    // Meta Instant Form leads are private and admin-only. No public client may write here.
+    // A trusted server-side Meta webhook/retrieval service must use Admin SDK to ingest leads.
+    match /mdevbhoomi_social_leads/{leadId} {
+      allow read, create, update, delete: if isAdmin();
+    }
+
     // Stay offer records are separately controlled by MDEVBHOOMI Admin.
     match /mdevbhoomi_stayOffers/{offerId} {
       allow read: if isAdmin()

@@ -68,7 +68,7 @@ async function load(){
   document.title=(x.title||"Property Details")+" | MDEVBHOOMI";
   const canonical=document.getElementById("dynamicCanonical");if(canonical)canonical.href="https://plotink.online/mdevbhoomi/marketplace-details.html?id="+encodeURIComponent(id);
   const robots=document.querySelector('meta[name="robots"]');if(robots)robots.content="index,follow";
-  const seoDescription=[x.title,x.category,x.location,x.price,x.description].filter(Boolean).join(" · ").replace(/\\s+/g," ").slice(0,300);
+  const seoDescription=[x.title,x.category,x.location,x.price,x.description].filter(Boolean).join(" · ").replace(/\s+/g," ").slice(0,300);
   const descriptionMeta=document.querySelector('meta[name="description"]');if(descriptionMeta)descriptionMeta.content=seoDescription||"View approved property details and enquire on MDEVBHOOMI.";
   const ogTitle=document.querySelector('meta[property="og:title"]');if(ogTitle)ogTitle.content=(x.title||"Property Details")+" | MDEVBHOOMI";
   const ogDescription=document.querySelector('meta[property="og:description"]');if(ogDescription)ogDescription.content=seoDescription||"View property details and enquire on MDEVBHOOMI.";

@@ -334,6 +334,14 @@ h1,h2,h3,h4,p,label,nav a,button,.maincards a,.section-heading,.service-tile{col
 .seo-category-links a{display:inline-flex;align-items:center;padding:9px 13px;border:1px solid #dbe5f1;border-radius:999px;background:#fff;color:#17365d;text-decoration:none;font-size:13px;font-weight:750;line-height:1.35}
 .seo-category-links a:hover{border-color:#f59e0b;background:#fffaf0}
 @media(max-width:600px){.seo-category-links{gap:7px}.seo-category-links a{font-size:12px;padding:8px 10px}}
+.home-search-panel{margin:16px 0 22px!important;border-radius:16px!important;box-shadow:0 5px 18px #102b5010}
+.home-search-panel>p{margin:0 0 12px}
+.home-search-form{display:grid;grid-template-columns:1.25fr 1fr 1fr auto;gap:10px;align-items:end}
+.home-search-form label{display:grid;gap:5px;min-width:0;font-size:13px;font-weight:750;color:#294765}
+.home-search-form select,.home-search-form input{width:100%;min-width:0;padding:12px;border:1px solid #b9c9dc;border-radius:10px;background:#fff;color:#172033;font:inherit;font-size:14px}
+.home-search-submit{min-height:44px;padding:10px 16px;border-radius:10px;white-space:nowrap}
+@media(max-width:760px){.home-search-form{grid-template-columns:1fr 1fr}.home-search-form label:first-child{grid-column:1/-1}.home-search-submit{grid-column:1/-1;width:100%}}
+@media(max-width:420px){.home-search-form{grid-template-columns:1fr}.home-search-form label:first-child,.home-search-submit{grid-column:auto}}
 </style>
 <style>
 /* Image-only homepage banners: preserve the entire uploaded artwork. */
@@ -366,6 +374,33 @@ header .brand .brand-sub{font-size:11px}
 </header>
 <main>
 <section class="hero-slider" aria-label="MDEVBHOOMI promotions"><article class="hero-slide active"><img src="images/banners/banner1.jpg" alt="Devbhoomi banner 1" fetchpriority="high"></article><article class="hero-slide"><img src="images/banners/banner2.jpg" alt="Devbhoomi banner 2" loading="lazy"></article><article class="hero-slide"><img src="images/banners/banner3.jpg" alt="Devbhoomi banner 3" loading="lazy"></article><article class="hero-slide"><img src="images/banners/banner4.jpg" alt="Devbhoomi banner 4" loading="lazy"></article><article class="hero-slide"><img src="images/banners/banner5.jpg" alt="Devbhoomi banner 5" loading="lazy"></article><article class="hero-slide"><img src="images/banners/banner6.jpg" alt="Devbhoomi banner 6" loading="lazy"></article><article class="hero-slide"><img src="images/banners/banner7.jpg" alt="Devbhoomi banner 7" loading="lazy"></article><button class="hero-arrow prev" type="button" aria-label="Previous slide">‹</button><button class="hero-arrow next" type="button" aria-label="Next slide">›</button><div class="hero-dots" aria-label="Choose banner"></div></section>
+<section class="section panel home-search-panel" aria-labelledby="homeSearchTitle">
+  <h2 id="homeSearchTitle">Search Properties</h2>
+  <p class="muted">Find approved properties by category, city or locality, and area.</p>
+  <form id="homePropertySearch" class="home-search-form">
+    <label>Property category
+      <select id="homeSearchCategory" aria-label="Property category">
+        <option value="">All Property Categories</option>
+        <option>For Sale – Houses &amp; Apartments</option>
+        <option>For Rent – Houses &amp; Apartments</option>
+        <option>Lands &amp; Plots</option>
+        <option>For Rent – Shops &amp; Offices</option>
+        <option>For Sale – Shops &amp; Offices</option>
+        <option>For Rent – Virtual Office</option>
+        <option>For Stay – PG | Home Stay | Hotels &amp; Guest Houses</option>
+        <option>For Stay – Camp</option>
+        <option>For Sale – New Projects &amp; Properties</option>
+      </select>
+    </label>
+    <label>City / Location
+      <input id="homeSearchLocation" type="search" maxlength="100" placeholder="e.g. Haridwar, Roorkee or Dehradun">
+    </label>
+    <label>Area / Locality
+      <input id="homeSearchArea" type="search" maxlength="100" placeholder="e.g. Jwalapur, Bahadrabad or Suman Nagar">
+    </label>
+    <button class="primary home-search-submit" type="submit">Search Properties</button>
+  </form>
+</section>
 <div class="maincards"><a href="marketplace-listings.html">Properties<small>Buy · Sell · Rent · Stay</small></a><a href="#more">Services<small>Repair · Digital Marketing</small></a></div>
 <section class="section"><h2>Quick Categories</h2><div class="quick" id="quick"></div></section>
 <section class="section seo-category-section" aria-labelledby="seoCategoryTitle">
@@ -492,6 +527,17 @@ quickCategories.forEach(item=>{
   wrap.append(sub);
  }
  quick.append(wrap);
+});
+document.getElementById('homePropertySearch').addEventListener('submit',function(e){
+ e.preventDefault();
+ const params=new URLSearchParams();
+ const category=document.getElementById('homeSearchCategory').value;
+ const locationText=document.getElementById('homeSearchLocation').value.trim();
+ const areaText=document.getElementById('homeSearchArea').value.trim();
+ const search=[locationText,areaText].filter(Boolean).join(' ');
+ if(category)params.set('category',category);
+ if(search)params.set('search',search);
+ window.location.href='marketplace-listings.html'+(params.toString()?'?'+params.toString():'');
 });</script>
 <script type="module">
 import {db} from "./firebase-config.js";

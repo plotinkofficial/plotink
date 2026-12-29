@@ -192,6 +192,8 @@ import {collection,getDocs,query,where,limit} from "https://www.gstatic.com/fire
 const box=document.getElementById("cards"),pagination=document.getElementById("pagination"),count=document.getElementById("resultCount");
 let listings=[],page=1;const pageSize=10;const params=new URLSearchParams(location.search);
 if(params.get("category"))document.getElementById("category").value=params.get("category");
+const initialSearch=params.get("search")||"";
+if(initialSearch){document.getElementById("search").value=initialSearch;document.getElementById("extraSearch").classList.add("open");document.getElementById("filterToggle").setAttribute("aria-expanded","true");}
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const favKey="mdevbhoomi_favorites";
 function getFavorites(){try{return JSON.parse(localStorage.getItem(favKey)||"[]")}catch{return []}}

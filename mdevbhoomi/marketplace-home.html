@@ -417,7 +417,7 @@ header .brand .brand-sub{font-size:11px}
     <a href="marketplace-listings.html?category=For%20Stay%20%E2%80%93%20PG%20%7C%20Home%20Stay%20%7C%20Hotels%20%26%20Guest%20Houses">PG, Home Stays, Hotels &amp; Guest Houses</a>
   </nav>
 </section>
-<section class="section" aria-labelledby="explorePropertiesTitle"><div class="section-heading"><h2 id="explorePropertiesTitle">Explore Properties</h2><a class="view-all-link" href="marketplace-listings.html">View All <span aria-hidden="true">→</span></a></div><div class="latest-grid property-carousel" id="latestProperties" aria-label="Featured properties"><div class="panel muted">Loading properties…</div></div></section>
+<section class="section" aria-labelledby="explorePropertiesTitle"><div class="section-heading"><h2 id="explorePropertiesTitle">Explore Properties</h2></div><div class="latest-grid property-carousel" id="latestProperties" aria-label="Featured properties"><div class="panel muted">Loading properties…</div></div></section>
 
 
 
@@ -550,7 +550,7 @@ async function loadLatest(){
  try{
   const snap=await getDocs(query(collection(db,"mdevbhoomi_listings"),where("status","==","approved"),where("active","==",true)));
   const allItems=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
-  const items=allItems;
+  const items=allItems.slice(0,4);
   if(!items.length){latestBox.innerHTML='<div class="panel muted">No approved properties are available right now. Please check again soon.</div>';return;}
   latestBox.innerHTML=items.map(x=>{
    const cat=String(x.category||""),badge=/rent/i.test(cat)?"For Rent":/stay/i.test(cat)?"For Stay":/sale/i.test(cat)?"For Sale":"Explore",cls=badge==="For Rent"?"rent":badge==="For Stay"?"stay":"sale";

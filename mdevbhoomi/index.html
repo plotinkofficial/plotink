@@ -342,6 +342,10 @@ h1,h2,h3,h4,p,label,nav a,button,.maincards a,.section-heading,.service-tile{col
 .home-search-submit{min-height:44px;padding:10px 16px;border-radius:10px;white-space:nowrap}
 @media(max-width:760px){.home-search-form{grid-template-columns:1fr 1fr}.home-search-form label:first-child{grid-column:1/-1}.home-search-submit{grid-column:1/-1;width:100%}}
 @media(max-width:420px){.home-search-form{grid-template-columns:1fr}.home-search-form label:first-child,.home-search-submit{grid-column:auto}}
+.business-promo-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.business-promo-cta.whatsapp{background:#25d366;color:#073b20}
+.business-promo-cta.call{background:#ffdc37;color:#17345a}
+@media(max-width:650px){.business-promo{flex-direction:column;align-items:stretch}.business-promo-actions{display:grid;grid-template-columns:1fr 1fr}.business-promo-cta{text-align:center}}
 </style>
 <style>
 /* Image-only homepage banners: preserve the entire uploaded artwork. */
@@ -494,6 +498,17 @@ header .brand .brand-sub{font-size:11px}
   <p class="muted">Explore property options across <strong>Haridwar, Laksar, Roorkee and Dehradun</strong>, and other locations in <strong>Uttarakhand (Devbhoomi)</strong>. Browse houses and apartments for sale or rent, residential plots and land, shops and offices, new projects, PG accommodation, guest houses and home stays. Availability depends on approved and active listings.</p>
   <p class="muted" lang="hi">हरिद्वार, लक्सर, रुड़की और देहरादून में मकान, फ्लैट, प्लॉट, जमीन, दुकान, ऑफिस, पीजी और होम स्टे के उपलब्ध विकल्प देखें। सभी लिस्टिंग की उपलब्धता और विवरण संबंधित पोस्ट के अनुसार बदल सकते हैं।</p>
   <p class="muted">Search phrases: Property in Haridwar · Property in Laksar · Property in Roorkee · Property in Dehradun · Property in Uttarakhand · हरिद्वार में प्रॉपर्टी · लक्सर में जमीन · रुड़की में मकान · देहरादून में फ्लैट</p>
+</section>
+<section class="business-promo" aria-labelledby="businessPromoTitle">
+  <div class="business-promo-copy">
+    <span class="promo-kicker">DEV BHOOMI BUSINESS NETWORK</span>
+    <h2 id="businessPromoTitle">Advertise Your Business</h2>
+    <p>Promote your shop, brand or local service with Devbhoomi PLOTINK.</p>
+  </div>
+  <div class="business-promo-actions">
+    <a class="business-promo-cta whatsapp" href="https://wa.me/918586854328?text=I%20want%20to%20advertise%20my%20business%20on%20Devbhoomi%20PLOTINK" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="business-promo-cta call" href="tel:+918586854328">Call Now</a>
+  </div>
 </section>
 </main>
 

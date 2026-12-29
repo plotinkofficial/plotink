@@ -544,25 +544,22 @@ import {db} from "./firebase-config.js";
 import {collection,getDocs,query,where} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const latestBox=document.getElementById("latestProperties");
 const safe=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-const favKey="mdevbhoomi_favorites";
-function getFavorites(){try{return JSON.parse(localStorage.getItem(favKey)||"[]")}catch{return []}}
 function listingDate(x){const d=x.createdAt?.toDate?x.createdAt.toDate():x.createdAt?.seconds?new Date(x.createdAt.seconds*1000):x.createdAt?new Date(x.createdAt):null;return d&&!Number.isNaN(d.getTime())?d.toLocaleDateString("en-IN",{day:"numeric",month:"short"}):"Recently posted"}
 function detailUrl(x){return "marketplace-details.html?id="+encodeURIComponent(x.id)+"&title="+encodeURIComponent(x.title||"")+"&type="+encodeURIComponent(x.type||"")+"&category="+encodeURIComponent(x.category||"")+"&price="+encodeURIComponent(x.price||"")+"&location="+encodeURIComponent(x.location||"")+"&area="+encodeURIComponent(x.area||"")+"&beds="+encodeURIComponent(x.beds||0)+"&baths="+encodeURIComponent(x.baths||0)}
 async function loadLatest(){
  try{
   const snap=await getDocs(query(collection(db,"mdevbhoomi_listings"),where("status","==","approved"),where("active","==",true)));
   const allItems=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
-  const items=allItems,favs=getFavorites();
+  const items=allItems;
   if(!items.length){latestBox.innerHTML='<div class="panel muted">No approved properties are available right now. Please check again soon.</div>';return;}
   latestBox.innerHTML=items.map(x=>{
    const cat=String(x.category||""),badge=/rent/i.test(cat)?"For Rent":/stay/i.test(cat)?"For Stay":/sale/i.test(cat)?"For Sale":"Explore",cls=badge==="For Rent"?"rent":badge==="For Stay"?"stay":"sale";
    const photo=Array.isArray(x.imageUrls)?x.imageUrls.find(url=>typeof url==="string"&&url.startsWith("https://res.cloudinary.com/bmihbvug/image/upload/")):"";
    const kind=/land|plot/i.test(cat)?"▱":/shop|office|commercial/i.test(cat)?"▤":/stay|pg|hotel|guest/i.test(cat)?"▣":"⌂";
    const meta=[x.type,x.beds?x.beds+" Beds":"",x.baths?x.baths+" Baths":"",x.area].filter(Boolean).join(" · ");
-   return '<article class="property-card-wrap"><button class="property-card-fav" type="button" data-home-fav="'+safe(x.id)+'" aria-label="Add to favorites" aria-pressed="'+favs.includes(x.id)+'">♥</button><a class="property-card" href="'+detailUrl(x)+'"><div class="property-card-photo">'+(photo?'<img src="'+safe(photo)+'" alt="'+safe(x.title)+'" loading="lazy">':'<div class="latest-photo">Photo not supplied</div>')+'<span class="property-card-badge '+cls+'">'+badge+'</span><span class="property-card-type" aria-hidden="true">'+kind+'</span></div><div class="property-card-info"><div class="property-card-price">'+safe(x.price||"Contact for price")+'</div><strong>'+safe(x.title||cat||"Property")+'</strong><div class="property-card-location">📍 '+safe(x.location||"Location not specified")+'</div><div class="property-card-meta">'+safe(meta||cat)+'</div><div class="property-card-date">'+safe(listingDate(x))+'</div></div></a></article>';
+   return '<article class="property-card-wrap"><a class="property-card" href="'+detailUrl(x)+'"><div class="property-card-photo">'+(photo?'<img src="'+safe(photo)+'" alt="'+safe(x.title)+'" loading="lazy">':'<div class="latest-photo">Photo not supplied</div>')+'<span class="property-card-badge '+cls+'">'+badge+'</span><span class="property-card-type" aria-hidden="true">'+kind+'</span></div><div class="property-card-info"><div class="property-card-price">'+safe(x.price||"Contact for price")+'</div><strong>'+safe(x.title||cat||"Property")+'</strong><div class="property-card-location">📍 '+safe(x.location||"Location not specified")+'</div><div class="property-card-meta">'+safe(meta||cat)+'</div><div class="property-card-date">'+safe(listingDate(x))+'</div></div></a></article>';
   }).join("");
-  latestBox.querySelectorAll("[data-home-fav]").forEach(btn=>btn.addEventListener("click",()=>{const id=btn.dataset.homeFav;let saved=getFavorites();if(saved.includes(id))saved=saved.filter(v=>v!==id);else saved.push(id);localStorage.setItem(favKey,JSON.stringify(saved));btn.setAttribute("aria-pressed",String(saved.includes(id)));btn.setAttribute("aria-label",saved.includes(id)?"Remove from favorites":"Add to favorites")}));
- }catch(e){console.error(e);latestBox.innerHTML='<div class="panel muted">Latest properties are temporarily unavailable. <a href="marketplace-listings.html">View listings</a>.</div>'}
+}catch(e){console.error(e);latestBox.innerHTML='<div class="panel muted">Latest properties are temporarily unavailable. <a href="marketplace-listings.html">View listings</a>.</div>'}
 }
 loadLatest();
 </script>
